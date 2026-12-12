@@ -8,14 +8,14 @@
       
       
       
-        <link rel="canonical" href="https://example.com/4_FSA_CORE_INV/0_INV201/7_GREEKS_HEDGING/">
+        <link rel="canonical" href="https://example.com/4_FSA_CORE_INV/0_INV201/4_OPTION_STRATEGIES/">
       
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-8.5.10">
     
     
       
-        <title>**Greeks & Hedging** - Exam Notes</title>
+        <title>**Option Strategies** - Exam Notes</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#greeks-hedging" class="md-skip">
+        <a href="#option-strategies" class="md-skip">
           Skip to content
         </a>
       
@@ -103,7 +103,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              **Greeks & Hedging**
+              **Option Strategies**
             
           </span>
         </div>
@@ -1320,6 +1320,137 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opton-bond" class="md-nav__link">
+    Opton + Bond
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-asset" class="md-nav__link">
+    Option + Asset
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-option" class="md-nav__link">
+    Option + Option
+  </a>
+  
+    <nav class="md-nav" aria-label="Option + Option">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spreads" class="md-nav__link">
+    Spreads
+  </a>
+  
+    <nav class="md-nav" aria-label="Spreads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bull-spread" class="md-nav__link">
+    Bull Spread
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bear-spread" class="md-nav__link">
+    Bear Spread
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#box-spread" class="md-nav__link">
+    Box Spread
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#butterfly-spread" class="md-nav__link">
+    Butterfly Spread
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calendar-spread" class="md-nav__link">
+    Calendar Spread
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#combinations" class="md-nav__link">
+    Combinations
+  </a>
+  
+    <nav class="md-nav" aria-label="Combinations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#straddle" class="md-nav__link">
+    Straddle
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strangle" class="md-nav__link">
+    Strangle
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#strips-straps" class="md-nav__link">
+    Strips &amp; Straps
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collarrange" class="md-nav__link">
+    Collar/Range
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthetic-strategies" class="md-nav__link">
+    Synthetic Strategies
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1333,7 +1464,71 @@
                   
 
 
-<h1 id="greeks-hedging"><strong>Greeks &amp; Hedging</strong><a class="headerlink" href="#greeks-hedging" title="Permanent link">&para;</a></h1>
+<h1 id="option-strategies"><strong>Option Strategies</strong><a class="headerlink" href="#option-strategies" title="Permanent link">&para;</a></h1>
+<h2 id="opton-bond">Opton + Bond<a class="headerlink" href="#opton-bond" title="Permanent link">&para;</a></h2>
+<p>Principal protected note
+Protects principal amout while allowin outside</p>
+<p>Buy ZCP bond at time 0
+Buy call option
+If call go up, use the ZCP returns to exercise the option
+If call go down, do nothing
+if the returns of the ZCP at time 0 is more than the call price, no cost ot enter the poisition (option cost + zcp cost less than notional)</p>
+<p>practicla considerations from buyer and seller (bank)
+Buyer 
+Offered through banks
+Structured Deposit in Singapore
+Bank needs to earn spread, credit risk on our part
+Hard to do individually because bank able to get better spread &amp; interest</p>
+<p>Seller
+The total cost might be more than notional
+But there are altenratives</p>
+<h2 id="option-asset">Option + Asset<a class="headerlink" href="#option-asset" title="Permanent link">&para;</a></h2>
+<p>Covered Call
+Buy aset - Unlimited gain
+sell call - Unlimited loss if ITM
+Net gain until strike, after that locked in that rate &gt;&gt; Deliver the asset for the strike</p>
+<p>Protective Put
+Buy asset - Potentiall loss if tank
+buy put - Gain past the strike price
+Net effect - lock the otential loss at put strike</p>
+<h2 id="option-option">Option + Option<a class="headerlink" href="#option-option" title="Permanent link">&para;</a></h2>
+<h3 id="spreads">Spreads<a class="headerlink" href="#spreads" title="Permanent link">&para;</a></h3>
+<p>Same type of option</p>
+<h4 id="bull-spread"><strong>Bull Spread</strong><a class="headerlink" href="#bull-spread" title="Permanent link">&para;</a></h4>
+<p>Two calls, one with higher strike, one buy one sell
+Net cost to setup
+Limit downside risk but caps upside risk
+benefit from upside, hence bull</p>
+<p>Aggressiveness &gt;&gt; Depending on how ITM</p>
+<p>Can also be constructud using puts</p>
+<h4 id="bear-spread"><strong>Bear Spread</strong><a class="headerlink" href="#bear-spread" title="Permanent link">&para;</a></h4>
+<p>Opposite of bull spread
+benefit from price decrease</p>
+<h4 id="box-spread">Box Spread<a class="headerlink" href="#box-spread" title="Permanent link">&para;</a></h4>
+<p>Not technically a spread by defintiion because it uses both puts and calls
+Combination of bull and bear spread
+Constant payoff
+Risk free investment, akin to zcp</p>
+<p>Must be european
+American will risk early assignment on oe of the legs&gt;&gt; Ironyman</p>
+<h4 id="butterfly-spread"><strong>Butterfly Spread</strong><a class="headerlink" href="#butterfly-spread" title="Permanent link">&para;</a></h4>
+<p>Buy call and sell calls
+Maximize around the midpoint
+believe in low volatility but dont want to get burnt</p>
+<h4 id="calendar-spread"><strong>Calendar Spread</strong><a class="headerlink" href="#calendar-spread" title="Permanent link">&para;</a></h4>
+<p>Different expiration date?</p>
+<h3 id="combinations">Combinations<a class="headerlink" href="#combinations" title="Permanent link">&para;</a></h3>
+<p>Different type of options</p>
+<h4 id="straddle"><strong>Straddle</strong><a class="headerlink" href="#straddle" title="Permanent link">&para;</a></h4>
+<p>Put &amp; call
+benefit from high volatility</p>
+<h4 id="strangle"><strong>Strangle</strong><a class="headerlink" href="#strangle" title="Permanent link">&para;</a></h4>
+<p>CHeaper straddle, but need more to benefit</p>
+<h4 id="strips-straps"><strong>Strips &amp; Straps</strong><a class="headerlink" href="#strips-straps" title="Permanent link">&para;</a></h4>
+<p>One direction omre favoured to the other</p>
+<h4 id="collarrange">Collar/Range<a class="headerlink" href="#collarrange" title="Permanent link">&para;</a></h4>
+<h3 id="synthetic-strategies">Synthetic Strategies<a class="headerlink" href="#synthetic-strategies" title="Permanent link">&para;</a></h3>
+<p>Custom strategies, intuition</p>
 
 
 
