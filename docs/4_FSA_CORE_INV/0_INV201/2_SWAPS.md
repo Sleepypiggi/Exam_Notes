@@ -1,6 +1,10 @@
 # **Swaps**
 
-A **Swap Contract** is an agreement between two parties to **exchange cashflows** (*swap*) at specified future time point(s), traded only in **OTC markets**. This exam will mainly focus on **Interest Rate Swaps**, where two parties exchange interest payments (fixed & floating) on the same notional amount:
+A **Swap Contract** is an agreement between two parties to **exchange cashflows** (*swap*) at specified future time point(s), traded only in **OTC markets**.
+
+## **Interest Rate Swaps**
+
+This exam will mainly focus on **Interest Rate Swaps**, where two parties exchange interest payments (fixed & floating) on the same notional amount:
 
 * **Fixed Interest Rate** - Constant interest throughout the duration of the loan
 * **Floating Interest Rate** - Variable interest rate; typically expressed in the form of a **reference value with a spread**
@@ -37,7 +41,7 @@ There are other kinds of Swaps that were briefly mentioned in the source materia
 * Credit Default Swaps
 * Volatility Swaps
 
-## **Payoff, Profit & Value**
+### **Payoff, Profit & Value**
 
 The payoff for a swap contract should ONLY consider cashflows that **took place because of the swap**; the exchange of cashflows. Similarly, since there is **no cost** to enter the contract, the payoff and profit of a swap is the **same**.
 
@@ -95,7 +99,7 @@ For the purposes of this exam, there are two common floating interest rate patte
     Value is determined prospectively. Since the payments can be assumed to have an increasing or decreasing pattern, moving forward in time leaves more negative/ positive payments remaining, causing the value to decrease/increase.
 
 
-## **Comparative Advantage**
+### **Comparative Advantage**
 
 **Comparative Advantage** is a concept in international economics which states that **EVEN IF one party can produce all kinds of goods more efficiently than others**, they should still produce the good that they **relatively more efficient** at compared to others and trade for the other types of goods. This will result in a **better outcome for all parties than if they had individually produced** all types of goods. In the context of interest rate swaps:
 
@@ -135,7 +139,7 @@ $$
     \text{Swapped Rate} = \text{Non-Swapped Rate} + \frac{\text{Cost Saving}}{2}
 $$
 
-## **Floating Rate References**
+### **Floating Rate References**
 
 LIBOR
 SOFR
@@ -153,3 +157,13 @@ There are two commonly used reference rates in the US. LIBOR was phased out in
 | Known at **beginning** of period                 | Known only at **end of period**                 |
 
 Deriving interest rates
+
+### Overnight Index Swaps
+
+## Currency Swaps
+
+### **Fixed for Fixed**
+
+### **Fixed for Floating**
+
+### **Floating for Floating**
