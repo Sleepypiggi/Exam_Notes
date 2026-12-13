@@ -65,10 +65,11 @@ nav:
       - Time Series: 3_PREDICTIVE_ANALYTICS/0_ASA_SRM/10. Time Series.md
     - ASA PA:
       - Overview: 3_PREDICTIVE_ANALYTICS/1_ASA_PA/0_OVERVIEW.md
-  - FSA Life Track:
+  - FSA INV Track:
     - INV201:
       - Introduction: 4_FSA_CORE_INV/0_INV201/0_DERIVATIVE_OVERVIEW.md
       - FFS: 4_FSA_CORE_INV/0_INV201/1_FORWARDS_FUTURES_SWAPS.md
+      - Options: 4_FSA_CORE_INV/0_INV201/3_OPTIONS_OVERVIEW
 
 markdown_extensions:
 
