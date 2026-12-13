@@ -1222,14 +1222,14 @@
       
       
         <label class="md-nav__link" for="__nav_4">
-          FSA Life Track
+          FSA INV Track
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <nav class="md-nav" aria-label="FSA Life Track" data-md-level="1">
+      <nav class="md-nav" aria-label="FSA INV Track" data-md-level="1">
         <label class="md-nav__title" for="__nav_4">
           <span class="md-nav__icon md-icon"></span>
-          FSA Life Track
+          FSA INV Track
         </label>
         <ul class="md-nav__list" data-md-scrollfix>
           
@@ -1281,6 +1281,20 @@
     <li class="md-nav__item">
       <a href="../1_FORWARDS_FUTURES_SWAPS.md" class="md-nav__link">
         FFS
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="." class="md-nav__link">
+        Options
       </a>
     </li>
   
@@ -1398,9 +1412,9 @@
 <p class="admonition-title">Tip</p>
 <p>An easy way to remember the different option types:</p>
 <ul>
-<li>"E" for **E**uropean for **E**xpiration</li>
-<li>"A" for **A**merican for **A**nytime</li>
-<li>"B" for **B**ermudean for **B**etween (European and American)</li>
+<li>"E" for European for Expiration</li>
+<li>"A" for American for Anytime</li>
+<li>"B" for Bermudean for Between (European and American)</li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -1455,8 +1469,17 @@
 <p></center></p>
 <div class="arithmatex">\[
 \begin{aligned}
-    \text{Intrinsic Value}_{\text{Call}}
-    \text{Intrinsic Value}_{\text{Put}}
+    \text{Call Intrinsic Value}
+    &amp;= \begin{cases} 
+        0, &amp; S_{t} \le K \\
+        S_{t} - K, &amp; S_{t} \gt K
+    \end{cases} \\
+    \\
+    \text{Put Intrinsic Value}
+    &amp;= \begin{cases} 
+        K - S_{t}, &amp; S_{t} \lt K \\
+        0, &amp; S_{t} \ge K
+    \end{cases}
 \end{aligned}
 \]</div>
 <div class="admonition warning">
@@ -1502,6 +1525,7 @@
 <li><strong>Long Payoff</strong> - Same as intrinsic value </li>
 <li><strong>Short Payoff</strong> - <strong>Opposite</strong> of long payoff (zero sum game)</li>
 </ul>
+<p><center></p>
 <table>
 <thead>
 <tr>
@@ -1523,6 +1547,7 @@
 </tr>
 </tbody>
 </table>
+<p></center></p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Recall the identity:</p>
@@ -1537,25 +1562,250 @@
 <p>The above concepts can be easily visualized in a <strong>Payoff Diagram</strong>:</p>
 <!-- Self Made -->
 <p><img alt="OPTION_DIAGRAM" class="center" src="../Assets/3_OPTIONS_OVERVIEW.md/OPTION_DIAGRAM.png" /></p>
-<p>A key result here is that long Calls have <strong>unlimited upside potential</strong> (asset price could go to infinity) while <strong>Puts have limited upside</strong> (asset can at most become 0). The corresponding short positions have the opposite result.</p>
+<p>A key result here is that long Calls have <strong>unlimited upside</strong> (asset price could go to infinity) while puts have <strong>limited upside</strong> (asset can at most become 0). The corresponding short positions have the <strong>opposite result</strong>.</p>
 <h2 id="put-call-parity"><strong>Put Call Parity</strong><a class="headerlink" href="#put-call-parity" title="Permanent link">&para;</a></h2>
-<p>Put Call Parity is a known relationship where a portfolio with </p>
-<p>| Portfolio | <span class="arithmatex">\(S_{T} \lt K\)</span> | <span class="arithmatex">\(S_{T} = K\)</span> | <span class="arithmatex">\(S_{T} \gt K\)</span> | 
-| <strong>Long Call</strong> | <span class="arithmatex">\(S_{t}-K\)</span> | ||
-| <strong>Short Put</strong>||
-| Net ||</p>
-<p>European Option only
-Options with the same paramaeters
-C - P = Stock - Bond</p>
+<p>Put Call Parity is a known relationship where for an <strong>otherwise identical</strong> (same parameters) call and put:</p>
+<div class="arithmatex">\[
+    \text{Long Call} + \text{Short Put} = \text{Long Forward} \\
+\]</div>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left">Portfolio</th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
+<th align="center"><span class="arithmatex">\(S_{T} = K\)</span></th>
+<th align="center"><span class="arithmatex">\(S_{T} \gt K\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{t} - K\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Short Put</strong></td>
+<td align="center"><span class="arithmatex">\(S_{t} - K\)</span></td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Postition</strong></td>
+<td align="center"><span class="arithmatex">\(S_{t} - K\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T}-K=0\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{t} - K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Put Call Parity only holds for <strong>European Options</strong>.</p>
+</div>
+<p><span class="arithmatex">\(K\)</span> in the above price refers to the strike price of the options, <strong>NOT the theoretical forward price</strong>. From this perspective, the Forward Contract in this scenario can be said to be a <strong>mispriced forward</strong>. The </p>
+<p>By the no arbitrage principle, the two must have the <strong>same starting cashflow</strong>. The starting cashflow of the mispriced forward can be replicated using a Cash and Carry strategy, borrowing money to purchase a stock:</p>
+<div class="arithmatex">\[
+    c_{0} - p_{0} = S_{0} - Ke^{-rt}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The above equation is from a <strong>cost perspective</strong>:</p>
+<ul>
+<li>Positive - Long</li>
+<li>Negative - Short</li>
+</ul>
+</div>
+<p>The parity equation is meant to be used with <strong>non-dividend paying assets</strong>. However, if the underlying asset pays dividends, it can be converted to a non-dividend equivalent by adjusting out the <strong>dividends payable during the life of the option</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    S_{0, \text{No Dividend}} &amp;= S_{0, \text{Dividend}} - \text{PV(Dividend)} \\
+    S_{0, \text{No Dividend}} &amp;= S_{0, \text{Dividend}} \cdot e^{-qt}
+\end{aligned}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This also means that <strong>at expiration</strong>, the dividend and non-dividend equivalent <strong>price are the same</strong>, as there are no more dividends payable during the option period and hence nothing to adjust out.</p>
+</div>
 <p>Difference for american options
 Inequality</p>
 <p>Niche application for company equity structure</p>
 <h2 id="price-bounds"><strong>Price Bounds</strong><a class="headerlink" href="#price-bounds" title="Permanent link">&para;</a></h2>
-<p>Calls
-Puts
-Price charts</p>
+<p>Call Price Bounds:</p>
+<ul>
+<li><strong>Lower Bound</strong> <span class="arithmatex">\((0)\)</span> - Option can <strong>never hurt</strong> the holder; should be non-negative</li>
+<li><strong>Lower Bound</strong> <span class="arithmatex">\((S_{0} - Ke^{-rt})\)</span> - From <strong>put call parity</strong>, since put price is also non-negative</li>
+<li><strong>Upper Bound</strong> <span class="arithmatex">\((C_{0})\)</span> - American option is <strong>more flexible</strong>; can never be cheaper</li>
+<li><strong>Upper Bound</strong> <span class="arithmatex">\((S_{0})\)</span> - Maximum profit is <span class="arithmatex">\(S_{T}\)</span> at expiration, cannot cost more than this on PV basis (current stock price)</li>
+</ul>
+<div class="arithmatex">\[
+    0 \le S_{0} - Ke^{-rt} \le c_{0} \le S_{0}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The lower bounds can be streamlined to <span class="arithmatex">\((S_{0} - Ke^{-rt})_{+}\)</span>:</p>
+<div class="arithmatex">\[
+    (S_{0} - Ke^{-rt})_{+} \le c_{0} \le C_{0} \le S_{0}
+\]</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The upper bound can be proven using a no-arbitrage argument. Consider the following portfolio:</p>
+<ul>
+<li>Long Stock</li>
+<li>Short Call</li>
+</ul>
+<p>Since the payoff of this portfolio is strictly positive, the starting cashflow must be negative. This is true for any time before expiration <span class="arithmatex">\(t\)</span>, thus <strong>also applies to american options</strong>.</p>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong>Time 0</strong></th>
+<th align="center"><strong>Time T</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Stock</strong></td>
+<td align="center"><span class="arithmatex">\(-S_{0}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Short Call</strong></td>
+<td align="center"><span class="arithmatex">\(c_{0}\)</span></td>
+<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(c_{0} - s_{0}\)</span></td>
+<td align="center"><span class="arithmatex">\(K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<div class="arithmatex">\[
+\begin{aligned}
+    K \gt 0 \implies c_{0} - s_{0} \lt 0 \\
+    \therefore c_{0} \lt s_{0}
+\end{aligned}
+\]</div>
+</div>
+<p>Put Price Bounds:</p>
+<ul>
+<li><strong>Lower Bound</strong> <span class="arithmatex">\((0)\)</span> - Option can <strong>never hurt</strong> the holder; should be non-negative</li>
+<li><strong>Lower Bound</strong> <span class="arithmatex">\((Ke^{-rt} - S_{0})\)</span> - From <strong>put call parity</strong>, since call price is also non-negative</li>
+<li><strong>Upper Bound</strong> <span class="arithmatex">\((Ke^{-rt})\)</span> - Maximum profit is <span class="arithmatex">\(K\)</span> at expiration, cannot cost more than this on PV basis</li>
+</ul>
+<div class="arithmatex">\[
+    0 \le Ke^{-rt} - S_{0} \lt p_{0} \lt Ke^{-rt}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The lower bounds can be streamlined to <span class="arithmatex">\((Ke^{-rt} - S_{0})_{+}\)</span>:</p>
+<div class="arithmatex">\[
+    (Ke^{-rt} - S_{0})_{+} \le p_{0} \le S_{0}
+\]</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The upper bound can be proven using a no-arbitrage argument. Consider the following portfolio:</p>
+<ul>
+<li>Long Bond</li>
+<li>Short Put</li>
+</ul>
+<p>Since the payoff of this portfolio is strictly positive, the starting cashflow must be negative. This is true for any time before expiration <span class="arithmatex">\(t\)</span>, thus <strong>also applies to american options</strong>.</p>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong>Time 0</strong></th>
+<th align="center"><strong>Time T</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Bond</strong></td>
+<td align="center"><span class="arithmatex">\(-Ke^{-rt}\)</span></td>
+<td align="center"><span class="arithmatex">\(K\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Short Put</strong></td>
+<td align="center"><span class="arithmatex">\(p_{0}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(p_{0} - Ke^{-rt}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<div class="arithmatex">\[
+\begin{aligned}
+    S_{T} \gt 0 \implies p_{0} - Ke^{-rt} \lt 0 \\
+    \therefore p_{0} \lt Ke^{-rt}
+\end{aligned}
+\]</div>
+</div>
+<!-- Self Made -->
+<p><img alt="EURO_PRICE_BOUND" class="center" src="../Assets/3_OPTIONS_OVERVIEW.md/EURO_PRICE_BOUND.png" /></p>
 <p>Factors affecting the option price (Greeks, brief introduction?)</p>
-<h2 id="american-options">American Options<a class="headerlink" href="#american-options" title="Permanent link">&para;</a></h2>
+<h2 id="american-options"><strong>American Options</strong><a class="headerlink" href="#american-options" title="Permanent link">&para;</a></h2>
+<p>The key benefit of long American Options is the <strong>flexibility to exercise</strong> the option anytime prior to expiration. The key is to understand WHEN it is optimal to exercise the option early:</p>
+<ul>
+<li><strong>Call Options</strong> - Never exercise early</li>
+<li><strong>Put Options</strong> - ONLY if the option sufficiently ITM</li>
+</ul>
+<p>Exercising calls early only has downsides:</p>
+<ul>
+<li>Paying the strike earlier incurs an <strong>opportunity cost</strong> on the amount</li>
+<li>Loss of price insurance</li>
+<li><strong>Price increase after exercise</strong> - Gain; would still experience gain if exercise was delayed</li>
+<li><strong>Price decrease after exercise</strong> - Loss; would not experience loss if exercise was delayed as the option would not be exercised</li>
+<li>Delaying exercise retains upside exposure and with downside protection; should <strong>never exercise early</strong></li>
+</ul>
+<p>Puts have a slightly different consideration:</p>
+<ul>
+<li>Payoff is capped at <span class="arithmatex">\(K\)</span></li>
+<li>Exercising early allows the payoff to be <strong>reinvested</strong> for more returns</li>
+<li>Given a <strong>sufficiently large payoff</strong> (deep ITM) and/or long enough time, exercising early will result in <strong>greater returns</strong></li>
+</ul>
+<div class="arithmatex">\[
+    (K - S_{t}) \cdot e^{r(T-t)} \gt K \implies \text{Early Exercise}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Implicit assumption in this section that the option is currently ITM, since exercising the option is being considered.</p>
+</div>
+<p>The difference in price between an American and European option is purely due to the flexibility:</p>
+<ul>
+<li><strong>Call</strong> - Never exercise early; flexibility is worthless; American worth the same</li>
+<li><strong>Put</strong> - May exercise early; flexibility has value; American worth slightly more</li>
+<li>Since it may be exercised early, the put price will <strong>never be lower than the current intrinsic value</strong></li>
+<li>This is a <strong>stronger condition</strong> than European options, which uses put call parity</li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    (S_{0} - Ke^{-rt})_{+} \le (C_{0} = c_{0}) \le S_{0} \\
+    (K - S_{0})_{+} \le (P_{0} \gt p_{0}) \le Ke^{-rt}
+\end{aligned}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The upper bound for puts has also been changed from <span class="arithmatex">\(Ke^{-rt}\)</span> to just <span class="arithmatex">\(K\)</span>. This is to follow the previous logic that the upper bound was the <strong>PV of the maximum profit</strong> that could be earned at expiry, but reflect the possibility of early exercise which means that the maximum profit <strong>does not need to be discounted</strong> as it could be realized immediately.</p>
+</div>
+<p>If the underlying asset pays dividends, then BOTH american calls and puts have a possibility of early exercise:</p>
+<ul>
+<li><strong>Calls</strong> - Early exercise allows <strong>earlier receipt of dividends</strong> which can also be reinvested (new upside)</li>
+<li>Possible to have situations where optimal to exercise early (although rare); not impossible now</li>
+<li><strong>Puts</strong> - Early exercise causes <strong>loss of dividends</strong> which could have been reinvested (new downside)</li>
+<li>Fewer scenarios where optimal to exercise early; but still exist nonetheless</li>
+<li>Exact scenarios depend on specific cost benefit analysis</li>
+</ul>
 
 
 
