@@ -1345,12 +1345,52 @@
     Option + Bond
   </a>
   
+    <nav class="md-nav" aria-label="Option + Bond">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principal-protected-note" class="md-nav__link">
+    Principal Protected Note
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
   <a href="#option-asset" class="md-nav__link">
     Option + Asset
   </a>
+  
+    <nav class="md-nav" aria-label="Option + Asset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#covered-call" class="md-nav__link">
+    Covered Call
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protective-put" class="md-nav__link">
+    Protective Put
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parellel-shifted" class="md-nav__link">
+    Parellel Shifted
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1433,15 +1473,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#strips-straps" class="md-nav__link">
-    Strips &amp; Straps
+  <a href="#straps-strips" class="md-nav__link">
+    Straps &amp; Strips
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#collarrange" class="md-nav__link">
-    Collar/Range
+  <a href="#range-forward" class="md-nav__link">
+    Range Forward
   </a>
   
 </li>
@@ -1480,11 +1520,13 @@
 
 <h1 id="option-strategies"><strong>Option Strategies</strong><a class="headerlink" href="#option-strategies" title="Permanent link">&para;</a></h1>
 <h2 id="option-bond"><strong>Option + Bond</strong><a class="headerlink" href="#option-bond" title="Permanent link">&para;</a></h2>
+<h3 id="principal-protected-note"><strong>Principal Protected Note</strong><a class="headerlink" href="#principal-protected-note" title="Permanent link">&para;</a></h3>
 <p><strong>Principal Protected Notes</strong> (PPN) are a combination of:</p>
 <ul>
 <li>Long Call (Strike = Current asset price; ATM)</li>
 <li>Long Bond (Face = Current asset price)</li>
 </ul>
+<p><center></p>
 <table>
 <thead>
 <tr>
@@ -1511,6 +1553,7 @@
 </tr>
 </tbody>
 </table>
+<p></center></p>
 <p>It provides <strong>upside potential with no downside risk</strong>, great for conservative investors:</p>
 <ul>
 <li><strong>Asset Increases</strong> - Exercise call, use bond proceeds to fund purchase; <strong>earning price increase</strong></li>
@@ -1552,11 +1595,13 @@
 \]</div>
 <p>Thus, the bank may build in an <strong>explicit profit margin</strong> into the product, <strong>charging more than the initial price</strong> of the asset at inception.</p>
 <h2 id="option-asset"><strong>Option + Asset</strong><a class="headerlink" href="#option-asset" title="Permanent link">&para;</a></h2>
+<h3 id="covered-call"><strong>Covered Call</strong><a class="headerlink" href="#covered-call" title="Permanent link">&para;</a></h3>
 <p><strong>Covered Calls</strong> are a combination of:</p>
 <ul>
 <li>Short Call</li>
 <li>Long Asset</li>
 </ul>
+<p><center></p>
 <table>
 <thead>
 <tr>
@@ -1583,6 +1628,7 @@
 </tr>
 </tbody>
 </table>
+<p></center></p>
 <p>The terminology comes from the exposure to risk:</p>
 <ul>
 <li><strong>Naked</strong> - Does NOT own underlying asset; if assigned, <strong>must buy</strong> shares from open market; <strong>fully exposed</strong> to market risk</li>
@@ -1595,11 +1641,13 @@
 <p>The time 0 cashflow is <strong>non-positive</strong>, as the current stock price is the <strong>upper bound</strong> for a call.</p>
 <p>This is not a typical scenario for a short position, as shorts typically have positive cashflow as time 0.</p>
 </div>
+<h3 id="protective-put"><strong>Protective Put</strong><a class="headerlink" href="#protective-put" title="Permanent link">&para;</a></h3>
 <p><strong>Protective Puts</strong> are a combination of:</p>
 <ul>
 <li>Long Put</li>
 <li>Long Asset</li>
 </ul>
+<p><center></p>
 <table>
 <thead>
 <tr>
@@ -1626,6 +1674,7 @@
 </tr>
 </tbody>
 </table>
+<p></center></p>
 <p>The intention is for the put to <strong>protect the selling price</strong> of the asset:</p>
 <ul>
 <li><strong>Asset price increases</strong> - Dont exericse the put; sell at market price</li>
@@ -1637,6 +1686,7 @@
 <p class="admonition-title">Warning</p>
 <p>Covered calls and protective puts have the same mathematical payoff function, but the <strong>regions</strong> in which they take on those values are different.</p>
 </div>
+<h3 id="parellel-shifted"><strong>Parellel Shifted</strong><a class="headerlink" href="#parellel-shifted" title="Permanent link">&para;</a></h3>
 <p>Using Put Call Parity, it can be shown that the two combinations can also be made using an <strong>otherwise equivalent other type of option</strong> that has been upshifted using a bond:</p>
 <ul>
 <li><strong>Covered Call</strong> - Short Put with a Long Bond</li>
@@ -1658,40 +1708,586 @@
 \]</div>
 <h2 id="option-option"><strong>Option + Option</strong><a class="headerlink" href="#option-option" title="Permanent link">&para;</a></h2>
 <h3 id="spreads"><strong>Spreads</strong><a class="headerlink" href="#spreads" title="Permanent link">&para;</a></h3>
-<p>Same type of option</p>
+<p>Spreads are strategies that use two or more options of the <strong>SAME type</strong>.</p>
 <h4 id="bull-spread"><strong>Bull Spread</strong><a class="headerlink" href="#bull-spread" title="Permanent link">&para;</a></h4>
-<p>Two calls, one with higher strike, one buy one sell
-Net cost to setup
-Limit downside risk but caps upside risk
-benefit from upside, hence bull</p>
-<p>Aggressiveness &gt;&gt; Depending on how ITM</p>
-<p>Can also be constructud using puts</p>
+<p><strong>Bull Spreads</strong> are made up of</p>
+<ul>
+<li><strong>Long</strong> Call at <strong>lower Strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
+<li><strong>Short</strong> Call at <strong>higher Strike</strong> <span class="arithmatex">\(K_{2}\)</span></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This can easily be remembered by "Buy Low Sell High".</p>
+</div>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
+<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Short Call</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made -->
+<p><img alt="BULL_CALL_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BULL_CALL_SPREAD.png" /></p>
+<p>Given that call prices increases with the strike price, the strategy always involves a <strong>net cost</strong>:</p>
+<div class="arithmatex">\[
+    \text{Bull Call Spread Cost} = c_{0,k_{1}} - c_{0,k_{2}} \ge 0
+\]</div>
+<p>It is known as a <strong>Bull</strong> spread as it benefits from the <strong>price of the underlying increasing</strong>. It can be thought of as a long call that trades the <strong>unlimited upside potential for a lower cost</strong>. The relative size of strikes can be tailored to meet a variety of risk appetites or objectives.</p>
+<p>It is also possible to construct a bull spread <strong>using Puts</strong>:</p>
+<ul>
+<li>Long Put at lower strike <span class="arithmatex">\(K_{1}\)</span></li>
+<li>Short Put at higher strike <span class="arithmatex">\(K_{2}\)</span></li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
+<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Put</strong></td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Short Put</strong></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(-(K_{2} - K_{1})\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+<td align="center">0</td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made -->
+<p><img alt="BULL_PUT_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BULL_PUT_SPREAD.png" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Although it now uses puts, the same mmemonic of "Buy Low Sell High" can be used.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The spread is now <span class="arithmatex">\(K_{1} - K_{2}\)</span>, reflecting that is <strong>negative</strong>.</p>
+</div>
+<p>The key difference is that this strategy <strong>generates revenue at time 0 with non-positive payoff</strong> in future; can be thought of as the <strong>"short" variant</strong> to the bull spread:</p>
+<div class="arithmatex">\[
+    \text{Bull Put Spread Cost} = p_{0,k_{1}} - p_{0,k_{2}} \le 0
+\]</div>
+<p>Similarly, it is known as a bull spread because it benefits from price increases (<strong>lower loss when prices remain high</strong>). It can be thought of a short put with trades a <strong>lower maximum loss for lower starting revenue</strong>.</p>
+<p>The payoff for both differ by the strike spread. Using put call parity, it can be shown that the difference in starting cashflow is simply the <strong>PV of this strike spread</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{0,k_{1}} - p_{0,k_{1}} &amp;= S_{0} - K_{1} \cdot e^{-rt} \\
+    c_{0,k_{2}} - p_{0,k_{2}} &amp;= S_{0} - K_{2} \cdot e^{-rt} \\
+    (c_{0,k_{1}} - c_{0,k_{2}}) - (p_{0,k_{1}} - p_{0,k_{2}}) &amp;= (K_{2} - K_{1}) \cdot e^{-rt}
+\end{aligned}
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Recall that we described the put variant as a "short" variant of the bull spread. It is evident from the above that this is <strong>NOT technically true</strong>.</p>
+<p>The payoffs for the two variants are not equal and opposite. Thus, the starting cashflow is also not equal and opposite. The call spread <strong>costs more</strong> than the revenue of an equivalent put spread; though the difference is exactly equal to the difference in payoffs.</p>
+</div>
 <h4 id="bear-spread"><strong>Bear Spread</strong><a class="headerlink" href="#bear-spread" title="Permanent link">&para;</a></h4>
-<p>Opposite of bull spread
-benefit from price decrease</p>
-<h4 id="box-spread">Box Spread<a class="headerlink" href="#box-spread" title="Permanent link">&para;</a></h4>
-<p>Not technically a spread by defintiion because it uses both puts and calls
-Combination of bull and bear spread
-Constant payoff
-Risk free investment, akin to zcp</p>
-<p>Must be european
-American will risk early assignment on oe of the legs&gt;&gt; Ironyman</p>
+<p><strong>Bear Spreads</strong> are the OPPOSITE of bull spreads; they are made up of:</p>
+<ul>
+<li><strong>Short</strong> Put at <strong>lower strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
+<li><strong>Long</strong> Put at <strong>higher strike</strong> <span class="arithmatex">\(K_{2}\)</span></li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
+<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Short Put</strong></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put</strong></td>
+<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<p>Similarly, they can also be constructed using Calls:</p>
+<ul>
+<li><strong>Short</strong> Call at <strong>lower strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
+<li><strong>Long</strong> Call at <strong>higher strike</strong> <span class="arithmatex">\(K_{2}\)</span></li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
+<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Short Call</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(-(K_{2} - K_{1})\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made -->
+<p><img alt="BEAR_PUT_CALL_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BEAR_PUT_CALL_SPREAD.png" /></p>
+<p>The qualities of the bear spread <strong>mirror</strong> the bull spread:</p>
+<ul>
+<li>Known as Bear spreads as they benefit from price decreases or lower prices</li>
+<li>Put Approach can be thought of as a long put with lower upside but lower cost</li>
+<li>Call Approach can be thought of as short call with lower revenue but lower downside</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong>Call Approach</strong></th>
+<th align="center"><strong>Put Approach</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Bull Spread</td>
+<td align="center">Initial Cost, Subsequent Payoff</td>
+<td align="center">Initial Payoff, Subsequent Cost</td>
+</tr>
+<tr>
+<td align="left">Bear Spread</td>
+<td align="center">Initial Payoff, Subsequent Cost</td>
+<td align="center">Initial Cost, Subsequent Payoff</td>
+</tr>
+</tbody>
+</table>
+<h4 id="box-spread"><strong>Box Spread</strong><a class="headerlink" href="#box-spread" title="Permanent link">&para;</a></h4>
+<p><strong>Box Spreads</strong> are made up of:</p>
+<ul>
+<li>"Long" Bull Spread (Calls)</li>
+<li>"Long" Bear Spread (Puts)</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is not technically a spread by definition because it uses a combination of calls and options.</p>
+</div>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
+<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Bull</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Bear</strong></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made -->
+<p><img alt="BOX_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BOX_SPREAD.png" /></p>
+<p>The strategy has an <strong>initial cost</strong> and always results in a <strong>fixed positive payoff</strong> (riskless). It is essentially a <strong>Zero Coupon Bond</strong>; the two <strong>must be equivalent</strong> in the absence of arbitrage opportunities.</p>
+<p>Box spreads can ONLY be executed using <strong>European options</strong>. This is because all the underlying options <strong>exercised at the same time</strong> for the perfect offset resulting in the constant payoff; european ensures it all occurs at maturity. American options have the risk of one of the <strong>short positions being assigned early</strong>, with the other short position left unassigned or not in time to exercise the long positions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This was the downfall of the infamous WallStreetBets user 1r0nyman.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is possible to construct a "short" box spread by using the short variants of the bull &amp; bear spreads. In this case, the box spread is akin to <strong>borrowing money</strong>.</p>
+</div>
 <h4 id="butterfly-spread"><strong>Butterfly Spread</strong><a class="headerlink" href="#butterfly-spread" title="Permanent link">&para;</a></h4>
-<p>Buy call and sell calls
-Maximize around the midpoint
-believe in low volatility but dont want to get burnt</p>
+<p><strong>Butterfly Spreads</strong> are made up of:</p>
+<ul>
+<li>Long Option at <strong>lower strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
+<li>Short Option at middle strike <span class="arithmatex">\(K_{2}\)</span> X2</li>
+<li>Long Option at <strong>higher strike</strong> <span class="arithmatex">\(K_{3}\)</span></li>
+</ul>
+<p>The strike prices are chosen such that:</p>
+<ul>
+<li><span class="arithmatex">\(K_{2}\)</span> is the <strong>middle</strong> of <span class="arithmatex">\(K_{1}\)</span> and <span class="arithmatex">\(K_{3}\)</span></li>
+<li><span class="arithmatex">\(K_{2}\)</span> is approximately equal to the <strong>current stock price</strong></li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left">Call Approach</th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T} \lt K_{3}\)</span></th>
+<th align="center"><span class="arithmatex">\(S_{T} \gt K_{3}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call K1</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>TWO Short Call K2</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">-2 (S_{T] - K_{2})</td>
+<td align="center">-2 (S_{T] - K_{2})</td>
+</tr>
+<tr>
+<td align="left"><strong>Long Call K3</strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{3}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<p>The spread can be constructed using otherwise equivalent <strong>Puts</strong> as well with the exact same payoff:</p>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left">Put Approach</th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T} \lt K_{3}\)</span></th>
+<th align="center"><span class="arithmatex">\(S_{T} \gt K_{3}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Put K1</strong></td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>TWO Short Put K2</strong></td>
+<td align="center">-2(K_{2} - S_{T})</td>
+<td align="center">-2(K_{2} - S_{T})</td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put K3</strong></td>
+<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
+<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made Diagram -->
+<p><img alt="BUTTERFLY_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BUTTERFLY_SPREAD.png" /></p>
+<p>It is known as a Butterfly spread as the payoff diagram looks like it has "wings" on both sides. It is used when it is believed that the underlying asset has <strong>low volatility</strong>; staying around the <strong>same starting price</strong> <span class="arithmatex">\(K_{2}\)</span> while still having downside protection in the event large price movements.</p>
 <h4 id="calendar-spread"><strong>Calendar Spread</strong><a class="headerlink" href="#calendar-spread" title="Permanent link">&para;</a></h4>
-<p>Different expiration date?</p>
-<h3 id="combinations">Combinations<a class="headerlink" href="#combinations" title="Permanent link">&para;</a></h3>
-<p>Different type of options</p>
+<p><strong>Calendar Spreads</strong> are made up of:</p>
+<ul>
+<li>Short Option with <strong>shorter maturity</strong> t</li>
+<li>Long Option with <strong>longer maturity</strong> T</li>
+</ul>
+<p>The payoff of the spread is determined at <strong>expiration of the shorter maturity option</strong>, which involves selling the longer dated call:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Calendar Spread</th>
+<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very low below <span class="arithmatex">\(K\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very close to <span class="arithmatex">\(K\)</span></strong></th>
+<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very high above <span class="arithmatex">\(K\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Short Call</strong></td>
+<td align="center">Deep OTM; no assignment</td>
+<td align="center">Assigned for small amount (if any at all)</td>
+<td align="center">Assigned for intrinsic value</td>
+</tr>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">Deep OTM; worthless</td>
+<td align="center">High market value (Theta)</td>
+<td align="center">Deep ITM; market price close to intrinsic value</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center">~0</td>
+<td align="center">Long Call Market Price</td>
+<td align="center">~0</td>
+</tr>
+</tbody>
+</table>
+<!-- Self Made -->
+<p><img alt="CALENDAR_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/CALENDAR_SPREAD.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Although it looks similar to a butterfly spread, the key difference is that the diagram is <strong>non-linear</strong>, reflecting the relationship between option prices and underlying asset prices.</p>
+</div>
+<p>Given that option prices increases with the strike price, the strategy always involves a <strong>net cost</strong>:</p>
+<div class="arithmatex">\[
+    \text{Bull Call Spread Cost} = c_{0,T} - c_{0,t} \ge 0
+\]</div>
+<p>It is known as a <strong>Calendar Spread</strong> as it making use of the <strong>option's time value</strong> to make money. There a variety of variations that can be constructed:</p>
+<ul>
+<li><strong>Neutral Spread</strong> - ATM Options; highest payoff when <strong>price remains the same</strong></li>
+<li><strong>Bullish Spread</strong> - OTM Options; highest payoff when <strong>price increases to specified target</strong></li>
+<li><strong>Bearish Spread</strong> - ITM Options; highest payoff when <strong>price decreases to specified target</strong></li>
+</ul>
+<h3 id="combinations"><strong>Combinations</strong><a class="headerlink" href="#combinations" title="Permanent link">&para;</a></h3>
+<p>Combination are strategies that use two or more options of the <strong>DIFFERENT types</strong>.</p>
 <h4 id="straddle"><strong>Straddle</strong><a class="headerlink" href="#straddle" title="Permanent link">&para;</a></h4>
-<p>Put &amp; call
-benefit from high volatility</p>
+<p><strong>Straddles</strong> are made up of:</p>
+<ul>
+<li>Long Call (ATM)</li>
+<li>Long Put (ATM)</li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left">Portfolio</th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
+<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put</strong></td>
+<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made -->
+<p><img alt="STRADDLE_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRADDLE_COMBINATION.png" /></p>
+<p>It is known as a <strong>Straddle</strong> as the payoff diagram looks like a straddle position from above. It is used when the underlying asset is believed to have <strong>high volatility</strong> and <strong>large price movements</strong> in either direction are expected.</p>
 <h4 id="strangle"><strong>Strangle</strong><a class="headerlink" href="#strangle" title="Permanent link">&para;</a></h4>
+<p><strong>Strangles</strong> are made up of:</p>
+<ul>
+<li>Long Call (OTM; <span class="arithmatex">\(K_{1}\)</span>)</li>
+<li>Long Put (OTM; <span class="arithmatex">\(K_{2}\)</span>)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Portfolio</th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
+<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call <span class="arithmatex">\(K_{1}\)</span></strong></td>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put <span class="arithmatex">\(K_{2}\)</span></strong></td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center">0</td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+</tr>
+</tbody>
+</table>
+<!-- Self Made Diagram -->
+<p><img alt="STRANGLE_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRANGLE_COMBINATION.png" /></p>
+<p>It is known as a <strong>Strangle</strong> because the two OTM strike prices appear to choke the current market price of the asset from both sides. It is meant to be a <strong>cheaper straddle</strong>, with the tradeoff of only benefitting when there are very large price movements.</p>
 <p>CHeaper straddle, but need more to benefit</p>
-<h4 id="strips-straps"><strong>Strips &amp; Straps</strong><a class="headerlink" href="#strips-straps" title="Permanent link">&para;</a></h4>
+<h4 id="straps-strips"><strong>Straps &amp; Strips</strong><a class="headerlink" href="#straps-strips" title="Permanent link">&para;</a></h4>
+<p><strong>Straps &amp; Strips</strong> are variations of of Straddles where two of one type of option is used instead of one:</p>
+<ul>
+<li><strong>Straps</strong> - Two Long Calls &amp; One Long Puts</li>
+<li><strong>Strips</strong> - One Long Call &amp; Two Long Puts</li>
+</ul>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Straps</strong></th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
+<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Two Long Call</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(2(S_{T} - K)\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put</strong></td>
+<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
+<td align="center"><span class="arithmatex">\(2(S_{T} - K)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<p><center></p>
+<table>
+<thead>
+<tr>
+<th align="left"><strong>Strips</strong></th>
+<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
+<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Long Call</strong></td>
+<td align="center">0</td>
+<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
+</tr>
+<tr>
+<td align="left"><strong>Long Put</strong></td>
+<td align="center"><span class="arithmatex">\(2(K - S_{T})\)</span></td>
+<td align="center">0</td>
+</tr>
+<tr>
+<td align="left"><strong>Net Portfolio</strong></td>
+<td align="center"><span class="arithmatex">\(2(K - S_{T})\)</span></td>
+<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
+</tr>
+</tbody>
+</table>
+<p></center></p>
+<!-- Self Made Diagram -->
+<p><img alt="STRAPS_STRIPS_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRAPS_STRIPS_COMBINATION.png" /></p>
+<p>Strips and Straps are known as such due to trading floor slang:</p>
+<ul>
+<li><strong>Straps</strong> - Gains more on upward movements (Bullish); <em>strapped</em> on for the ride</li>
+<li><strong>Strips</strong> - Gains more on downward movements (Bearish); <em>stripped</em> of value</li>
+</ul>
+<p>They are meant to be a <strong>more expensive straddle</strong> that has a higher payoff when the price moves in a specified direction. The payoff in the specified direction increases twice as much as an ordinary straddle (reflecting that double the number of options were bought).</p>
+<p>They are used when it is believed that price movement in one direction is more likely than the other, while stil wanting to benefit in the even price moves the other way. The preferred direction gains increases in payoff <strong>twice as much</strong> as an ordina</p>
 <p>One direction omre favoured to the other</p>
-<h4 id="collarrange">Collar/Range<a class="headerlink" href="#collarrange" title="Permanent link">&para;</a></h4>
+<h4 id="range-forward"><strong>Range Forward</strong><a class="headerlink" href="#range-forward" title="Permanent link">&para;</a></h4>
 <h3 id="synthetic-strategies">Synthetic Strategies<a class="headerlink" href="#synthetic-strategies" title="Permanent link">&para;</a></h3>
 <p>Custom strategies, intuition</p>
 
