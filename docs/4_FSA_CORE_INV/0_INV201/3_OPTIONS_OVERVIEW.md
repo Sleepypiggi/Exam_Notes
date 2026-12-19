@@ -17,6 +17,7 @@ An option contract is only in force for limited time (ranging from days to years
 * **European Option** - Exercise ONLY on the Expiration date (Default)
 * **American Option** - Exercise ANYTIME while it is in force
 * **Bermudean Option** - Exercise only during specified time periods
+* The name of the different type options has nothing to do with where the options are available to be traded; the naming is largely due to historical reasons
 
 !!! Tip
 
@@ -26,9 +27,9 @@ An option contract is only in force for limited time (ranging from days to years
     * "A" for American for Anytime
     * "B" for Bermudean for Between (European and American)
 
-!!! Warning
+!!! Note
 
-    The name of the different type options has nothing to do with where the options are available to be traded; the naming is largely due to historical reasons. 
+    The maturity for shorter term options is often expressed in terms of **Days to Expiration** (DTE). For instance, a call expiring in 90 days is known as a 90 DTE Call.
 
 The key to understanding options is that the option holder will **only exercise their right when it is favourable for them** to do so:
 
