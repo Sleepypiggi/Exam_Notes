@@ -15,7 +15,7 @@
     
     
       
-        <title>**Black Scholes Model** - Exam Notes</title>
+        <title>B/S Model - Exam Notes</title>
       
     
     
@@ -103,7 +103,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              **Black Scholes Model**
+              B/S Model
             
           </span>
         </div>
@@ -1211,12 +1211,14 @@
 
   
   
+    
+  
   
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
       
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" checked>
       
       
       
@@ -1237,12 +1239,14 @@
               
   
   
+    
+  
   
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
       
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4_1" type="checkbox" id="__nav_4_1" >
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4_1" type="checkbox" id="__nav_4_1" checked>
       
       
       
@@ -1335,8 +1339,119 @@
   
   
     <li class="md-nav__item">
-      <a href="../5_MULTINOMIAL_MODELS.md" class="md-nav__link">
+      <a href="../6_MULTINOMIAL_MODELS/" class="md-nav__link">
         Multinomial Models
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          B/S Model
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        B/S Model
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rate-of-return-distribution" class="md-nav__link">
+    Rate of Return Distribution
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volatility-drag" class="md-nav__link">
+    Volatility Drag
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asset-price-distribution" class="md-nav__link">
+    Asset Price Distribution
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-pricing" class="md-nav__link">
+    Option Pricing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations-of-black-scholes" class="md-nav__link">
+    Limitations of Black Scholes
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../99_CALCULUS_PRIMER/" class="md-nav__link">
+        Ordinary Calculus Primer
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8_STOCHASTIC_CALCULUS/" class="md-nav__link">
+        Stochastic Calculus
       </a>
     </li>
   
@@ -1383,6 +1498,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#rate-of-return-distribution" class="md-nav__link">
+    Rate of Return Distribution
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volatility-drag" class="md-nav__link">
+    Volatility Drag
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asset-price-distribution" class="md-nav__link">
+    Asset Price Distribution
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-pricing" class="md-nav__link">
+    Option Pricing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limitations-of-black-scholes" class="md-nav__link">
     Limitations of Black Scholes
   </a>
@@ -1405,13 +1548,308 @@
 
 
 <h1 id="black-scholes-model"><strong>Black Scholes Model</strong><a class="headerlink" href="#black-scholes-model" title="Permanent link">&para;</a></h1>
-<p>Founded by Black and Scholes in 1970, further expanded upon by Merton in 1970 - Black Scholes Merton model</p>
-<p>Brownion Motion
-Distributon of stock
-Lognormal distribution
-Probability
-CI
-Moment</p>
+<p>The Black Scholes Merton model is an option pricing model in <strong>continuous time</strong>. The name of the model is derived from the three individuals who helped develop it. The B/S model is rooted in <strong>stochastic calculus</strong>, but the majority of this section will avoid stochastic calculus to first build a strong understanding. The exact stochastic calculus treatment will be covered in the next section.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The tree model will result in the B/S model as the number of periods and possible price movements increase to infinity.</p>
+</div>
+<p>The model assumes that asset prices follow a <strong>Geometric Brownian Motion</strong>, which can be expressed as the following:</p>
+<div class="arithmatex">\[
+    S_{t} = S_{0} \cdot e^{\left(\mu - \frac{1}{2}\sigma^{2} \right)t + \sigma \cdot Z_{t}}
+\]</div>
+<p><span class="arithmatex">\(Z_{t}\)</span> is known as a <strong>Standard Brownian Motion</strong> variable, which is the centerpiece of stochastic calculus. At this juncture it is sufficient to know that it is normally distributed;</p>
+<div class="arithmatex">\[
+    Z_{t} \sim N(0, t)
+\]</div>
+<p>The other two parameters are straightforward:</p>
+<ul>
+<li><span class="arithmatex">\(\mu\)</span> - Continuously compounded <strong>expected</strong> return on the stock (annualized)</li>
+<li><span class="arithmatex">\(\sigma\)</span> - <strong>Standard deviation</strong> of the continously compounded rate of return (annualized)</li>
+</ul>
+<h2 id="rate-of-return-distribution"><strong>Rate of Return Distribution</strong><a class="headerlink" href="#rate-of-return-distribution" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(X\)</span> be the random variable denoting the rate of return on the stock:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    S_{t} &amp;= S_{0} \cdot e^{Xt} \\
+    e^{Xt} &amp;= \frac{S_{t}}{S_{0}} \\
+    Xt
+    &amp;= \ln \frac{S_{t}}{S_{0}} \\
+    &amp;= \frac{1}{t} \ln \frac{S_{t}}{S_{0}} \\
+    &amp;= \frac{1}{t} \ln e^{\left(\mu - \frac{1}{2}\sigma^{2} \right)t + \sigma \cdot Z_{t}} \\
+    &amp;= \frac{1}{t} \left(\mu - \frac{1}{2}\sigma^{2} \right)t + \sigma \cdot   \\
+    &amp;= \mu - \frac{1}{2}\sigma^{2} + \frac{\sigma}{t} Z_{t}
+\end{aligned}
+\]</div>
+<p>Since <span class="arithmatex">\(Z_{t}\)</span> is normal and linear combinations of normal variables are normal, <span class="arithmatex">\(X\)</span> is <strong>normally distributed</strong> as well:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E(X)
+    &amp;= E \left(\mu - \frac{1}{2}\sigma^{2} + \frac{\sigma}{t} Z_{t} \right) \\
+    &amp;= \mu - \frac{1}{2}\sigma^{2} + \frac{\sigma}{t} E(Z_{t}) \\
+    &amp;= \mu - \frac{1}{2}\sigma^{2} + \frac{\sigma}{t} (0) \\
+    &amp;= \mu - \frac{1}{2}\sigma^{2} \\
+    \\
+    \text{Var}(X)
+    &amp;= \text{Var} \left(\mu - \frac{1}{2}\sigma^{2} + \frac{\sigma}{t} Z_{t} \right) \\
+    &amp;= \text{Var} \left(\mu - \frac{1}{2}\sigma^{2} \right) + \left(\frac{\sigma}{t} \right)^{2} + \text{Var}(Z_{t}) \\
+    &amp;= 0 + \frac{\sigma^{2}}{t^{2}} (t) \\
+    &amp;= \frac{\sigma^{2}}{t} \\
+    \\
+    \therefore X &amp;\sim N \left(\mu - \frac{1}{2}\sigma^{2}, \frac{\sigma^{2}}{t} \right)
+\end{aligned}
+\]</div>
+<h2 id="volatility-drag"><strong>Volatility Drag</strong><a class="headerlink" href="#volatility-drag" title="Permanent link">&para;</a></h2>
+<p>Notice that the definitions are worded in a specific manner, but is still prone to confusion:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \mu &amp;\ne E(X) \\
+    \sigma &amp;= \text{Var}(X)
+\end{aligned}
+\]</div>
+<p><span class="arithmatex">\(\mu\)</span> is the continuously compounded rate of return <em>implied</em> by the <strong>Expected Stock Price</strong>, while <span class="arithmatex">\(E(X)\)</span> is the <strong>direct expectation</strong> on the rate of return:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E(S_{t})
+    &amp;= E \left [S_{0} \cdot e^{\left(\mu - \frac{1}{2}\sigma^{2} \right)t + \sigma \cdot Z_{t}} \right] \\
+    &amp;= S_{0} \cdot e^{\left(\mu - \frac{1}{2}\sigma^{2} \right)t} \cdot E(e^{\sigma \cdot Z_{t}}) \\
+    &amp;= S_{0} \cdot e^{\left(\mu - \frac{1}{2}\sigma^{2} \right)t} \cdot \underbrace{e^{\frac{1}{2}\sigma^{2}t}}_{\text{MGF}} \\
+    &amp;= S_{0} \cdot e^{\mu t}
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In essence, the difference is due to different approaches to calculating return; neither are wrong but it is important to know the difference.</p>
+</div>
+<p>It can be shown via <strong>Jensen's Inequality</strong> for non-linear, concave functions that <span class="arithmatex">\(E(X)\)</span> will always be smaller.</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E[f(y)] &amp;\lt f[E(y)] \\
+    \\
+    X &amp;= \frac{1}{t} \ln \frac{S_{t}}{S_{0}} \\
+    E(X) &amp;=  \frac{1}{t} E \left(\ln \frac{S_{t}}{S_{0}} \right) \\
+    \\
+    \mu &amp;= \frac{1}{t} \ln \frac{E(S_{t})}{S_{0}} \\
+    \\
+    f &amp;= \ln (.) \\
+    \therefore E(X) &amp;\lt \mu \\
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Another method to prove it using the fact that the Geometric Mean will <strong>always be smaller</strong> than the Arithmetic Mean:</p>
+<ul>
+<li><span class="arithmatex">\(\mu\)</span> - Arithmetic Mean of the returns</li>
+<li><span class="arithmatex">\(E(X)\)</span> - Geometric Mean of the returns</li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    \text{GM} &amp;\lt \text{AM} \\
+    e^{E(\ln y)} &amp;\lt E(y) \\
+    \\
+    y &amp;= \frac{S_{t}}{S_{0}} \\
+    \\
+    E(X) &amp;= e^{E \left(\ln \frac{S_{t}}{S_{0}} \right)t} \\
+    \mu &amp;= E \left (\ln \frac{S_{t}}{S_{0}} \right)t \\
+    \\
+    \therefore \frac{E(X)}{t} &amp;\lt \frac{\mu}{t} \\
+    E(X) &amp;\lt \mu
+\end{aligned}
+\]</div>
+</div>
+<p>The difference is often known as the <strong>Volatility Drag</strong>. It encapsulates the idea that losses are more damaging than gains when compounding, all else equal:</p>
+<ul>
+<li>Initial losses require larger gains to offset the impact</li>
+<li>Initial gains result in larger losses</li>
+</ul>
+<div class="arithmatex">\[
+    \text{Volatility Drag} = \frac{1}{2} \sigma^{2}
+\]</div>
+<h2 id="asset-price-distribution"><strong>Asset Price Distribution</strong><a class="headerlink" href="#asset-price-distribution" title="Permanent link">&para;</a></h2>
+<p>Given that the rate of return is normally distributed, the log of the asset price is normally distributed (linear combination). Thus, the underlying asset price can be said to be <strong>lognormally distributed</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    S_{t} &amp;= S_{0} e^{Xt} \\
+    \ln S_{t} &amp;= \ln S_{0} + Xt \\
+    \\
+    E(\ln S_{t})
+    &amp;= \ln S_{0} + E(Xt) \\
+    &amp;= \ln S_{0} + (\mu - \frac{1}{2}\sigma^{2})t \\
+    \\
+    \text{Var}(\ln S_{t})
+    &amp;= t^{2} \text{Var}(X) \\
+    &amp;= t^{2} \cdot \frac{\sigma^{2}}{t} \\
+    &amp;= \sigma^{2} t \\
+    \\
+    \ln S_{t} &amp;\sim N \left(\ln S_{0} + (\mu - \frac{1}{2}\sigma^{2})t, \sigma^{2} t \right) \\
+    \therefore S_{t} \sim \text{Lognormal} 
+\end{aligned}
+\]</div>
+<p>The direct lognormal distribution parameters are <strong>MUCH more complicated</strong> than using the normal distribution via the log. Thus, it is better to convert to the logged asset price before performing any calculations.</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E(S_{t}) &amp;= S_{0} \cdot e^{\mu t} \\
+    \\
+    E(S_{t}^{2})
+    &amp;= E \left(S^{2}_{0} e^{2 \left [\left(\mu - \frac{1}{2}\sigma^{2} \right)t + \sigma Z_{t} \right]} \right) \\
+    &amp;= E \left(S^{2}_{0} e^{(2 \mu - \sigma^{2})t + 2 \sigma Z_{t}} \right) \\
+    &amp;= S^{2}_{0} e^{(2 \mu - \sigma^{2})t} \cdot E(e^{2 \sigma Z_{t}}) \\
+    &amp;= S^{2}_{0} e^{(2 \mu - \sigma^{2})t} \cdot \underbrace{e^{\frac{1}{2}t \cdot (2 \sigma Z_{t})^{2}}}_{\text{MGF}} \\
+    &amp;= S^{2}_{0} e^{(2 \mu - \sigma^{2})t} \cdot e^{2t \sigma^{2}} \\
+    &amp;= S^{2}_{0} \cdot e^{(2 \mu + \sigma^{2})t} \\
+    \\
+    \text{Var}(S_{t})
+    &amp;= E(S_{t}^{2}) - [E(S_{t})]^{2} \\
+    &amp;= S^{2}_{0} \cdot e^{(2 \mu + \sigma^{2})t} - S^{2}_{0} \cdot e^{2 \mu t} \\
+    &amp;= S^{2}_{0} \cdot e^{2 \mu t} \cdot e^{\sigma^{2}t} - S^{2}_{0} \cdot e^{2 \mu t} \\
+    &amp;= S^{2}_{0} \cdot e^{2 \mu t} (e^{\sigma^{2}t} - 1) \\
+    \\
+    \therefore S_{t} &amp;\sim \text{LN} \left(S_{0} \cdot e^{\mu t}, S^{2}_{0} \cdot e^{2 \mu t} (e^{\sigma^{2}t} - 1) \right)
+\end{aligned}
+\]</div>
+<p>Consider the probability of the asset price falling below the strike price at a given time:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    P(S_{t} \lt K)
+    &amp;= P(\ln S_{t} \lt \ln K) \\
+    &amp;= P(Z \lt \frac{\ln K - E(\ln S_{T})}{\sqrt{\text{Var}(\ln S_{T})}}) \\
+    &amp;= P(Z \lt \frac{\ln K - \ln S_{0} - (\mu - \frac{1}{2}\sigma^{2})t}{\sqrt{\sigma^{2} t}}) \\
+    &amp;= P(Z \lt \frac{\ln \frac{K}{S_{0}} - (\mu - \frac{1}{2}\sigma^{2})t}{\sigma \sqrt{t}}) \\
+    &amp;= P(Z \lt - \frac{\ln \frac{S_{0}}{K} + (\mu - \frac{1}{2}\sigma^{2})t}{\sigma \sqrt{t}}) \\
+    &amp;= \Phi(- \hat{d}_{2}) \\
+    \\
+    P(S_{t} \gt K)
+    &amp;= 1 -  P(S_{t} \lt K) \\
+    &amp;= \underbrace{1 -  \Phi(- \hat{d}_{2})}_{\text{Symmetrical about 0}} \\
+    &amp;= \Phi(\hat{d}_{2})
+\end{aligned}
+\]</div>
+<p>We also define another similar quantity <span class="arithmatex">\(\hat{d}_{1}\)</span>, with the key difference being the <strong>sign inside</strong> the return component:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \hat{d}_{1}
+    &amp;= \frac{\ln \frac{S_{0}}{K} + (\mu + \frac{1}{2}\sigma^{2})t}{\sigma \sqrt{t}} \\
+    &amp;= \hat{d}_{2} + \sigma \sqrt{t}
+\end{aligned}
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><span class="arithmatex">\(\Phi(d_{1})\)</span> and <span class="arithmatex">\(\Phi(d_{2})\)</span> are <strong>NOT complements</strong>:</p>
+<ul>
+<li><span class="arithmatex">\(\Phi(d_{2})\)</span> is the <strong>probability</strong> of the asset price being above the strike</li>
+<li><span class="arithmatex">\(\Phi(d_{1})\)</span> is the <strong>Delta</strong> of the option</li>
+</ul>
+</div>
+<h2 id="option-pricing"><strong>Option Pricing</strong><a class="headerlink" href="#option-pricing" title="Permanent link">&para;</a></h2>
+<p>The same RN valuation method from the tree model can be applied as well. However, several changes to the above results need to be made in the RN world:</p>
+<ul>
+<li>The <span class="arithmatex">\(\boldsymbol{Q}\)</span> is used to denote that the process is in a RN world</li>
+<li>All instances of <span class="arithmatex">\(\mu\)</span> are replaced with <span class="arithmatex">\(r\)</span></li>
+<li>Hat accent is removed, leaving just <span class="arithmatex">\(d_{1}\)</span> and <span class="arithmatex">\(d_{2}\)</span></li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    S^{\boldsymbol{Q}}_{t} &amp;= S_{0} \cdot e^{\left(r - \frac{1}{2}\sigma^{2} \right)t + \sigma \cdot Z_{t}} \\
+    \\
+    P(S_{t}^{\boldsymbol{Q}} \lt K)
+    &amp;= \hat{\Phi}( - d_{2}) \\
+    &amp;= P(Z \lt - \frac{\ln \frac{S_{0}}{K} + (r - \frac{1}{2}\sigma^{2})t}{\sigma \sqrt{t}})
+\end{aligned}
+\]</div>
+<p>Consider a European Call. Using the RN valuation method, its price can be expressed as:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{0} &amp;= e^{-rt} \cdot E^{\boldsymbol{Q}} [\max (S_{T} - K)] \\
+    \\
+    E^{\boldsymbol{Q}} [\max (S_{T} - K)]
+    &amp;= E^{\boldsymbol{Q}} [S_{T} - K | S_{T} \gt K] \cdot P^{\boldsymbol{Q}}(S_{T} \gt K)
+    + \underbrace{E^{\boldsymbol{Q}} [0 | S_{T} \le K] \cdot P^{\boldsymbol{Q}}(S_{T} \le K)}_{0} \\
+    &amp;= (E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K] - K) \cdot P^{\boldsymbol{Q}}(S_{T} \gt K) \\
+    &amp;= E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K] \cdot P^{\boldsymbol{Q}}(S_{T} \gt K) - K \cdot P^{\boldsymbol{Q}}(S_{T} \gt K) \\
+    &amp;= E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K] \cdot \Phi (d_{2}) - K \cdot \Phi (d_{2})
+\end{aligned}
+\]</div>
+<p>The formal proof for the conditional expectation is tedious and will be at the end of this subsection. Skipping to the final result:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K]
+    &amp;= S_{0}e^{-rt} \cdot \frac{\Phi(d_{1})}{\Phi(d_{2})} \\
+    \therefore c_{0}
+    &amp;= e^{-rt} [S_{0}e^{-rt} \cdot \Phi(d_{1}) -  K \cdot \Phi (d_{2})] \\
+    &amp;= S_{0} \Phi(d_{1}) - Ke^{-rt} \Phi (d_{2})
+\end{aligned}
+\]</div>
+<p>Using put call parity, the price of an equivalent put can be easily derived:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{0} - p_{0} &amp;= S_{0} - Ke^{-rt} \\
+    p_{0}
+    &amp;= c_{0} - S_{0} + Ke^{-rt} \\
+    &amp;= S_{0} \Phi (d_{1}) - Ke^{-rt} \Phi (d_{2}) - S_{0} + Ke^{-rt} \\
+    &amp;= S_{0} (\Phi (d_{1}) - 1) + Ke^{-rt} (1 - \Phi (d_{2})) \\
+    &amp;= S_{0} (-1) (1 - \Phi (d_{1})) + Ke^{-rt} (1 - \Phi (d_{2})) \\
+    &amp;= - S_{0} \Phi (-d_{1}) + Ke^{-rt} \Phi (-d_{2}) \\
+    &amp;= Ke^{-rt} \Phi (-d_{2}) - S_{0} \Phi (-d_{1})
+\end{aligned}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The major change is from Calls to Puts is that the <strong>signs are flipped</strong> - the two components flip signs and the two ds become negative.</p>
+</div>
+<p>The full proof of the conditional expectation is below:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K]
+    &amp;= \frac{E^{\boldsymbol{Q}} [S_{T} \cdot 1_{S_{T} \gt K}]}{P^{\boldsymbol{Q}}(S_{T} \gt K)} \\
+    &amp;= \frac{E^{\boldsymbol{Q}} [S_{T} \cdot 1_{S_{T} \gt K}]}{\Phi (d_{2})} \\
+    \\
+    Z_{t} &amp;= \sqrt{T} Z \\
+    S_{T} &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t + \sigma \cdot \sqrt{T} z}
+    \\
+    E^{\boldsymbol{Q}} [S_{T} \cdot 1_{S_{T} \gt K}]
+    &amp;= \int^{\infty}_{-d_{2}} S_{T} \cdot \phi(Z) \\
+    &amp;= \int^{\infty}_{-d_{2}} S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t + \sigma \cdot \sqrt{T} z} \cdot \phi(Z) \\
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} \int^{\inf}_{-d_{2}} e^{\sigma \sqrt{T} z} \cdot \phi(Z) \\
+    \\
+    \phi(Z)
+    &amp;= \frac{1}{\sqrt{2 \pi \sigma^{2}}} e^{-\frac{1}{2} \cdot \frac{(z - \mu)^{2}}{\sigma^{2}}} \\
+    &amp;= \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} \cdot z^{2}} \\
+    \\
+    \therefore E^{\boldsymbol{Q}} [S_{T} \cdot 1_{S_{T} \gt K}]
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} \int^{\infty}_{-d_{2}} e^{\sigma \sqrt{T} z} \cdot \frac{1}{\sqrt{2 \pi}} e^{-\frac{1}{2} \cdot z^{2}} \\
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} \int^{\infty}_{-d_{2}} \frac{1}{\sqrt{2 \pi}} e^{\sigma \sqrt{T} z - \frac{1}{2} \cdot z^{2}} \\
+    \\
+    \underbrace{\sigma \sqrt{T}}_{a} z - \frac{1}{2} \cdot z^{2}
+    &amp;= az - \frac{1}{2} z^{2} \\
+    &amp;= - \frac{1}{2} (z^{2} - 2az) \\
+    &amp;= - \frac{1}{2} (z^{2} - 2az + a^{2} - a^{2}) \\
+    &amp;= - \frac{1}{2} [(z - a)^{2} - a^{2}] \\
+    &amp;= - \frac{(z - a)^{2}}{2} + \frac{a^{2}}{2} \\ 
+    \\
+    \therefore E^{\boldsymbol{Q}} [S_{T} \cdot 1_{S_{T} \gt K}]
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} \int^{\infty}_{-d_{2}} \frac{1}{\sqrt{2 \pi}} e^{ - \frac{(z - a)^{2}}{2} + \frac{a^{2}}{2}} \\
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} e^{\frac{a^{2}}{2}} \int^{\infty}_{-d_{2}} \frac{1}{\sqrt{2 \pi}} e^{ - \frac{(z - a)^{2}}{2}} \\
+    &amp;= S_{0} \cdot e^{(r - \frac{1}{2}\sigma^{2})t} e^{\frac{1}{2} \sigma^{2} t} \int^{\infty}_{-d_{2}} \frac{1}{\sqrt{2 \pi}} e^{ - \frac{(z - a)^{2}}{2}} \\
+    &amp;= S_{0} \cdot e^{rt} \int^{\infty}_{-d_{2}} \frac{1}{\sqrt{2 \pi}} e^{ - \frac{(z - a)^{2}}{2}} \\
+    &amp;= S_{0} \cdot e^{rt} \Phi (-d_{2} - a) \\
+    &amp;= S_{0} \cdot e^{rt} \Phi (-d_{2} - \sigma \sqrt{T}) \\
+    &amp;= S_{0} \cdot e^{rt} \Phi (d_{2} + \sigma \sqrt{T}) \\
+    &amp;= S_{0} \cdot e^{rt} \Phi (d_{1}) \\
+    \\
+    \therefore E^{\boldsymbol{Q}} [S_{T}| S_{T} \gt K] &amp;= S_{0} \cdot e^{rt} \frac{\Phi (d_{1})}{\Phi (d_{2})}
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The limits of the integration are meant to represent <span class="arithmatex">\(S_{T} \gt K\)</span>. As seen from previous results, in terms of the standard normal variable:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    P(S_{t} \gt K)
+    &amp;= \Phi(d_{2}) \\
+    &amp;= P(Z \lt d_{2}) \\
+    &amp;= P(Z \gt -d_{2})
+\end{aligned}
+\]</div>
+</div>
 <h2 id="limitations-of-black-scholes"><strong>Limitations of Black Scholes</strong><a class="headerlink" href="#limitations-of-black-scholes" title="Permanent link">&para;</a></h2>
 
 
@@ -1428,6 +1866,42 @@ Moment</p>
       </main>
       
         <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../6_MULTINOMIAL_MODELS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Multinomial Models" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              Multinomial Models
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../99_CALCULUS_PRIMER/" class="md-footer__link md-footer__link--next" aria-label="Next: Ordinary Calculus Primer" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              Ordinary Calculus Primer
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
