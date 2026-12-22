@@ -1,6 +1,6 @@
 # **Tree Models: Binomial Model**
 
-**Tree Models** are an option pricing model  where the underlying asset price is modelled in **discrete time**. Over multiple periods, the asset price movement resembles a tree, hence the name. Although it is not representative of actual asset prices, it serves as a simple model to build key intuition around option pricing.
+**Tree Models** are an option pricing model where the underlying asset price is modelled in **discrete time**. Over multiple periods, the asset price movement resembles a tree, hence the name. Although it is not representative of actual asset prices, it serves as a simple model to build key intuition around option pricing.
 
 The most basic variation is known as the **Binomial Model**, where it is assumed that the asset price can only move in **two possible ways** each period (hence Binomial). For simplicity, we will first consider a **one-period** binomial model where there is only one future time $T$:
 

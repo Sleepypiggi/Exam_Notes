@@ -72,7 +72,10 @@ nav:
       - Options Overview: 4_FSA_CORE_INV/0_INV201/3_OPTIONS_OVERVIEW.md
       - Option Strategies: 4_FSA_CORE_INV/0_INV201/4_OPTION_STRATEGIES.md
       - Binomial Models: 4_FSA_CORE_INV/0_INV201/5_BINOMIAL_MODELS.md
-      - Multinomial Models: 4_FSA_CORE_INV/0_INV201/5_MULTINOMIAL_MODELS.md
+      - Multinomial Models: 4_FSA_CORE_INV/0_INV201/6_MULTINOMIAL_MODELS.md
+      - B/S Model: 4_FSA_CORE_INV/0_INV201/7_BLACK_SCHOLES_MODEL.md
+      - Ordinary Calculus Primer: 4_FSA_CORE_INV/0_INV201/99_CALCULUS_PRIMER.md
+      - Stochastic Calculus: 4_FSA_CORE_INV/0_INV201/8_STOCHASTIC_CALCULUS.md
 
 markdown_extensions:
 
