@@ -9,7 +9,7 @@ They are random variables used to describe how something uncertain **evolves ove
 
 ## **Brownian Motion**
 
-Brownian Motion is denoted by ${W_{t}}_{t \gt 0}$ is a **specific type** of stochastic process with the following properties:
+Brownian Motion is denoted by ${W_{t}}_{t \gt 0}$ is a **specific type** of stochastic process with the following definition:
 
 1. The process **starts at 0**
 2. The process is **continuous** in time
@@ -77,11 +77,119 @@ $$
     \end{aligned}
     $$
 
+### **Markov Property**
+
+The first key property of BMs is known as the **Markov Property**. The key idea is that ONLY **current value** of the stochastic process is useful in predicting future values of the BM process; the **path to the current time is irrelevant**.
+
+!!! Note
+
+    This is similar to the memoryless property of the exponential distribution.
+
+Mathematically speaking, there are two levels to the markov property
+
+* Normal - $W_{t} | \mathcal{f}_{s} = W_{t} | W_{s}$
+* Strong - $W_{t} - W_{s} \perp \mathcal{f}_{s}$
+
+$\mathcal{f}$ is known the **Filtration**, which is a *set* that contains **all observable information up till and including** the specified time. The filtration grows over time; the filtration at one time is a subset of the filtration at a future time.
+
+$$
+\begin{aligned}
+    \mathcal{f} &= \text{{All observable information up}} \\
+    \mathcal{f}_{s} \subsetqeq \mathcal{f}_{t}
+\end{aligned}
+$$
+
+The normal variant states the distribution conditional knowing everything up to this point and the distribution knowing *only* the most recent outcome is the same; in other words, **everything else that happened before the current outcome is not useful** in predicting the future price as it did not change the distribution.
+
+The strong variant makes a similar claim. To better understand it, consider the following:
+
+$$
+     W_{t} = W_{s} + (W_{t} - W_{s})
+$$
+
+Since the increment is independent of $\mathcal{f}_{s}$, $W_{t}$ is only dependent on the filtration through the current asset price (most recent outcome). All other information included in the filtration is not relevant.
+
+### **Martingale Property**
+
+The other key property of BMs is the **Martingale Property**. The key idea is that **best guess for the future value is simply the current value** of the process.
+
+Formally, there are three conditions required for a process to be a Martingale:
+
+1. Martingale Equality -
+2. Finite Mean
+3. Adapted Process - 
+
+The key to the proof is understandinf
+
+### **Conditional Distribution**
+
 ## **BM Variations**
 
 ### **Arithmetic Brownian Motion**
 
 ### **Geometric Brownian Motion**
+
+## **Ito Calculus**
+
+### **Ordinary Calculus**
+
+Before diving into the core of *stochastic* calculus, it is necessary to have a strong intuitive understanding of *ordinary* calculus.
+
+Please refer to the primer on ordinary calculus for more details.
+
+Loosely speaking, calculus is the study of change:
+
+* **Differentiation** - Rate of change
+* **Integration** - Accumulation of changes
+
+!!! Tip
+
+    A useful analogy is driving a car. Movement can be thought of as change in distance with respect to time:
+
+* Differentiation - What is the speed of the car at a specific time?
+* Integration - What is the exact distance the car has travelled at a specific time?
+
+
+## **Differentiation**
+
+Differentiation can be defined as the rate of change in function $f$ with respect to $x$ given an infinitely small change in $x$, where $x$ is an input to $f$.
+
+$$
+    \frac{df}{dx} = \lim \frac{f(x + \Delta x) - f(x)}{\Delta x}
+$$
+
+The above is almost never directly solved. Instead, a set of differential rules are used to differentiate:
+
+* bring …
+* Product Rule
+* Chain Rule
+* 
+
+Key terminology:
+
+* $d$ - Differential operator; to produce differentials
+* $dy$ - Differential of $y$; small changes in $y$
+* $dx$ - Differential of $x$; small changes in $x$
+* $\frac{dy}{dx} - Derivative of $y$ with respect to $x$
+
+ 
+
+
+!!! Tip
+
+    d is known as the differential symbol and represents the variable being changed (numerator) or the variable that the change is with respect to (denominator)
+
+
+
+### **Taylor Series**
+
+### **Partial Derivatives**
+
+## **Integration**
+
+## **Differential Equation**
+
+### **Ito’s Lemma**
 
 
 
