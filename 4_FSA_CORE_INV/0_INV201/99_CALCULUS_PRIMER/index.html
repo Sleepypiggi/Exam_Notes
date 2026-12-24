@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#embedded-options" class="md-skip">
+        <a href="#ordinary-calculus" class="md-skip">
           Skip to content
         </a>
       
@@ -1373,12 +1373,46 @@
       <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
       
       
-        
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Ordinary Calculus Primer
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         Ordinary Calculus Primer
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ordinary-calculus" class="md-nav__link">
+    Ordinary Calculus
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differentiation" class="md-nav__link">
+    Differentiation
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1429,8 +1463,28 @@
   
   
   
-    
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ordinary-calculus" class="md-nav__link">
+    Ordinary Calculus
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differentiation" class="md-nav__link">
+    Differentiation
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1445,7 +1499,47 @@
                   
 
 
-<h1 id="embedded-options"><strong>Embedded Options</strong><a class="headerlink" href="#embedded-options" title="Permanent link">&para;</a></h1>
+  <h1>Ordinary Calculus Primer</h1>
+
+<h3 id="ordinary-calculus"><strong>Ordinary Calculus</strong><a class="headerlink" href="#ordinary-calculus" title="Permanent link">&para;</a></h3>
+<p>Before diving into the core of <em>stochastic</em> calculus, it is necessary to have a strong intuitive understanding of <em>ordinary</em> calculus.</p>
+<p>Please refer to the primer on ordinary calculus for more details.</p>
+<p>Loosely speaking, calculus is the study of change:</p>
+<ul>
+<li><strong>Differentiation</strong> - Rate of change</li>
+<li><strong>Integration</strong> - Accumulation of changes</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>A useful analogy is driving a car. Movement can be thought of as change in distance with respect to time:</p>
+</div>
+<ul>
+<li>Differentiation - What is the speed of the car at a specific time?</li>
+<li>Integration - What is the exact distance the car has travelled at a specific time?</li>
+</ul>
+<h2 id="differentiation"><strong>Differentiation</strong><a class="headerlink" href="#differentiation" title="Permanent link">&para;</a></h2>
+<p>Differentiation can be defined as the rate of change in function <span class="arithmatex">\(f\)</span> with respect to <span class="arithmatex">\(x\)</span> given an infinitely small change in <span class="arithmatex">\(x\)</span>, where <span class="arithmatex">\(x\)</span> is an input to <span class="arithmatex">\(f\)</span>.</p>
+<div class="arithmatex">\[
+    \frac{df}{dx} = \lim \frac{f(x + \Delta x) - f(x)}{\Delta x}
+\]</div>
+<p>The above is almost never directly solved. Instead, a set of differential rules are used to differentiate:</p>
+<ul>
+<li>bring …</li>
+<li>Product Rule</li>
+<li>Chain Rule</li>
+<li></li>
+</ul>
+<p>Key terminology:</p>
+<ul>
+<li><span class="arithmatex">\(d\)</span> - Differential operator; to produce differentials</li>
+<li><span class="arithmatex">\(dy\)</span> - Differential of <span class="arithmatex">\(y\)</span>; small changes in <span class="arithmatex">\(y\)</span></li>
+<li><span class="arithmatex">\(dx\)</span> - Differential of <span class="arithmatex">\(x\)</span>; small changes in <span class="arithmatex">\(x\)</span></li>
+<li>$\frac{dy}{dx} - Derivative of <span class="arithmatex">\(y\)</span> with respect to <span class="arithmatex">\(x\)</span></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>d is known as the differential symbol and represents the variable being changed (numerator) or the variable that the change is with respect to (denominator)</p>
+</div>
 
 
 
