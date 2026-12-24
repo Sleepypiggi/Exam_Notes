@@ -115,15 +115,62 @@ The other key property of BMs is the **Martingale Property**. The key idea is th
 
 Formally, there are three conditions required for a process to be a Martingale:
 
-1. Martingale Equality -
-2. Finite Mean
-3. Adapted Process - 
+1. **Martingale Equality** - $E[W_{t} | \mathcal{F}_{t}] = W_{s}$
+2. **Finite Mean** - $E(\abs(X)) < \infty$
+3. **Adapted Process** - Current value of the process can be determined by available information at the time $\mathcal{F}_{t}$
 
-The key to the proof is understandinf
+In order to prove the martingale equality, it is important to understand the implications of being an adapted process. If $\mathcal{F}_{t}$ already has information about the process at the current time, then the current value has already been realized and hence the **expected value is simply the realized value**; there is no more prediction:
+
+$$
+    \text{Adapted Process} \implies E(W_{t} | \mathcal{F}_{t}) = W_{t}
+$$
+
+!!! Note
+
+    Naturally, this means that if the time of the process is less than or equal to the time of the filtration, the expectation will result in the realized value:
+
+    $$
+        s \lt t \implies E(W_{s} | \mathcal{F}_{t}) = W_{s}
+    $$
+
+Using this, the martingale equality can be proven for BM:
+
+$$
+\begin{aligned}
+    E[W_{t} | \mathcal{F}_{s}]
+    &= E[W_{s} + (W_{t} - W_{s}) | \mathcal{F}_{s}] \\
+    &= E[W_{s} | \mathcal{F}_{s}] + E[(W_{t} - W_{s}) | \mathcal{F}_{s}] \\
+    &= \underbrace{W_{s}}_{\text{Adapted Process}} + \underbrace{E(W_{t} - W_{s})}_{\text{Strong Markov}} \\
+    &= W_{s} + (0 - 0) \\
+    &= W_{s}
+\end{aligned}
+$$
+
+!!! Tip
+
+    The other two conditions are more intuitive:
+
+    * Finite mean can be **proven via integration** that integrating from negative to positive infinity yields a result
+    * Adapted process is implied **based on the definition of the filtration** in a stochastic calculus context
 
 ### **Conditional Distribution**
 
+Combining the information above, we can obtain a conditional distribution for the process:
+
+$$
+\begin{aligned}
+    E(W_{t} | \mathcal{F}_{s}) &= W_{s} \\
+    \\
+    \Var{W_{t} | \mathcal{F}_{s}}
+    &= t - s \\
+    \\
+    \therefore W_{t} | \mathcal{F}_{s} &\sim N(W_{s}, t - s)
+\end{aligned}
+$$
+
 ## **BM Variations**
+
+The BM discussed is known as a **Standard Brownian Motion**. Other types of BMs build upon the standard variant.
 
 ### **Arithmetic Brownian Motion**
 
@@ -131,53 +178,7 @@ The key to the proof is understandinf
 
 ## **Ito Calculus**
 
-### **Ordinary Calculus**
 
-Before diving into the core of *stochastic* calculus, it is necessary to have a strong intuitive understanding of *ordinary* calculus.
-
-Please refer to the primer on ordinary calculus for more details.
-
-Loosely speaking, calculus is the study of change:
-
-* **Differentiation** - Rate of change
-* **Integration** - Accumulation of changes
-
-!!! Tip
-
-    A useful analogy is driving a car. Movement can be thought of as change in distance with respect to time:
-
-* Differentiation - What is the speed of the car at a specific time?
-* Integration - What is the exact distance the car has travelled at a specific time?
-
-
-## **Differentiation**
-
-Differentiation can be defined as the rate of change in function $f$ with respect to $x$ given an infinitely small change in $x$, where $x$ is an input to $f$.
-
-$$
-    \frac{df}{dx} = \lim \frac{f(x + \Delta x) - f(x)}{\Delta x}
-$$
-
-The above is almost never directly solved. Instead, a set of differential rules are used to differentiate:
-
-* bring …
-* Product Rule
-* Chain Rule
-* 
-
-Key terminology:
-
-* $d$ - Differential operator; to produce differentials
-* $dy$ - Differential of $y$; small changes in $y$
-* $dx$ - Differential of $x$; small changes in $x$
-* $\frac{dy}{dx} - Derivative of $y$ with respect to $x$
-
- 
-
-
-!!! Tip
-
-    d is known as the differential symbol and represents the variable being changed (numerator) or the variable that the change is with respect to (denominator)
 
 
 
