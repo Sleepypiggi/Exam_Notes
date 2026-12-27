@@ -111,7 +111,7 @@ Since the increment is independent of $\mathcal{f}_{s}$, $W_{t}$ is only depende
 
 ### **Martingale Property**
 
-The other key property of BMs is the **Martingale Property**. The key idea is that **best guess for the future value is simply the current value** of the process.
+The other key property of BMs is the **Martingale Property**. The key idea is that **best guess for the future value is simply the current value** of the process; there is **no predictable** upward or downward drift in the process.
 
 Formally, there are three conditions required for a process to be a Martingale:
 
@@ -119,7 +119,7 @@ Formally, there are three conditions required for a process to be a Martingale:
 2. **Finite Mean** - $E(\abs(X)) < \infty$
 3. **Adapted Process** - Current value of the process can be determined by available information at the time $\mathcal{F}_{t}$
 
-In order to prove the martingale equality, it is important to understand the implications of being an adapted process. If $\mathcal{F}_{t}$ already has information about the process at the current time, then the current value has already been realized and hence the **expected value is simply the realized value**; there is no more prediction:
+In order to prove the martingale equality, it is important to understand the implications of being an adapted process. If $\mathcal{F}_{t}$ already has information about the process at the current time, then the current value has already been realized and hence the **expected value is simply the realized value**; it is "not random":
 
 $$
     \text{Adapted Process} \implies E(W_{t} | \mathcal{F}_{t}) = W_{t}
@@ -127,11 +127,23 @@ $$
 
 !!! Note
 
-    Naturally, this means that if the time of the process is less than or equal to the time of the filtration, the expectation will result in the realized value:
+    Naturally, this means that if the time of the process is **less than or equal to the time of the filtration**, the expectation will also result in the **realized value**:
 
     $$
         s \lt t \implies E(W_{s} | \mathcal{F}_{t}) = W_{s}
     $$
+
+!!! Note
+
+    Another implication is that since the adapted realized variable is "not random", it can be **factorized out** of the expression:
+
+    $$
+        E(W_{s} \cdot W_{s+t} | \mathcal{F}_{s}) = W_{s} \cdot E( W_{s+t} | \mathcal{F}_{s})
+    $$  
+
+!!! Tip
+
+    An older term for an "Adapted Process" is a **Non-Anticipating Process**; which is in reference to the fact that the process cannot use information beyond the current time (does not anticipate). 
 
 Using this, the martingale equality can be proven for BM:
 
@@ -153,6 +165,17 @@ $$
     * Finite mean can be **proven via integration** that integrating from negative to positive infinity yields a result
     * Adapted process is implied **based on the definition of the filtration** in a stochastic calculus context
 
+!!! Tip
+
+    The key intuition is that martingales is what allows options to be priced as the expected present value of the payoffs:
+
+    $$
+    \begin{aligned}
+        \text{Option Price} &= \text{Replicating Portfolio Price} \\
+        E(\text{Replicating Portfolio; Option Process}) &= \text{Payoff}
+    \end{aligned}
+    $$
+
 ### **Conditional Distribution**
 
 Combining the information above, we can obtain a conditional distribution for the process:
@@ -161,38 +184,442 @@ $$
 \begin{aligned}
     E(W_{t} | \mathcal{F}_{s}) &= W_{s} \\
     \\
-    \Var{W_{t} | \mathcal{F}_{s}}
+    \text{Var}{W_{t} | \mathcal{F}_{s}}
+    &= E(W^{2}_{t} | \mathcal{F}_{s}) - [E(W_{t} | \mathcal{F}_{s})]^{2} \\
+    &= (W^{2}_{t} + t - s) - W^{2}_{t} \\
     &= t - s \\
     \\
     \therefore W_{t} | \mathcal{F}_{s} &\sim N(W_{s}, t - s)
 \end{aligned}
 $$
 
+The proof for the squared BM can be found below:
+
+$$
+\begin{aligned}
+    E(W^{2}_{t} | \mathcal{F}_{s})
+    &= E(W^{2}_{t} | \mathcal{F}_{s}) \\
+    &= E(((W_{t} - W_{s}) + W_{s})^{2} | \mathcal{F}_{s}) \\
+    &= E((W_{t} - W_{s})^{2} | \mathcal{F}_{s}) + E(2W_{s} \cdot (W_{t} - W_{s}) | \mathcal{F}_{s}) + E(W^{2}_{s} | \mathcal{F}_{s}) \\
+    &= \underbrace{E((W_{t} - W_{s})^{2})}_{\text{Strong Markov}} + \underbrace{2 \cdot W_{s} \cdot E(W_{t} - W_{s} | \mathcal{F}_{s})}_{\text{Adapted, Factorize}} + \underbrace{W^{2}_{s}}_{\text{Adapted, Constant}} \\
+    &= E((W_{t} - W_{s})^{2}) + 2 \cdot W_{s} \cdot \underbrace{E(W_{t} - W_{s})}_{\text{Strong Markov}} + W^{2}_{s} \\
+    &= E((W_{t} - W_{s})^{2}) + 2 \cdot W_{s} \cdot E(W_{t} - W_{s}) + W^{2}_{s} \\
+    \\
+    W_{t} - W_{s} &\sim N(0, t-s) \\
+    \text{Var}(W_{t} - W_{s}) &= t - s \\
+    E((W_{t} - W_{s})^{2}) - E((W_{t} - W_{s}))^{2} &= t - s \\
+    E((W_{t} - W_{s})^{2}) - 0 &= t - s \\
+    E((W_{t} - W_{s})^{2}) &= t - s \\
+    \\
+    \therefore E(W^{2}_{t} | \mathcal{F}_{s})
+    &= E(W^{2}_{t}| \mathcal{F}_{s}) + t \\
+    &= W^{2}_{s} - s + t
+    &= \text{Martingale}
+\end{aligned}
+$$
+
+!!! Note
+
+    The above proof of expanding the square can be applied to any polynomial of BM. However, it is useful to know that both the second and third order BMs are martingales.
+
 ## **BM Variations**
 
-The BM discussed is known as a **Standard Brownian Motion**. Other types of BMs build upon the standard variant.
+The BM discussed is known as a **Standard Brownian Motion**; other types of BMs introduce in this section build upon them.
+
+It is useful to introduce two generic concepts to describe brownian motions:
+
+* **Drift Rate** - Mean of the increments per unit time
+* **Variance Rate** - Variance of the increments per unit time
+
+For a standard BM, the rates can be shown to be the following:
+
+$$
+\begin{aligned}
+    \text{Drift Rate}
+    &= \frac{E(W_{t} - W_{s})}{t-s} \\
+    &= \frac{0}{t-s} \\
+    &= 0 \\
+    \\
+    \text{Variance Rate}
+    &= \frac{\text{Var}(W_{t} - W_{s})}{t} \\
+    &= \frac{t-s}{t-s} \\
+    &= 1
+\end{aligned}
+$$
+
+!!! Warning
+
+    The key is understanding that the quantities are expressed **per unit time**. The reason for defining these parameters this way is because the differential equations for BMs are typically defined **with respect to time**:
+
+    $$
+        \text{Change in Value} = \text{Change Per Unit Time} \cdot \text{Change in Time}
+    $$
 
 ### **Arithmetic Brownian Motion**
 
+Let ${A_{t}}_{t \gt 0}$ denote an **Arithmetic** Brownian Motion (ABM) process:
+
+$$
+    A_{t} = A_{0} + at + b \cdot W_{t}
+$$
+
+Consider the distribution of the increments:
+
+$$
+\begin{aligned}
+    A_{t} - A_{s}
+    &= A_{0} + at + b \cdot W_{t} - (A_{0} + as + b \cdot W_{s}) \\
+    &= a(t-s) + b \cdot (W_{t} - W_{s}) \\
+    \\
+    E(A_{t} - A_{s})
+    &= E[a(t-s) + b \cdot (W_{t} - W_{s})] \\
+    &= a(t-s) + b \cdot (0) \\
+    &= a(t-s) \\
+    \\
+    \text{Var}(A_{t} - A_{s})
+    &= \text{Var}(a(t-s) + b \cdot (W_{t} - W_{s})) \\
+    &= 0 + b^{2} \cdot \text{Var}(W_{t} - W_{s}) \\
+    &= b^{2} (t - s) \\
+    \\
+    \therefore A_{t} - A_{s} &\sim N \left(a(t-s), b^{2} (t - s) \right)
+\end{aligned}
+$$
+
+!!! Note
+
+    ABMs are also normally distributed as they are linear combinations of the standard BMs, which are normally distributed.
+
+Thus, the drift and variance rates are:
+
+$$
+\begin{aligned}
+    \text{Drift Rate}
+    &= \frac{E(A_{t} - A_{s})}{t} \\
+    &= \frac{a(t-s)}{t-s} \\
+    &= a \\
+    \\
+    \text{Variance Rate}
+    &= \frac{\text{Var}(W_{t} - W_{s})}{t-s} \\
+    &= \frac{b^{2} (t - s)}{t-s} \\
+    &= b^{2}
+\end{aligned}
+$$
+
+Since they are simply linear combinations of SBMs, they inherit many of the same properties as well. They key difference is that the process **does NOT need to start at 0!**
+
+1. The process is **continuous** in time
+2. Increments in the process are **stationary**
+3. **Non-overlapping** increments are **independent of one another**
+
 ### **Geometric Brownian Motion**
+
+Let ${G_{t}}_{t \gt 0}$ denote an **Geometric** Brownian Motion (GBM) process. It is the **exponent of an ABM** with 0 starting value:
+
+$$
+    G_{t} = e^{at + b W_{t}} 
+$$
+
+Given that we are dealing with exponents, the increments for GBMs are considered in the form of ratios rather than linearly:
+
+$$
+\begin{aligned}
+    \frac{G_{t}}{G_{s}}
+    &= \frac{e^{at + b W_{t}}}{e^{as + b W_{s}}} \\
+    &= e^{a(t-s) + b(W_{t} - W_{s})}
+\end{aligned}
+$$
+
+The ratio increment for a GBM is simply just the **exponent of the ABM linear increment** as well. Thus, the ratio increment is lognormally distributed:
+
+$$
+    \frac{G_{t}}{G_{s}} \sim \text{Lognormal} \left(a(t-s), b^{2} (t - s) \right)
+$$
+
+Since they exponentiated ABMs, they have similar properties. The key difference is that as exponents, their values are **strictly positive!**
+
+1. The process is **continuous** in time
+2. *Ratio* increments in the process are **stationary**
+3. **Non-overlapping** *ratio* increments are **independent of one another**
+
+This is why GBMs are often used to model asset prices, where the ratio increments are the **asset returns**. Having a stationary asset return means that regardless of the stock price, the return will have the **same distribution**, which makes them easy to model.
+
+!!! Tip
+
+    If we set $a = \mu - \frac{1}{2} \sigma^{2}$ and $b = \sigma$, then the GBM will take the form of the stock price process introduced in the B/S model:
+
+    $$
+        S_{t} = S_{0} \cdot e^{(\mu - \frac{1}{2} \sigma^{2})t + \sigma W_{t}}
+    $$
+
+### **Fractional Brownian Motion**
+
+Let ${F_{t}}_{t \gt 0}$ denote an **Fractional** Brownian Motion (FBM) process. It is a generalization of a SBM that allows increments to be correlated on non-overlapping intervals.
+
+TBC
 
 ## **Ito Calculus**
 
+European Options only payoff at expiration, thus only the terminal asset price is required. Exotic options are path dependent, thus understanding how the asset prices changes over time is critical. This can be done by considering a **differential equation for asset prices**.
+
+### **Stochastic Differential Equations**
+
+**Stochastic Differential Equations** (SDEs) refer to differential equations with a **stochastic component**. For the purposes of this exam, we are interested in **Ito Proceses**, which have SDEs in the following form:
+
+* $X_{t}$ - Ito Process (**function** of the standard BM)
+* $a(X_{t}, t)$ - Drift term
+* $b(X_{t}, t)$ - Diffusion term
+
+$$
+    X_{t} = a(X_{t}, t) dt + b(X_{t}, t) dW_{t}
+$$
+
+!!! Note
+
+    The ABM and GBMs are examples of Ito Processes as they are transformations of the standard BM.
+
+!!! Info
+
+    Non-stochastic DEs are known as **Ordinary Differential Equations** (ODE).
+
+Given a specified ito process $X_{t} = G(W_{t}, t)$, the SDE can be determined using the **Taylor Expansion**:
+
+$$
+\begin{aligned}
+    dX_{t}
+    &= dG(X_{t}, t) \\
+    &= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \frac{\partial G(W_{t}, t)}{\partial t} dt
+        + \frac{1}{2} \left[
+            \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} (dW_{t})^{2}
+            + 2 \frac{\partial G(W_{t}, t)}{\partial W_{t} dt} dW_{t} \cdot dt
+            + \frac{\partial^{2} G(W_{t}, t)}{\partial (t)^{2}} \underbrace{(dt)^{2}}_{0} \right]
+        + \dots
+\end{aligned}
+$$
+
+Under regular calculus, the $(dx)^{2}$ is assumed to be small enough to approximate to 0, causing the second order terms and higher to be dropped. **Ito's Lemma** is the **chain rule of stochastic calculus** which allows the following simplification:
+
+$$
+\begin{aligned}
+    (dW_{t})^{2} &= dt \\
+    dW_{t} \cdot dt &= 0 \\
+    \\
+    \therefore dX_{t}
+    &= dG(X_{t}, t) \\
+    &= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \frac{\partial G(W_{t}, t)}{\partial t} dt + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} dt \\
+    &= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} \right) dt
+\end{aligned}
+$$
+
+!!! Note
+
+    The formal proof for the simplifications from ito's lemma is not required.
+
+!!! Warning
+
+    Mathematically speaking, a stochastic variable is **non-differentiable** as it is not smooth. Thus, the proper method to apply derive the SDE is to:
+
+    1. Define an otherwise equivalent function $G(w, t)$, replacing the BM component with a non-random variable $w$
+    2. Determine the deterministic partial derivatives based on $w$
+    3. Use Ito's Lemma to form the SDE and evaluate at the point $w = W_{t}$
+
+    $$
+    \begin{aligned}
+        \frac{\partial G(W_{t}, t)}{\partial W_{t}} \implies \text{Not OK} \\
+        \frac{\partial G(w, t)}{\partial w} |_{w = W_{t}} \implies \text{OK}
+    \end{aligned}
+    $$
+
+    Given that the exam is written, it is better to err on the safer side with regard to notation to ensure clarity and no unnecessary lost of points.
+
+### **GBM SDE**
+
+Recall that we modelled asset prices as a GBM process:
+
+$$
+    S_{t} = S_{0} \cdot e^{\left(\mu - \frac{1}{2} \sigma^{2} \right)t} + \sigma W_{t}
+$$
+
+Consider a function $G(x, t) = S_{0} \cdot e^{\left(\mu - \frac{1}{2} \sigma^{2} \right)t} + \sigma x$ such that $S_{t} = G(W_{t}, t)$. Its partial derivatives are:
+
+$$
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &= \sigma \cdot G(x, t) \\
+    \frac{\partial G(x,t)}{\partial t} &= (\mu - \frac{1}{2} \sigma^{2}) \cdot G(x, t) \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &= \sigma^{2} \cdot G(x, t)
+\end{aligned}
+$$
+
+!!! Tip
+
+    The second derivative can be easily found by differentiating the first derivative again.
+
+Using Ito's Lemma, replacing $x$ with $X_{t}$ and letting $X_{t} = W_{t}$, the SDE of the asset price (GBM) can be shown to be:
+
+$$
+\begin{aligned}
+    dG(x,t)
+    &= dS_{t} \\
+    &= \frac{\partial G(W_{t}, t)}{\partial x} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial x^{2}} \right) dt \\
+    &= \sigma \cdot G(W_{t}, t) dW_{t} + \left[(\mu - \frac{1}{2} \sigma^{2}) \cdot G(x, t) + \frac{1}{2} \sigma^{2} \cdot G(x, t) \right] dt \\
+    &= \sigma \cdot G(W_{t}, t) dW_{t} + \mu \cdot G(x, t) dt \\
+    &= \mu S_{t} dt + \sigma S_{t} dW_{t}
+\end{aligned}
+$$
+
+### **ABM SDE**
+
+Recall that we modelled asset returns as an ABM process:
+
+$$
+    \ln S_{t} = \ln S_{0} + (\mu - \frac{1}{2} \sigma^{2})t + \sigma W_{t}
+$$
+
+Consider a function $G(x, t) = \ln S_{0} + (\mu - \frac{1}{2} \sigma^{2})t + \sigma x$ such that $\ln S_{t} = G(W_{t}, t)$. Its partial derivatives are:
+
+$$
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &= \sigma \\
+    \frac{\partial G(x,t)}{\partial t} &= (\mu - \frac{1}{2} \sigma^{2}) \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &= 0
+\end{aligned}
+$$
+
+Using Ito's Lemma, replacing $x$ with $X_{t}$ and letting $X_{t} = W_{t}$, the SDE of the asset return (ABM) can be shown to be:
+
+$$
+\begin{aligned}
+    dG(x,t)
+    &= d \ln S_{t} \\
+    &= \frac{\partial G(W_{t}, t)}{\partial x} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial x^{2}} \right) dt \\
+    &= \sigma dW_{t} + \left[(\mu - \frac{1}{2} \sigma^{2}) + 0 \right] dt \\
+    &= \sigma dW_{t} + (\mu - \frac{1}{2} \sigma^{2}) dt \\
+    &= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t}
+\end{aligned}
+$$
+
+### **ABM SDE (Alternative)**
+
+Another method to approach the ABM SDE is using the **already proven GBM SDE**. The key difference is that the GBM $S_{t}$ is treated as the **underlying stochastic process**, rather than the SBM $W_{t}$.
+
+Consider a function $G(x, t) = \ln x$ such that $\ln S_{t} = G(S_{t}, t)$. Its partial derivatives are:
+
+$$
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &= \frac{1}{x} \\
+    \frac{\partial G(x,t)}{\partial t} &= 0 \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &= - \frac{1}{x^{2}}
+\end{aligned}
+$$
+
+!!! Warning
+
+    The relationship between the ABM and GBM does not involve $t$, hence the defined function and hence partial derivative is 0.
+
+Using Ito's Lemma, replacing $x$ with $X_{t}$ and letting $X_{t} = S_{t}$, the SDE of the asset return (ABM) can be shown to be:
+
+$$
+\begin{aligned}
+    dG(x,t)
+    &= d \ln S_{t} \\
+    &= \frac{\partial G(S_{t}, t)}{\partial S_{t}} dS_{t} + \frac{\partial G(S_{t}, t)}{\partial t} dt + \frac{1}{2} \frac{\partial^{2} G(S_{t}, t)}{\partial (S_{t})^{2}} (dS_{t})^{2} \\
+    &= \frac{1}{S_{t}} dS_{t} + 0 dt - \frac{1}{2} \frac{1}{S^{2}_{t}} (dS_{t})^{2} \\
+    &= \frac{1}{S_{t}} (\mu S_{t} dt + \sigma S_{t} dW_{t}) - \frac{1}{2} \frac{1}{S^{2}_{t}} (\sigma^{2} S^{2}_{t} dt) \\
+    &= (\mu + \sigma dW_{t}) - \frac{1}{2} \sigma^{2} dt \\
+    &= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t}
+\end{aligned}
+$$
+
+Sine the underlying stochastic process is the asset price process (which itself has an underlying SBM process), there are few changes to be aware of:
+
+* The taylor expansion is **with respect the the asset process** $S_{t}$
+* $dS_{t}$ is **already known** and hence is just substituted in
+* $(dS_{t})^{2}$ does NOT simplify to $dt$; ito's lemma happens **inside of** it (still relevant):
+
+$$
+\begin{aligned}
+    (dS_{t})^{2}
+    &= (\mu S_{t} dt + \sigma S_{t} dW_{t})^{2} \\
+    &= (\mu S_{t} dt)^{2} + 2 (\mu S_{t} dt) (\sigma S_{t} dW_{t}) + (\sigma S_{t} dW_{t})^{2} \\
+    &= 0 + 0 + \underbrace{\sigma^{2} S^{2}_{t} dt}_{\text{Ito's Lemma}} \\
+    &= \sigma^{2} S^{2}_{t} dt
+\end{aligned}
+$$
+
+## **Ito Integrals**
+
+Consider the reverse. Given the SDE, solve for the underlying process via integration. However, there is a unique integral with respect to the SBM that needs to be handled, known as an **Ito Integral**:
+
+$$
+\begin{aligned}
+    d \ln S_{t} &= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t} \\
+    \ln S_{t} - \ln S_{0} &= \int^{t}_{0} (\mu - \frac{1}{2} \sigma^{2}) d \tau + \int^{t}_{0} \sigma dW_{\tau} \\
+\end{aligned}
+$$
+
+More generally, they can be expressed as the following, where $\theta_{t}$ is an **adapted process**:
+
+$$
+    \text{Ito Integral} = \int^{T}_{0} \theta_{t} dW_{t}
+$$
+
+From first principles, integration is the **limit of the riemman sum** of rectangles under a curve. Since $\theta_{t}$ is adapted, the **left riemman sum** must be used:
+
+$$
+    \int^{T}_{0} \theta_{t} dW_{t} = \lim \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
+$$
+
+However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, its distribution is considered instead:
+
+$$
+\begin{aligned}
+    
+\end{aligned}
+$$
+
+!!! Tip
+
+    If $\theta_{t}$ is a constant instead, the ito integral becomes deterministic:
+
+    $$
+
+    $$
+
+
+Consider the distribution of the most common ito integral:
+
+$$
+\begin{aligned}
+    
+\end{aligned}
+$$
+
+!!! Warning
+
+    Although $W_{t}$ is normally distributed, it has no impact on the distribution of the integral.
 
 
 
 
-### **Taylor Series**
-
-### **Partial Derivatives**
-
-## **Integration**
-
-## **Differential Equation**
-
-### **Ito’s Lemma**
 
 
+## **Practical Applications of Ito's Lemma**
 
+There are two major components for asset *returns*:
 
+* **Systematic** ($\mu$) - Expected to go up or down **over time** (wrt time)
+* **Random** ($\sigma$) - Shocks due to **random** market events (wrt to randomness)
 
+$$
+\begin{aligned}
+    \frac{dS_{t}}{S_{t}} &= \mu dt + \sigma dW_{t} \\
+    dS_{t} &= \mu S_{t} dt + \sigma S_{t} dW_{t}
+\end{aligned}
+$$
+
+However, attempting to solve this DE without prior knowledge will result in a roadblock, as it is **not possible to integrate with respect to the BM variable**.
+
+$$
+    S_{t} &= S_{t} \left(\int^{T}_{0} \mu dt + int^{T}_{0} \sigma dW_{t} \right)
+$$
+
+This integral is known as an **Ito Integral**, named after the individual who came up with the method to solve it. It is the foundation stochastic calculus.

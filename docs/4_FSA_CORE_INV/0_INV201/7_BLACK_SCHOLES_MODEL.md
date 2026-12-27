@@ -134,6 +134,15 @@ $$
     \text{Volatility Drag} = \frac{1}{2} \sigma^{2}
 $$
 
+Another visualization is that:
+
+* $\mu$ - Average return
+* $E(x)$ - Typical return
+* The average is higher than the typical due to the pull from extreme cases
+
+<!-- From Math with Ming -->
+![VOLATILITY_DRAG](Assets/7_BLACK_SCHOLES_MODEL.md/VOLATILITY_DRAG.png){.center}
+
 ## **Asset Price Distribution**
 
 Given that the rate of return is normally distributed, the log of the asset price is normally distributed (linear combination). Thus, the underlying asset price can be said to be **lognormally distributed**:
