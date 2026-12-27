@@ -1470,6 +1470,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fractional-brownian-motion" class="md-nav__link">
+    Fractional Brownian Motion
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1484,15 +1491,29 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#taylor-series" class="md-nav__link">
-    Taylor Series
+  <a href="#stochastic-differential-equations" class="md-nav__link">
+    Stochastic Differential Equations
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#partial-derivatives" class="md-nav__link">
-    Partial Derivatives
+  <a href="#gbm-sde" class="md-nav__link">
+    GBM SDE
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abm-sde" class="md-nav__link">
+    ABM SDE
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abm-sde-alternative" class="md-nav__link">
+    ABM SDE (Alternative)
   </a>
   
 </li>
@@ -1503,29 +1524,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#integration" class="md-nav__link">
-    Integration
+  <a href="#ito-integrals" class="md-nav__link">
+    Ito Integrals
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#differential-equation" class="md-nav__link">
-    Differential Equation
+  <a href="#practical-applications-of-itos-lemma" class="md-nav__link">
+    Practical Applications of Ito's Lemma
   </a>
-  
-    <nav class="md-nav" aria-label="Differential Equation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#itos-lemma" class="md-nav__link">
-    Ito’s Lemma
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1633,6 +1641,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fractional-brownian-motion" class="md-nav__link">
+    Fractional Brownian Motion
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1647,15 +1662,29 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#taylor-series" class="md-nav__link">
-    Taylor Series
+  <a href="#stochastic-differential-equations" class="md-nav__link">
+    Stochastic Differential Equations
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#partial-derivatives" class="md-nav__link">
-    Partial Derivatives
+  <a href="#gbm-sde" class="md-nav__link">
+    GBM SDE
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abm-sde" class="md-nav__link">
+    ABM SDE
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abm-sde-alternative" class="md-nav__link">
+    ABM SDE (Alternative)
   </a>
   
 </li>
@@ -1666,29 +1695,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#integration" class="md-nav__link">
-    Integration
+  <a href="#ito-integrals" class="md-nav__link">
+    Ito Integrals
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#differential-equation" class="md-nav__link">
-    Differential Equation
+  <a href="#practical-applications-of-itos-lemma" class="md-nav__link">
+    Practical Applications of Ito's Lemma
   </a>
-  
-    <nav class="md-nav" aria-label="Differential Equation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#itos-lemma" class="md-nav__link">
-    Ito’s Lemma
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1799,23 +1815,34 @@
 \]</div>
 <p>Since the increment is independent of <span class="arithmatex">\(\mathcal{f}_{s}\)</span>, <span class="arithmatex">\(W_{t}\)</span> is only dependent on the filtration through the current asset price (most recent outcome). All other information included in the filtration is not relevant.</p>
 <h3 id="martingale-property"><strong>Martingale Property</strong><a class="headerlink" href="#martingale-property" title="Permanent link">&para;</a></h3>
-<p>The other key property of BMs is the <strong>Martingale Property</strong>. The key idea is that <strong>best guess for the future value is simply the current value</strong> of the process.</p>
+<p>The other key property of BMs is the <strong>Martingale Property</strong>. The key idea is that <strong>best guess for the future value is simply the current value</strong> of the process; there is <strong>no predictable</strong> upward or downward drift in the process.</p>
 <p>Formally, there are three conditions required for a process to be a Martingale:</p>
 <ol>
 <li><strong>Martingale Equality</strong> - <span class="arithmatex">\(E[W_{t} | \mathcal{F}_{t}] = W_{s}\)</span></li>
 <li><strong>Finite Mean</strong> - <span class="arithmatex">\(E(\abs(X)) &lt; \infty\)</span></li>
 <li><strong>Adapted Process</strong> - Current value of the process can be determined by available information at the time <span class="arithmatex">\(\mathcal{F}_{t}\)</span></li>
 </ol>
-<p>In order to prove the martingale equality, it is important to understand the implications of being an adapted process. If <span class="arithmatex">\(\mathcal{F}_{t}\)</span> already has information about the process at the current time, then the current value has already been realized and hence the <strong>expected value is simply the realized value</strong>; there is no more prediction:</p>
+<p>In order to prove the martingale equality, it is important to understand the implications of being an adapted process. If <span class="arithmatex">\(\mathcal{F}_{t}\)</span> already has information about the process at the current time, then the current value has already been realized and hence the <strong>expected value is simply the realized value</strong>; it is "not random":</p>
 <div class="arithmatex">\[
     \text{Adapted Process} \implies E(W_{t} | \mathcal{F}_{t}) = W_{t}
 \]</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Naturally, this means that if the time of the process is less than or equal to the time of the filtration, the expectation will result in the realized value:</p>
+<p>Naturally, this means that if the time of the process is <strong>less than or equal to the time of the filtration</strong>, the expectation will also result in the <strong>realized value</strong>:</p>
 <div class="arithmatex">\[
     s \lt t \implies E(W_{s} | \mathcal{F}_{t}) = W_{s}
 \]</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Another implication is that since the adapted realized variable is "not random", it can be <strong>factorized out</strong> of the expression:</p>
+<div class="arithmatex">\[
+    E(W_{s} \cdot W_{s+t} | \mathcal{F}_{s}) = W_{s} \cdot E( W_{s+t} | \mathcal{F}_{s})
+\]</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>An older term for an "Adapted Process" is a <strong>Non-Anticipating Process</strong>; which is in reference to the fact that the process cannot use information beyond the current time (does not anticipate). </p>
 </div>
 <p>Using this, the martingale equality can be proven for BM:</p>
 <div class="arithmatex">\[
@@ -1836,28 +1863,379 @@
 <li>Adapted process is implied <strong>based on the definition of the filtration</strong> in a stochastic calculus context</li>
 </ul>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The key intuition is that martingales is what allows options to be priced as the expected present value of the payoffs:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \text{Option Price} &amp;= \text{Replicating Portfolio Price} \\
+    E(\text{Replicating Portfolio; Option Process}) &amp;= \text{Payoff}
+\end{aligned}
+\]</div>
+</div>
 <h3 id="conditional-distribution"><strong>Conditional Distribution</strong><a class="headerlink" href="#conditional-distribution" title="Permanent link">&para;</a></h3>
 <p>Combining the information above, we can obtain a conditional distribution for the process:</p>
 <div class="arithmatex">\[
 \begin{aligned}
     E(W_{t} | \mathcal{F}_{s}) &amp;= W_{s} \\
     \\
-    \Var{W_{t} | \mathcal{F}_{s}}
+    \text{Var}{W_{t} | \mathcal{F}_{s}}
+    &amp;= E(W^{2}_{t} | \mathcal{F}_{s}) - [E(W_{t} | \mathcal{F}_{s})]^{2} \\
+    &amp;= (W^{2}_{t} + t - s) - W^{2}_{t} \\
     &amp;= t - s \\
     \\
     \therefore W_{t} | \mathcal{F}_{s} &amp;\sim N(W_{s}, t - s)
 \end{aligned}
 \]</div>
+<p>The proof for the squared BM can be found below:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E(W^{2}_{t} | \mathcal{F}_{s})
+    &amp;= E(W^{2}_{t} | \mathcal{F}_{s}) \\
+    &amp;= E(((W_{t} - W_{s}) + W_{s})^{2} | \mathcal{F}_{s}) \\
+    &amp;= E((W_{t} - W_{s})^{2} | \mathcal{F}_{s}) + E(2W_{s} \cdot (W_{t} - W_{s}) | \mathcal{F}_{s}) + E(W^{2}_{s} | \mathcal{F}_{s}) \\
+    &amp;= \underbrace{E((W_{t} - W_{s})^{2})}_{\text{Strong Markov}} + \underbrace{2 \cdot W_{s} \cdot E(W_{t} - W_{s} | \mathcal{F}_{s})}_{\text{Adapted, Factorize}} + \underbrace{W^{2}_{s}}_{\text{Adapted, Constant}} \\
+    &amp;= E((W_{t} - W_{s})^{2}) + 2 \cdot W_{s} \cdot \underbrace{E(W_{t} - W_{s})}_{\text{Strong Markov}} + W^{2}_{s} \\
+    &amp;= E((W_{t} - W_{s})^{2}) + 2 \cdot W_{s} \cdot E(W_{t} - W_{s}) + W^{2}_{s} \\
+    \\
+    W_{t} - W_{s} &amp;\sim N(0, t-s) \\
+    \text{Var}(W_{t} - W_{s}) &amp;= t - s \\
+    E((W_{t} - W_{s})^{2}) - E((W_{t} - W_{s}))^{2} &amp;= t - s \\
+    E((W_{t} - W_{s})^{2}) - 0 &amp;= t - s \\
+    E((W_{t} - W_{s})^{2}) &amp;= t - s \\
+    \\
+    \therefore E(W^{2}_{t} | \mathcal{F}_{s})
+    &amp;= E(W^{2}_{t}| \mathcal{F}_{s}) + t \\
+    &amp;= W^{2}_{s} - s + t
+    &amp;= \text{Martingale}
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above proof of expanding the square can be applied to any polynomial of BM. However, it is useful to know that both the second and third order BMs are martingales.</p>
+</div>
 <h2 id="bm-variations"><strong>BM Variations</strong><a class="headerlink" href="#bm-variations" title="Permanent link">&para;</a></h2>
-<p>The BM discussed is known as a <strong>Standard Brownian Motion</strong>. Other types of BMs build upon the standard variant.</p>
+<p>The BM discussed is known as a <strong>Standard Brownian Motion</strong>; other types of BMs introduce in this section build upon them.</p>
+<p>It is useful to introduce two generic concepts to describe brownian motions:</p>
+<ul>
+<li><strong>Drift Rate</strong> - Mean of the increments per unit time</li>
+<li><strong>Variance Rate</strong> - Variance of the increments per unit time</li>
+</ul>
+<p>For a standard BM, the rates can be shown to be the following:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \text{Drift Rate}
+    &amp;= \frac{E(W_{t} - W_{s})}{t-s} \\
+    &amp;= \frac{0}{t-s} \\
+    &amp;= 0 \\
+    \\
+    \text{Variance Rate}
+    &amp;= \frac{\text{Var}(W_{t} - W_{s})}{t} \\
+    &amp;= \frac{t-s}{t-s} \\
+    &amp;= 1
+\end{aligned}
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The key is understanding that the quantities are expressed <strong>per unit time</strong>. The reason for defining these parameters this way is because the differential equations for BMs are typically defined <strong>with respect to time</strong>:</p>
+<div class="arithmatex">\[
+    \text{Change in Value} = \text{Change Per Unit Time} \cdot \text{Change in Time}
+\]</div>
+</div>
 <h3 id="arithmetic-brownian-motion"><strong>Arithmetic Brownian Motion</strong><a class="headerlink" href="#arithmetic-brownian-motion" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\({A_{t}}_{t \gt 0}\)</span> denote an <strong>Arithmetic</strong> Brownian Motion (ABM) process:</p>
+<div class="arithmatex">\[
+    A_{t} = A_{0} + at + b \cdot W_{t}
+\]</div>
+<p>Consider the distribution of the increments:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    A_{t} - A_{s}
+    &amp;= A_{0} + at + b \cdot W_{t} - (A_{0} + as + b \cdot W_{s}) \\
+    &amp;= a(t-s) + b \cdot (W_{t} - W_{s}) \\
+    \\
+    E(A_{t} - A_{s})
+    &amp;= E[a(t-s) + b \cdot (W_{t} - W_{s})] \\
+    &amp;= a(t-s) + b \cdot (0) \\
+    &amp;= a(t-s) \\
+    \\
+    \text{Var}(A_{t} - A_{s})
+    &amp;= \text{Var}(a(t-s) + b \cdot (W_{t} - W_{s})) \\
+    &amp;= 0 + b^{2} \cdot \text{Var}(W_{t} - W_{s}) \\
+    &amp;= b^{2} (t - s) \\
+    \\
+    \therefore A_{t} - A_{s} &amp;\sim N \left(a(t-s), b^{2} (t - s) \right)
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>ABMs are also normally distributed as they are linear combinations of the standard BMs, which are normally distributed.</p>
+</div>
+<p>Thus, the drift and variance rates are:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \text{Drift Rate}
+    &amp;= \frac{E(A_{t} - A_{s})}{t} \\
+    &amp;= \frac{a(t-s)}{t-s} \\
+    &amp;= a \\
+    \\
+    \text{Variance Rate}
+    &amp;= \frac{\text{Var}(W_{t} - W_{s})}{t-s} \\
+    &amp;= \frac{b^{2} (t - s)}{t-s} \\
+    &amp;= b^{2}
+\end{aligned}
+\]</div>
+<p>Since they are simply linear combinations of SBMs, they inherit many of the same properties as well. They key difference is that the process <strong>does NOT need to start at 0!</strong></p>
+<ol>
+<li>The process is <strong>continuous</strong> in time</li>
+<li>Increments in the process are <strong>stationary</strong></li>
+<li><strong>Non-overlapping</strong> increments are <strong>independent of one another</strong></li>
+</ol>
 <h3 id="geometric-brownian-motion"><strong>Geometric Brownian Motion</strong><a class="headerlink" href="#geometric-brownian-motion" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\({G_{t}}_{t \gt 0}\)</span> denote an <strong>Geometric</strong> Brownian Motion (GBM) process. It is the <strong>exponent of an ABM</strong> with 0 starting value:</p>
+<div class="arithmatex">\[
+    G_{t} = e^{at + b W_{t}} 
+\]</div>
+<p>Given that we are dealing with exponents, the increments for GBMs are considered in the form of ratios rather than linearly:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{G_{t}}{G_{s}}
+    &amp;= \frac{e^{at + b W_{t}}}{e^{as + b W_{s}}} \\
+    &amp;= e^{a(t-s) + b(W_{t} - W_{s})}
+\end{aligned}
+\]</div>
+<p>The ratio increment for a GBM is simply just the <strong>exponent of the ABM linear increment</strong> as well. Thus, the ratio increment is lognormally distributed:</p>
+<div class="arithmatex">\[
+    \frac{G_{t}}{G_{s}} \sim \text{Lognormal} \left(a(t-s), b^{2} (t - s) \right)
+\]</div>
+<p>Since they exponentiated ABMs, they have similar properties. The key difference is that as exponents, their values are <strong>strictly positive!</strong></p>
+<ol>
+<li>The process is <strong>continuous</strong> in time</li>
+<li><em>Ratio</em> increments in the process are <strong>stationary</strong></li>
+<li><strong>Non-overlapping</strong> <em>ratio</em> increments are <strong>independent of one another</strong></li>
+</ol>
+<p>This is why GBMs are often used to model asset prices, where the ratio increments are the <strong>asset returns</strong>. Having a stationary asset return means that regardless of the stock price, the return will have the <strong>same distribution</strong>, which makes them easy to model.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If we set <span class="arithmatex">\(a = \mu - \frac{1}{2} \sigma^{2}\)</span> and <span class="arithmatex">\(b = \sigma\)</span>, then the GBM will take the form of the stock price process introduced in the B/S model:</p>
+<div class="arithmatex">\[
+    S_{t} = S_{0} \cdot e^{(\mu - \frac{1}{2} \sigma^{2})t + \sigma W_{t}}
+\]</div>
+</div>
+<h3 id="fractional-brownian-motion"><strong>Fractional Brownian Motion</strong><a class="headerlink" href="#fractional-brownian-motion" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\({F_{t}}_{t \gt 0}\)</span> denote an <strong>Fractional</strong> Brownian Motion (FBM) process. It is a generalization of a SBM that allows increments to be correlated on non-overlapping intervals.</p>
+<p>TBC</p>
 <h2 id="ito-calculus"><strong>Ito Calculus</strong><a class="headerlink" href="#ito-calculus" title="Permanent link">&para;</a></h2>
-<h3 id="taylor-series"><strong>Taylor Series</strong><a class="headerlink" href="#taylor-series" title="Permanent link">&para;</a></h3>
-<h3 id="partial-derivatives"><strong>Partial Derivatives</strong><a class="headerlink" href="#partial-derivatives" title="Permanent link">&para;</a></h3>
-<h2 id="integration"><strong>Integration</strong><a class="headerlink" href="#integration" title="Permanent link">&para;</a></h2>
-<h2 id="differential-equation"><strong>Differential Equation</strong><a class="headerlink" href="#differential-equation" title="Permanent link">&para;</a></h2>
-<h3 id="itos-lemma"><strong>Ito’s Lemma</strong><a class="headerlink" href="#itos-lemma" title="Permanent link">&para;</a></h3>
+<p>European Options only payoff at expiration, thus only the terminal asset price is required. Exotic options are path dependent, thus understanding how the asset prices changes over time is critical. This can be done by considering a <strong>differential equation for asset prices</strong>.</p>
+<h3 id="stochastic-differential-equations"><strong>Stochastic Differential Equations</strong><a class="headerlink" href="#stochastic-differential-equations" title="Permanent link">&para;</a></h3>
+<p><strong>Stochastic Differential Equations</strong> (SDEs) refer to differential equations with a <strong>stochastic component</strong>. For the purposes of this exam, we are interested in <strong>Ito Proceses</strong>, which have SDEs in the following form:</p>
+<ul>
+<li><span class="arithmatex">\(X_{t}\)</span> - Ito Process (<strong>function</strong> of the standard BM)</li>
+<li><span class="arithmatex">\(a(X_{t}, t)\)</span> - Drift term</li>
+<li><span class="arithmatex">\(b(X_{t}, t)\)</span> - Diffusion term</li>
+</ul>
+<div class="arithmatex">\[
+    X_{t} = a(X_{t}, t) dt + b(X_{t}, t) dW_{t}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The ABM and GBMs are examples of Ito Processes as they are transformations of the standard BM.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Non-stochastic DEs are known as <strong>Ordinary Differential Equations</strong> (ODE).</p>
+</div>
+<p>Given a specified ito process <span class="arithmatex">\(X_{t} = G(W_{t}, t)\)</span>, the SDE can be determined using the <strong>Taylor Expansion</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    dX_{t}
+    &amp;= dG(X_{t}, t) \\
+    &amp;= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \frac{\partial G(W_{t}, t)}{\partial t} dt
+        + \frac{1}{2} \left[
+            \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} (dW_{t})^{2}
+            + 2 \frac{\partial G(W_{t}, t)}{\partial W_{t} dt} dW_{t} \cdot dt
+            + \frac{\partial^{2} G(W_{t}, t)}{\partial (t)^{2}} \underbrace{(dt)^{2}}_{0} \right]
+        + \dots
+\end{aligned}
+\]</div>
+<p>Under regular calculus, the <span class="arithmatex">\((dx)^{2}\)</span> is assumed to be small enough to approximate to 0, causing the second order terms and higher to be dropped. <strong>Ito's Lemma</strong> is the <strong>chain rule of stochastic calculus</strong> which allows the following simplification:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    (dW_{t})^{2} &amp;= dt \\
+    dW_{t} \cdot dt &amp;= 0 \\
+    \\
+    \therefore dX_{t}
+    &amp;= dG(X_{t}, t) \\
+    &amp;= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \frac{\partial G(W_{t}, t)}{\partial t} dt + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} dt \\
+    &amp;= \frac{\partial G(W_{t}, t)}{\partial W_{t}} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial (W_{t})^{2}} \right) dt
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The formal proof for the simplifications from ito's lemma is not required.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Mathematically speaking, a stochastic variable is <strong>non-differentiable</strong> as it is not smooth. Thus, the proper method to apply derive the SDE is to:</p>
+<ol>
+<li>Define an otherwise equivalent function <span class="arithmatex">\(G(w, t)\)</span>, replacing the BM component with a non-random variable <span class="arithmatex">\(w\)</span></li>
+<li>Determine the deterministic partial derivatives based on <span class="arithmatex">\(w\)</span></li>
+<li>Use Ito's Lemma to form the SDE and evaluate at the point <span class="arithmatex">\(w = W_{t}\)</span></li>
+</ol>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{\partial G(W_{t}, t)}{\partial W_{t}} \implies \text{Not OK} \\
+    \frac{\partial G(w, t)}{\partial w} |_{w = W_{t}} \implies \text{OK}
+\end{aligned}
+\]</div>
+<p>Given that the exam is written, it is better to err on the safer side with regard to notation to ensure clarity and no unnecessary lost of points.</p>
+</div>
+<h3 id="gbm-sde"><strong>GBM SDE</strong><a class="headerlink" href="#gbm-sde" title="Permanent link">&para;</a></h3>
+<p>Recall that we modelled asset prices as a GBM process:</p>
+<div class="arithmatex">\[
+    S_{t} = S_{0} \cdot e^{\left(\mu - \frac{1}{2} \sigma^{2} \right)t} + \sigma W_{t}
+\]</div>
+<p>Consider a function <span class="arithmatex">\(G(x, t) = S_{0} \cdot e^{\left(\mu - \frac{1}{2} \sigma^{2} \right)t} + \sigma x\)</span> such that <span class="arithmatex">\(S_{t} = G(W_{t}, t)\)</span>. Its partial derivatives are:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &amp;= \sigma \cdot G(x, t) \\
+    \frac{\partial G(x,t)}{\partial t} &amp;= (\mu - \frac{1}{2} \sigma^{2}) \cdot G(x, t) \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &amp;= \sigma^{2} \cdot G(x, t)
+\end{aligned}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The second derivative can be easily found by differentiating the first derivative again.</p>
+</div>
+<p>Using Ito's Lemma, replacing <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(X_{t}\)</span> and letting <span class="arithmatex">\(X_{t} = W_{t}\)</span>, the SDE of the asset price (GBM) can be shown to be:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    dG(x,t)
+    &amp;= dS_{t} \\
+    &amp;= \frac{\partial G(W_{t}, t)}{\partial x} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial x^{2}} \right) dt \\
+    &amp;= \sigma \cdot G(W_{t}, t) dW_{t} + \left[(\mu - \frac{1}{2} \sigma^{2}) \cdot G(x, t) + \frac{1}{2} \sigma^{2} \cdot G(x, t) \right] dt \\
+    &amp;= \sigma \cdot G(W_{t}, t) dW_{t} + \mu \cdot G(x, t) dt \\
+    &amp;= \mu S_{t} dt + \sigma S_{t} dW_{t}
+\end{aligned}
+\]</div>
+<h3 id="abm-sde"><strong>ABM SDE</strong><a class="headerlink" href="#abm-sde" title="Permanent link">&para;</a></h3>
+<p>Recall that we modelled asset returns as an ABM process:</p>
+<div class="arithmatex">\[
+    \ln S_{t} = \ln S_{0} + (\mu - \frac{1}{2} \sigma^{2})t + \sigma W_{t}
+\]</div>
+<p>Consider a function <span class="arithmatex">\(G(x, t) = \ln S_{0} + (\mu - \frac{1}{2} \sigma^{2})t + \sigma x\)</span> such that <span class="arithmatex">\(\ln S_{t} = G(W_{t}, t)\)</span>. Its partial derivatives are:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &amp;= \sigma \\
+    \frac{\partial G(x,t)}{\partial t} &amp;= (\mu - \frac{1}{2} \sigma^{2}) \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &amp;= 0
+\end{aligned}
+\]</div>
+<p>Using Ito's Lemma, replacing <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(X_{t}\)</span> and letting <span class="arithmatex">\(X_{t} = W_{t}\)</span>, the SDE of the asset return (ABM) can be shown to be:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    dG(x,t)
+    &amp;= d \ln S_{t} \\
+    &amp;= \frac{\partial G(W_{t}, t)}{\partial x} dW_{t} + \left(\frac{\partial G(W_{t}, t)}{\partial t} + \frac{1}{2} \frac{\partial^{2} G(W_{t}, t)}{\partial x^{2}} \right) dt \\
+    &amp;= \sigma dW_{t} + \left[(\mu - \frac{1}{2} \sigma^{2}) + 0 \right] dt \\
+    &amp;= \sigma dW_{t} + (\mu - \frac{1}{2} \sigma^{2}) dt \\
+    &amp;= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t}
+\end{aligned}
+\]</div>
+<h3 id="abm-sde-alternative"><strong>ABM SDE (Alternative)</strong><a class="headerlink" href="#abm-sde-alternative" title="Permanent link">&para;</a></h3>
+<p>Another method to approach the ABM SDE is using the <strong>already proven GBM SDE</strong>. The key difference is that the GBM <span class="arithmatex">\(S_{t}\)</span> is treated as the <strong>underlying stochastic process</strong>, rather than the SBM <span class="arithmatex">\(W_{t}\)</span>.</p>
+<p>Consider a function <span class="arithmatex">\(G(x, t) = \ln x\)</span> such that <span class="arithmatex">\(\ln S_{t} = G(S_{t}, t)\)</span>. Its partial derivatives are:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{\partial G(x,t)}{\partial x} &amp;= \frac{1}{x} \\
+    \frac{\partial G(x,t)}{\partial t} &amp;= 0 \\
+    \frac{\partial^{2} G(x,t)}{\partial x^{2}} &amp;= - \frac{1}{x^{2}}
+\end{aligned}
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The relationship between the ABM and GBM does not involve <span class="arithmatex">\(t\)</span>, hence the defined function and hence partial derivative is 0.</p>
+</div>
+<p>Using Ito's Lemma, replacing <span class="arithmatex">\(x\)</span> with <span class="arithmatex">\(X_{t}\)</span> and letting <span class="arithmatex">\(X_{t} = S_{t}\)</span>, the SDE of the asset return (ABM) can be shown to be:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    dG(x,t)
+    &amp;= d \ln S_{t} \\
+    &amp;= \frac{\partial G(S_{t}, t)}{\partial S_{t}} dS_{t} + \frac{\partial G(S_{t}, t)}{\partial t} dt + \frac{1}{2} \frac{\partial^{2} G(S_{t}, t)}{\partial (S_{t})^{2}} (dS_{t})^{2} \\
+    &amp;= \frac{1}{S_{t}} dS_{t} + 0 dt - \frac{1}{2} \frac{1}{S^{2}_{t}} (dS_{t})^{2} \\
+    &amp;= \frac{1}{S_{t}} (\mu S_{t} dt + \sigma S_{t} dW_{t}) - \frac{1}{2} \frac{1}{S^{2}_{t}} (\sigma^{2} S^{2}_{t} dt) \\
+    &amp;= (\mu + \sigma dW_{t}) - \frac{1}{2} \sigma^{2} dt \\
+    &amp;= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t}
+\end{aligned}
+\]</div>
+<p>Sine the underlying stochastic process is the asset price process (which itself has an underlying SBM process), there are few changes to be aware of:</p>
+<ul>
+<li>The taylor expansion is <strong>with respect the the asset process</strong> <span class="arithmatex">\(S_{t}\)</span></li>
+<li><span class="arithmatex">\(dS_{t}\)</span> is <strong>already known</strong> and hence is just substituted in</li>
+<li><span class="arithmatex">\((dS_{t})^{2}\)</span> does NOT simplify to <span class="arithmatex">\(dt\)</span>; ito's lemma happens <strong>inside of</strong> it (still relevant):</li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    (dS_{t})^{2}
+    &amp;= (\mu S_{t} dt + \sigma S_{t} dW_{t})^{2} \\
+    &amp;= (\mu S_{t} dt)^{2} + 2 (\mu S_{t} dt) (\sigma S_{t} dW_{t}) + (\sigma S_{t} dW_{t})^{2} \\
+    &amp;= 0 + 0 + \underbrace{\sigma^{2} S^{2}_{t} dt}_{\text{Ito's Lemma}} \\
+    &amp;= \sigma^{2} S^{2}_{t} dt
+\end{aligned}
+\]</div>
+<h2 id="ito-integrals"><strong>Ito Integrals</strong><a class="headerlink" href="#ito-integrals" title="Permanent link">&para;</a></h2>
+<p>Consider the reverse. Given the SDE, solve for the underlying process via integration. However, there is a unique integral with respect to the SBM that needs to be handled, known as an <strong>Ito Integral</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    d \ln S_{t} &amp;= (\mu - \frac{1}{2} \sigma^{2}) dt + \sigma dW_{t} \\
+    \ln S_{t} - \ln S_{0} &amp;= \int^{t}_{0} (\mu - \frac{1}{2} \sigma^{2}) d \tau + \int^{t}_{0} \sigma dW_{\tau} \\
+\end{aligned}
+\]</div>
+<p>More generally, they can be expressed as the following, where <span class="arithmatex">\(\theta_{t}\)</span> is an <strong>adapted process</strong>:</p>
+<div class="arithmatex">\[
+    \text{Ito Integral} = \int^{T}_{0} \theta_{t} dW_{t}
+\]</div>
+<p>From first principles, integration is the <strong>limit of the riemman sum</strong> of rectangles under a curve. Since <span class="arithmatex">\(\theta_{t}\)</span> is adapted, the <strong>left riemman sum</strong> must be used:</p>
+<div class="arithmatex">\[
+    \int^{T}_{0} \theta_{t} dW_{t} = \lim \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
+\]</div>
+<p>However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, its distribution is considered instead:</p>
+<p>$$
+\begin{aligned}</p>
+<p>\end{aligned}
+$$</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If <span class="arithmatex">\(\theta_{t}\)</span> is a constant instead, the ito integral becomes deterministic:</p>
+<p>$$</p>
+<p>$$</p>
+</div>
+<p>Consider the distribution of the most common ito integral:</p>
+<p>$$
+\begin{aligned}</p>
+<p>\end{aligned}
+$$</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Although <span class="arithmatex">\(W_{t}\)</span> is normally distributed, it has no impact on the distribution of the integral.</p>
+</div>
+<h2 id="practical-applications-of-itos-lemma"><strong>Practical Applications of Ito's Lemma</strong><a class="headerlink" href="#practical-applications-of-itos-lemma" title="Permanent link">&para;</a></h2>
+<p>There are two major components for asset <em>returns</em>:</p>
+<ul>
+<li><strong>Systematic</strong> (<span class="arithmatex">\(\mu\)</span>) - Expected to go up or down <strong>over time</strong> (wrt time)</li>
+<li><strong>Random</strong> (<span class="arithmatex">\(\sigma\)</span>) - Shocks due to <strong>random</strong> market events (wrt to randomness)</li>
+</ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    \frac{dS_{t}}{S_{t}} &amp;= \mu dt + \sigma dW_{t} \\
+    dS_{t} &amp;= \mu S_{t} dt + \sigma S_{t} dW_{t}
+\end{aligned}
+\]</div>
+<p>However, attempting to solve this DE without prior knowledge will result in a roadblock, as it is <strong>not possible to integrate with respect to the BM variable</strong>.</p>
+<div class="arithmatex">\[
+    S_{t} &amp;= S_{t} \left(\int^{T}_{0} \mu dt + int^{T}_{0} \sigma dW_{t} \right)
+\]</div>
+<p>This integral is known as an <strong>Ito Integral</strong>, named after the individual who came up with the method to solve it. It is the foundation stochastic calculus.</p>
 
 
 
