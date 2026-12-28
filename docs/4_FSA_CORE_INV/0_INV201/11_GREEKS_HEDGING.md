@@ -136,8 +136,123 @@ Time appears in almost all components of the B/S model, hence $\Theta$ is the **
 * Per calendar day - Divide by 365
 * Per trading day - Divide by 252
 
+$$
+\begin{aligned}
+    \theta_{c}
+    &= \frac{\partial}{\partial t} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &= q(T-t) S_{0} e^{-q(T-t)} N(d_{1}) + S_{0} e^{-q(T-t)} N'(d_{1}) \cdot \frac{\partial}{\partial t} d_{1} 
+    - [r Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \cdot \frac{\partial}{\partial t} d_{2}] \\
+    \\
+    \frac{\partial}{\partial t} d_{1}
+    &= \frac{\partial}{\partial t} (d_{2} + \sigma \sqrt{T-t}) \\
+    &= \frac{\partial}{\partial t} d_{2} + \frac{\sigma}{\sqrt{T-t}} \cdot -1 \\
+    &= \frac{\partial}{\partial t} d_{2} - \frac{\sigma}{\sqrt{T-t}} \\
+    \\
+    &= q(T-t) S_{0} e^{-q(T-t)} N(d_{1}) + S_{0} e^{-q(T-t)} N'(d_{1}) \cdot (\frac{\partial}{\partial t} d_{2} - \frac{\sigma}{\sqrt{T-t}})
+    - r Ke^{-r(T-t)} N(d_{2}) -  Ke^{-r(T-t)} N'(d_{2}) \cdot \frac{\partial}{\partial t} d_{2} \\
+    &= \frac{\partial}{\partial t} d_{2} \cdot \underbrace{[S_{0} e^{-q(T-t)} N'(d_{1}) - Ke^{-r(T-t)} N'(d_{2})]}_{0} 
+    + q(T-t) S_{0} e^{-q(T-t)} N(d_{1})
+    - S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\sigma}{\sqrt{T-t}}
+    - r Ke^{-r(T-t)} N(d_{2}) \\
+    &= \underbrace{q(T-t) S_{0} e^{-q(T-t)} N(d_{1})}_{\text{Earn dividends}}
+    - \underbrace{r Ke^{-r(T-t)} N(d_{2})}_{\text{Opportunity Cost}}
+    - \underbrace{S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\sigma}{\sqrt{T-t}}}_{\text{Less uncertainty}}
+\end{aligned}
+$$
+
+!!! Warning
+
+    The discounting exponents are actually all **positive** $t$, hence the derivatives dropped the negative:
+
+    $$
+    \begin{aligned}
+        -r(T-t) &= -rT + rt
+        -q(T-t) &= -qT + qt
+    \end{aligned}
+    $$
+
+Using Put Call Parity, we can find the theta for an equivalent put:
+
+$$
+\begin{aligned}
+    c_{t} - p{t} &= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \theta_{c} - \theta_{p} &= q S_{t} e^{-q(T-t)} - r Ke^{-r(T-t)} \\
+    \theta_{p} &= q S_{t} e^{-q(T-t)} - r Ke^{-r(T-t)} - \theta_{c}
+\end{aligned}
+$$
+
 ### **Vega**
 
-**Vega** ($\mathcal{V}$) is the partial derivative of the option price **with respect to volatility**. Given a small increase in volatility $x$, the option price is expected to increase by $\mathcal{V} $
+**Vega** ($\mathcal{V}$) is the partial derivative of the option price **with respect to volatility**. Given a small increase in volatility $x$, the option price is expected to increase by $\mathcal{V} \cdot x$.
 
-## **Rho**
+!!! Warning
+
+    In the B/S model, the volatility is technically assumed to be **constant** throughout the life of the option. Thus, it is counter-intuitive that to consider the partial derivative with respect to volatility. However, in reality, the volatility is variable, thus it is important to understand Vega.
+
+$$
+\begin{aligned}
+    \mathcal{V}_{c}
+    &= \frac{\partial f_{c}}{\partial \sigma} \\
+    &= \frac{\partial}{\partial \sigma} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \cdot \frac{\partial}{\partial \sigma} d_{1}
+        - Ke^{-r(T-t)} \cdot N'(d_{2}) \cdot \frac{\partial}{\partial \sigma} d_{2} \\
+    \\
+    \frac{\partial}{\partial \sigma} d_{1}
+    &= \frac{\partial}{\partial \sigma} (d_{2} + \sigma \sqrt{T-t}) \\
+    &= \frac{\partial}{\partial \sigma} d_{2} + \sqrt{T-t} \\
+    \\
+    \therefore \mathcal{V}_{c}
+    &= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \cdot (\frac{\partial}{\partial \sigma} d_{2} + \sqrt{T-t})
+    - Ke^{-r(T-t)} \cdot N'(d_{2}) \cdot \frac{\partial}{\partial \sigma} d_{2} \\
+    &= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \sqrt{T-t}
+    + \underbrace{\frac{\partial}{\partial \sigma} d_{2} [S_{0} e^{-q(T-t)} \cdot N'(d_{1}) - Ke^{-r(T-t)} \cdot N'(d_{2})]}_{0} \\
+    &= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \sqrt{T-t}
+\end{aligned}
+$$
+
+Using Put Call Parity, we can show that the Vega for both Calls and Puts are **identical**: 
+
+$$
+\begin{aligned}
+    c_{t} - p{t} &= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \mathcal{V}_{c} - \mathcal{V}_{p} &= 0 - 0 \\
+    \mathcal{V}_{c} &= \mathcal{V}_{p}
+\end{aligned}
+$$
+
+### **Rho**
+
+**Rho** ($\rho$) is the partial derivative of the option price **with respect to interest rates**. Given a small increase in interest rates $r$, the option price is expected to increase by $\rho \cdot x$.
+
+$$
+\begin{aligned}
+    \rho_{c}
+    &= \frac{\partial f_{c}}{\partial r} \\
+    &= \frac{\partial f_{c}}{\partial r} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &= S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\partial}{\partial r} d_{1}
+    - \left[-r(T-t)Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \frac{\partial}{\partial r} d_{2} \right] \\
+    \\
+    \frac{\partial}{\partial r} d_{1}
+    &= \frac{\partial}{\partial r} d_{2} - \sigma \sqrt{T-t} \\
+    &= \frac{\partial}{\partial r} d_{2} \\
+    \\
+    &= S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\partial}{\partial r} d_{2}
+    - \left[-r(T-t)Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \frac{\partial}{\partial r} d_{2} \right] \\
+    &= r(T-t) Ke^{-r(T-t)} N(d_{2})
+    \underbrace{\frac{\partial}{\partial r} d_{2} (S_{0} e^{-q(T-t)} N'(d_{1}) - Ke^{-r(T-t)} N'(d_{2}))}_{0} \\
+    &= r(T-t) Ke^{-r(T-t)} N(d_{2})
+\end{aligned}
+$$
+
+Using Put Call Parity, we can find the Rho for an equivalent put:
+
+$$
+\begin{aligned}
+    c_{t} - p{t} &= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \rho_{c} - \rho_{p} &= 0 - -r(T-t) \cdot Ke^{-r(T-t)} \\
+    \rho_{c} - \rho_{p} &= r(T-t) \cdot Ke^{-r(T-t)} \\
+    \rho_{p} &= \rho_{c} - r(T-t) \cdot Ke^{-r(T-t)}
+\end{aligned}
+$$
+
+### **Common Points**
