@@ -2589,12 +2589,7 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#rho" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2602,6 +2597,22 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Points
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2711,12 +2722,7 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
+          <li class="md-nav__item">
   <a href="#rho" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2724,6 +2730,22 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Points
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2865,9 +2887,112 @@
 <li>Per calendar day - Divide by 365</li>
 <li>Per trading day - Divide by 252</li>
 </ul>
+<div class="arithmatex">\[
+\begin{aligned}
+    \theta_{c}
+    &amp;= \frac{\partial}{\partial t} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &amp;= q(T-t) S_{0} e^{-q(T-t)} N(d_{1}) + S_{0} e^{-q(T-t)} N'(d_{1}) \cdot \frac{\partial}{\partial t} d_{1} 
+    - [r Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \cdot \frac{\partial}{\partial t} d_{2}] \\
+    \\
+    \frac{\partial}{\partial t} d_{1}
+    &amp;= \frac{\partial}{\partial t} (d_{2} + \sigma \sqrt{T-t}) \\
+    &amp;= \frac{\partial}{\partial t} d_{2} + \frac{\sigma}{\sqrt{T-t}} \cdot -1 \\
+    &amp;= \frac{\partial}{\partial t} d_{2} - \frac{\sigma}{\sqrt{T-t}} \\
+    \\
+    &amp;= q(T-t) S_{0} e^{-q(T-t)} N(d_{1}) + S_{0} e^{-q(T-t)} N'(d_{1}) \cdot (\frac{\partial}{\partial t} d_{2} - \frac{\sigma}{\sqrt{T-t}})
+    - r Ke^{-r(T-t)} N(d_{2}) -  Ke^{-r(T-t)} N'(d_{2}) \cdot \frac{\partial}{\partial t} d_{2} \\
+    &amp;= \frac{\partial}{\partial t} d_{2} \cdot \underbrace{[S_{0} e^{-q(T-t)} N'(d_{1}) - Ke^{-r(T-t)} N'(d_{2})]}_{0} 
+    + q(T-t) S_{0} e^{-q(T-t)} N(d_{1})
+    - S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\sigma}{\sqrt{T-t}}
+    - r Ke^{-r(T-t)} N(d_{2}) \\
+    &amp;= \underbrace{q(T-t) S_{0} e^{-q(T-t)} N(d_{1})}_{\text{Earn dividends}}
+    - \underbrace{r Ke^{-r(T-t)} N(d_{2})}_{\text{Opportunity Cost}}
+    - \underbrace{S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\sigma}{\sqrt{T-t}}}_{\text{Less uncertainty}}
+\end{aligned}
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The discounting exponents are actually all <strong>positive</strong> <span class="arithmatex">\(t\)</span>, hence the derivatives dropped the negative:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    -r(T-t) &amp;= -rT + rt
+    -q(T-t) &amp;= -qT + qt
+\end{aligned}
+\]</div>
+</div>
+<p>Using Put Call Parity, we can find the theta for an equivalent put:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{t} - p{t} &amp;= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \theta_{c} - \theta_{p} &amp;= q S_{t} e^{-q(T-t)} - r Ke^{-r(T-t)} \\
+    \theta_{p} &amp;= q S_{t} e^{-q(T-t)} - r Ke^{-r(T-t)} - \theta_{c}
+\end{aligned}
+\]</div>
 <h3 id="vega"><strong>Vega</strong><a class="headerlink" href="#vega" title="Permanent link">&para;</a></h3>
-<p><strong>Vega</strong> (<span class="arithmatex">\(\mathcal{V}\)</span>) is the partial derivative of the option price <strong>with respect to volatility</strong>. Given a small increase in volatility <span class="arithmatex">\(x\)</span>, the option price is expected to increase by $\mathcal{V} $</p>
-<h2 id="rho"><strong>Rho</strong><a class="headerlink" href="#rho" title="Permanent link">&para;</a></h2>
+<p><strong>Vega</strong> (<span class="arithmatex">\(\mathcal{V}\)</span>) is the partial derivative of the option price <strong>with respect to volatility</strong>. Given a small increase in volatility <span class="arithmatex">\(x\)</span>, the option price is expected to increase by <span class="arithmatex">\(\mathcal{V} \cdot x\)</span>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In the B/S model, the volatility is technically assumed to be <strong>constant</strong> throughout the life of the option. Thus, it is counter-intuitive that to consider the partial derivative with respect to volatility. However, in reality, the volatility is variable, thus it is important to understand Vega.</p>
+</div>
+<div class="arithmatex">\[
+\begin{aligned}
+    \mathcal{V}_{c}
+    &amp;= \frac{\partial f_{c}}{\partial \sigma} \\
+    &amp;= \frac{\partial}{\partial \sigma} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &amp;= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \cdot \frac{\partial}{\partial \sigma} d_{1}
+        - Ke^{-r(T-t)} \cdot N'(d_{2}) \cdot \frac{\partial}{\partial \sigma} d_{2} \\
+    \\
+    \frac{\partial}{\partial \sigma} d_{1}
+    &amp;= \frac{\partial}{\partial \sigma} (d_{2} + \sigma \sqrt{T-t}) \\
+    &amp;= \frac{\partial}{\partial \sigma} d_{2} + \sqrt{T-t} \\
+    \\
+    \therefore \mathcal{V}_{c}
+    &amp;= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \cdot (\frac{\partial}{\partial \sigma} d_{2} + \sqrt{T-t})
+    - Ke^{-r(T-t)} \cdot N'(d_{2}) \cdot \frac{\partial}{\partial \sigma} d_{2} \\
+    &amp;= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \sqrt{T-t}
+    + \underbrace{\frac{\partial}{\partial \sigma} d_{2} [S_{0} e^{-q(T-t)} \cdot N'(d_{1}) - Ke^{-r(T-t)} \cdot N'(d_{2})]}_{0} \\
+    &amp;= S_{0} e^{-q(T-t)} \cdot N'(d_{1}) \sqrt{T-t}
+\end{aligned}
+\]</div>
+<p>Using Put Call Parity, we can show that the Vega for both Calls and Puts are <strong>identical</strong>: </p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{t} - p{t} &amp;= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \mathcal{V}_{c} - \mathcal{V}_{p} &amp;= 0 - 0 \\
+    \mathcal{V}_{c} &amp;= \mathcal{V}_{p}
+\end{aligned}
+\]</div>
+<h3 id="rho"><strong>Rho</strong><a class="headerlink" href="#rho" title="Permanent link">&para;</a></h3>
+<p><strong>Rho</strong> (<span class="arithmatex">\(\rho\)</span>) is the partial derivative of the option price <strong>with respect to interest rates</strong>. Given a small increase in interest rates <span class="arithmatex">\(r\)</span>, the option price is expected to increase by <span class="arithmatex">\(\rho \cdot x\)</span>.</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \rho_{c}
+    &amp;= \frac{\partial f_{c}}{\partial r} \\
+    &amp;= \frac{\partial f_{c}}{\partial r} \left[S_{0} e^{-q(T-t)} N(d_{1}) - Ke^{-r(T-t)} N(d_{2}) \right] \\
+    &amp;= S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\partial}{\partial r} d_{1}
+    - \left[-r(T-t)Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \frac{\partial}{\partial r} d_{2} \right] \\
+    \\
+    \frac{\partial}{\partial r} d_{1}
+    &amp;= \frac{\partial}{\partial r} d_{2} - \sigma \sqrt{T-t} \\
+    &amp;= \frac{\partial}{\partial r} d_{2} \\
+    \\
+    &amp;= S_{0} e^{-q(T-t)} N'(d_{1}) \frac{\partial}{\partial r} d_{2}
+    - \left[-r(T-t)Ke^{-r(T-t)} N(d_{2}) + Ke^{-r(T-t)} N'(d_{2}) \frac{\partial}{\partial r} d_{2} \right] \\
+    &amp;= r(T-t) Ke^{-r(T-t)} N(d_{2})
+    \underbrace{\frac{\partial}{\partial r} d_{2} (S_{0} e^{-q(T-t)} N'(d_{1}) - Ke^{-r(T-t)} N'(d_{2}))}_{0} \\
+    &amp;= r(T-t) Ke^{-r(T-t)} N(d_{2})
+\end{aligned}
+\]</div>
+<p>Using Put Call Parity, we can find the Rho for an equivalent put:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    c_{t} - p{t} &amp;= S_{t} e^{-q(T-t)} - Ke^{-r(T-t)} \\
+    \rho_{c} - \rho_{p} &amp;= 0 - -r(T-t) \cdot Ke^{-r(T-t)} \\
+    \rho_{c} - \rho_{p} &amp;= r(T-t) \cdot Ke^{-r(T-t)} \\
+    \rho_{p} &amp;= \rho_{c} - r(T-t) \cdot Ke^{-r(T-t)}
+\end{aligned}
+\]</div>
+<h3 id="common-points"><strong>Common Points</strong><a class="headerlink" href="#common-points" title="Permanent link">&para;</a></h3>
 
 
 
