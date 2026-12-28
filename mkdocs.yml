@@ -76,6 +76,7 @@ nav:
       - B/S Model: 4_FSA_CORE_INV/0_INV201/7_BLACK_SCHOLES_MODEL.md
       - Ordinary Calculus Primer: 4_FSA_CORE_INV/0_INV201/99_CALCULUS_PRIMER.md
       - Stochastic Calculus: 4_FSA_CORE_INV/0_INV201/8_STOCHASTIC_CALCULUS.md
+      - Greeks: 4_FSA_CORE_INV/0_INV201/11_GREEKS_HEDGING.md
 
 markdown_extensions:
 
