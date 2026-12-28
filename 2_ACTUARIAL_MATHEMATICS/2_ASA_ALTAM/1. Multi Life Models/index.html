@@ -10,8 +10,18 @@
       
         <link rel="canonical" href="https://example.com/2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/1.%20Multi%20Life%20Models/">
       
+      
+        <link rel="prev" href="../../1_ASA_FAML/8.%20Model%20Estimation/">
+      
+      
+        <link rel="next" href="../2.%20Multi%20Decrement%20Models/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-8.5.10">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -19,19 +29,17 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.975780f9.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.2505c338.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#000000">
-        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
+
     
+    
+      
     
     
       
@@ -45,11 +53,10 @@
     
       <link rel="stylesheet" href="../../../config/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
-    
     
     
   </head>
@@ -60,9 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
   
-    
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -82,16 +88,19 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Exam Notes" class="md-header__button md-logo" aria-label="Exam Notes" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -110,40 +119,50 @@
       </div>
     </div>
     
+      
     
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -168,12 +187,13 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Exam Notes" class="md-nav__button md-logo" aria-label="Exam Notes" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     Exam Notes
@@ -183,661 +203,1236 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1" type="checkbox" id="__nav_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1">
-          Introductory
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Introductory" data-md-level="1">
-        <label class="md-nav__title" for="__nav_1">
-          <span class="md-nav__icon md-icon"></span>
-          Introductory
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
           
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introductory
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Introductory
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/0.%20Review%20of%20Mathematics/" class="md-nav__link">
-        Review of Mathematics
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Mathematics
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../Placeholder/" class="md-nav__link">
-        ASA P
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA P
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../Placeholder/" class="md-nav__link">
-        ASA FM
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA P
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4" type="checkbox" id="__nav_1_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4">
-          ASA IFM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA IFM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_1_4">
-          <span class="md-nav__icon md-icon"></span>
-          ASA IFM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA IFM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA IFM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4_1" type="checkbox" id="__nav_1_4_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4_1">
-          Derivatives
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Derivatives" data-md-level="3">
-        <label class="md-nav__title" for="__nav_1_4_1">
-          <span class="md-nav__icon md-icon"></span>
-          Derivatives
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4_1" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4_1" id="__nav_1_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/1.%20Introduction/" class="md-nav__link">
-        Introduction
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/3.%20Options/" class="md-nav__link">
-        Options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/5.%20Binomial%20Model/" class="md-nav__link">
-        Binomial Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binomial Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/6.%20Black%20Scholes%20Model/" class="md-nav__link">
-        Black Scholes Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Black Scholes Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4_2" type="checkbox" id="__nav_1_4_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4_2">
-          Corporate Finance
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Corporate Finance" data-md-level="3">
-        <label class="md-nav__title" for="__nav_1_4_2">
-          <span class="md-nav__icon md-icon"></span>
-          Corporate Finance
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4_2" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4_2" id="__nav_1_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Finance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Finance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/3.%20Corporate%20Finance/3.%20Risk%20Measures/" class="md-nav__link">
-        Risk Measures
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Measures
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2">
-          Actuarial Mathematics
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Actuarial Mathematics" data-md-level="1">
-        <label class="md-nav__title" for="__nav_2">
-          <span class="md-nav__icon md-icon"></span>
-          Actuarial Mathematics
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actuarial Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actuarial Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_1" type="checkbox" id="__nav_2_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_1">
-          ASA FAMS
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA FAMS" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_1">
-          <span class="md-nav__icon md-icon"></span>
-          ASA FAMS
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
           
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA FAMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA FAMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/0.%20Short%20Term%20Insurance/" class="md-nav__link">
-        Short Term Insurance
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Short Term Insurance
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/1.%20Review%20of%20Probability%20Theory/" class="md-nav__link">
-        Review of Probability Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Probability Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/2.%20Frequency%20Models/" class="md-nav__link">
-        Frequency Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/3.%20Severity%20Models/" class="md-nav__link">
-        Severity Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Severity Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/4.%20Policy%20Modifications/" class="md-nav__link">
-        Policy Modifications
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy Modifications
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/5.%20Aggregate%20Models/" class="md-nav__link">
-        Aggregate Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggregate Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/6.%20Loss%20Reserving/" class="md-nav__link">
-        Loss Reserving
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss Reserving
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/7.%20Ratemaking/" class="md-nav__link">
-        Ratemaking
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ratemaking
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/8.%20Model%20Estimation/" class="md-nav__link">
-        Model Estimation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Estimation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../0_ASA_FAMS/9.%20Credibility%20Theory/" class="md-nav__link">
-        Credibility Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credibility Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_2" type="checkbox" id="__nav_2_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_2">
-          ASA FAML
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA FAML" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_2">
-          <span class="md-nav__icon md-icon"></span>
-          ASA FAML
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
           
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA FAML
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA FAML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/0.%20Long%20Term%20Insurance/" class="md-nav__link">
-        Long Term Insurance
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Long Term Insurance
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/1.%20Survival%20Models/" class="md-nav__link">
-        Survival Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Survival Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/2.%20Life%20Tables/" class="md-nav__link">
-        Life Tables
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Tables
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/3.%20Life%20Assurances/" class="md-nav__link">
-        Life Assurances
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Assurances
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/4.%20Life%20Annuities/" class="md-nav__link">
-        Life Annuities
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Annuities
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/5.%20Variable%20Benefits/" class="md-nav__link">
-        Variable Benefits
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variable Benefits
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/6.%20Premiums/" class="md-nav__link">
-        Premiums
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Premiums
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/7.%20Reserves/" class="md-nav__link">
-        Reserves
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reserves
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../1_ASA_FAML/8.%20Model%20Estimation/" class="md-nav__link">
-        Model Estimation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Estimation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_3" type="checkbox" id="__nav_2_3" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_3">
-          ASA ALTAM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA ALTAM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_3">
-          <span class="md-nav__icon md-icon"></span>
-          ASA ALTAM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA ALTAM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA ALTAM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
   
   
     
+  
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Multi Life Models
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Life Models
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Multi Life Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Life Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
@@ -857,14 +1452,22 @@
       
         <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
-    Overview
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#multiple-life-status" class="md-nav__link">
-    Multiple Life Status
+    <span class="md-ellipsis">
+      
+        Multiple Life Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Multiple Life Status">
@@ -872,7 +1475,11 @@
         
           <li class="md-nav__item">
   <a href="#joint-life-status" class="md-nav__link">
-    Joint Life Status
+    <span class="md-ellipsis">
+      
+        Joint Life Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Joint Life Status">
@@ -880,21 +1487,33 @@
         
           <li class="md-nav__item">
   <a href="#probability" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#force-of-mortality" class="md-nav__link">
-    Force of Mortality
+    <span class="md-ellipsis">
+      
+        Force of Mortality
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#moments" class="md-nav__link">
-    Moments
+    <span class="md-ellipsis">
+      
+        Moments
+      
+    </span>
   </a>
   
 </li>
@@ -906,7 +1525,11 @@
         
           <li class="md-nav__item">
   <a href="#last-survivor-status" class="md-nav__link">
-    Last Survivor Status
+    <span class="md-ellipsis">
+      
+        Last Survivor Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Last Survivor Status">
@@ -914,21 +1537,33 @@
         
           <li class="md-nav__item">
   <a href="#probability_1" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#force-of-mortality_1" class="md-nav__link">
-    Force of Mortality
+    <span class="md-ellipsis">
+      
+        Force of Mortality
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#moments_1" class="md-nav__link">
-    Moments
+    <span class="md-ellipsis">
+      
+        Moments
+      
+    </span>
   </a>
   
 </li>
@@ -940,21 +1575,33 @@
         
           <li class="md-nav__item">
   <a href="#multi-life-relationship" class="md-nav__link">
-    Multi Life Relationship
+    <span class="md-ellipsis">
+      
+        Multi Life Relationship
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#common-shock" class="md-nav__link">
-    Common Shock
+    <span class="md-ellipsis">
+      
+        Common Shock
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#fractional-ages" class="md-nav__link">
-    Fractional Ages
+    <span class="md-ellipsis">
+      
+        Fractional Ages
+      
+    </span>
   </a>
   
 </li>
@@ -966,7 +1613,11 @@
       
         <li class="md-nav__item">
   <a href="#contingent-events" class="md-nav__link">
-    Contingent Events
+    <span class="md-ellipsis">
+      
+        Contingent Events
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Contingent Events">
@@ -974,14 +1625,22 @@
         
           <li class="md-nav__item">
   <a href="#probability_2" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-relationships" class="md-nav__link">
-    Contingent Relationships
+    <span class="md-ellipsis">
+      
+        Contingent Relationships
+      
+    </span>
   </a>
   
 </li>
@@ -993,7 +1652,11 @@
       
         <li class="md-nav__item">
   <a href="#insurance-applications" class="md-nav__link">
-    Insurance Applications
+    <span class="md-ellipsis">
+      
+        Insurance Applications
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Insurance Applications">
@@ -1001,42 +1664,66 @@
         
           <li class="md-nav__item">
   <a href="#joint-life" class="md-nav__link">
-    Joint Life
+    <span class="md-ellipsis">
+      
+        Joint Life
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#last-survivor" class="md-nav__link">
-    Last Survivor
+    <span class="md-ellipsis">
+      
+        Last Survivor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#variance" class="md-nav__link">
-    Variance
+    <span class="md-ellipsis">
+      
+        Variance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-assurance" class="md-nav__link">
-    Contingent Assurance
+    <span class="md-ellipsis">
+      
+        Contingent Assurance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-annuity" class="md-nav__link">
-    Contingent Annuity
+    <span class="md-ellipsis">
+      
+        Contingent Annuity
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#approximations" class="md-nav__link">
-    Approximations
+    <span class="md-ellipsis">
+      
+        Approximations
+      
+    </span>
   </a>
   
 </li>
@@ -1053,576 +1740,1104 @@
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../2.%20Multi%20Decrement%20Models/" class="md-nav__link">
-        Multi Decrement Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Decrement Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../3.%20Multi%20State%20Models/" class="md-nav__link">
-        Multi State Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi State Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../4.%20Multi%20State%20Applications/" class="md-nav__link">
-        Multi State Applications
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi State Applications
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../5.%20Profit%20Testing/" class="md-nav__link">
-        Profit Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profit Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../6.%20Universal%20Life/" class="md-nav__link">
-        Universal Life
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal Life
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../7.%20Embedded%20Options/" class="md-nav__link">
-        Embedded Options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedded Options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../8.%20Pensions/" class="md-nav__link">
-        Pensions
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pensions
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive Analytics
+  
 
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictive Analytics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
   
   
   
     
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Predictive Analytics
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Predictive Analytics" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Predictive Analytics
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1" type="checkbox" id="__nav_3_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1">
-          ASA SRM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA SRM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_1">
-          <span class="md-nav__icon md-icon"></span>
-          ASA SRM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
           
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA SRM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA SRM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/0.%20Review%20of%20Statistical%20Theory/" class="md-nav__link">
-        Review of Statistical Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Statistical Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/1.%20Statistical%20Learning/" class="md-nav__link">
-        Statistical Learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical Learning
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/2.%20Simple%20Linear%20Regression/" class="md-nav__link">
-        Simple Linear Regression
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Linear Regression
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/3.%20Multiple%20Linear%20Regression/" class="md-nav__link">
-        Multiple Linear Regression
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Linear Regression
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/4.%20Linear%20Regression%20Assumptions/" class="md-nav__link">
-        Linear Regression Assumptions
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear Regression Assumptions
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/5.%20Model%20Selection/" class="md-nav__link">
-        Model Selection
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Selection
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/6.%20Generalized%20Linear%20Models/" class="md-nav__link">
-        Generalized Linear Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generalized Linear Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/7.%20Tree%20Models/" class="md-nav__link">
-        Tree Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tree Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/8.%20Principal%20Components/" class="md-nav__link">
-        Principal Components
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principal Components
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/9.%20Clustering/" class="md-nav__link">
-        Clustering
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/10.%20Time%20Series/" class="md-nav__link">
-        Time Series
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Series
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_2" type="checkbox" id="__nav_3_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_2">
-          ASA PA
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA PA" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_2">
-          <span class="md-nav__icon md-icon"></span>
-          ASA PA
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
           
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA PA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA PA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/1_ASA_PA/0_OVERVIEW/" class="md-nav__link">
-        Overview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FSA INV Track
+  
 
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    FSA INV Track
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
   
   
   
     
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4">
-          FSA INV Track
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="FSA INV Track" data-md-level="1">
-        <label class="md-nav__title" for="__nav_4">
-          <span class="md-nav__icon md-icon"></span>
-          FSA INV Track
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4_1" type="checkbox" id="__nav_4_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4_1">
-          INV201
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="INV201" data-md-level="2">
-        <label class="md-nav__title" for="__nav_4_1">
-          <span class="md-nav__icon md-icon"></span>
-          INV201
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
           
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    INV201
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    INV201
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/0_DERIVATIVE_OVERVIEW/" class="md-nav__link">
-        Introduction
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/1_FORWARDS_FUTURES_SWAPS.md" class="md-nav__link">
-        FFS
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FFS
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/3_OPTIONS_OVERVIEW/" class="md-nav__link">
-        Options Overview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options Overview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/4_OPTION_STRATEGIES/" class="md-nav__link">
-        Option Strategies
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Option Strategies
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/5_BINOMIAL_MODELS/" class="md-nav__link">
-        Binomial Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binomial Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/6_MULTINOMIAL_MODELS/" class="md-nav__link">
-        Multinomial Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multinomial Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/7_BLACK_SCHOLES_MODEL/" class="md-nav__link">
-        B/S Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B/S Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/99_CALCULUS_PRIMER/" class="md-nav__link">
-        Ordinary Calculus Primer
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordinary Calculus Primer
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../4_FSA_CORE_INV/0_INV201/8_STOCHASTIC_CALCULUS/" class="md-nav__link">
-        Stochastic Calculus
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic Calculus
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../4_FSA_CORE_INV/0_INV201/11_GREEKS_HEDGING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Greeks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1655,14 +2870,22 @@
       
         <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
-    Overview
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#multiple-life-status" class="md-nav__link">
-    Multiple Life Status
+    <span class="md-ellipsis">
+      
+        Multiple Life Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Multiple Life Status">
@@ -1670,7 +2893,11 @@
         
           <li class="md-nav__item">
   <a href="#joint-life-status" class="md-nav__link">
-    Joint Life Status
+    <span class="md-ellipsis">
+      
+        Joint Life Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Joint Life Status">
@@ -1678,21 +2905,33 @@
         
           <li class="md-nav__item">
   <a href="#probability" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#force-of-mortality" class="md-nav__link">
-    Force of Mortality
+    <span class="md-ellipsis">
+      
+        Force of Mortality
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#moments" class="md-nav__link">
-    Moments
+    <span class="md-ellipsis">
+      
+        Moments
+      
+    </span>
   </a>
   
 </li>
@@ -1704,7 +2943,11 @@
         
           <li class="md-nav__item">
   <a href="#last-survivor-status" class="md-nav__link">
-    Last Survivor Status
+    <span class="md-ellipsis">
+      
+        Last Survivor Status
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Last Survivor Status">
@@ -1712,21 +2955,33 @@
         
           <li class="md-nav__item">
   <a href="#probability_1" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#force-of-mortality_1" class="md-nav__link">
-    Force of Mortality
+    <span class="md-ellipsis">
+      
+        Force of Mortality
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#moments_1" class="md-nav__link">
-    Moments
+    <span class="md-ellipsis">
+      
+        Moments
+      
+    </span>
   </a>
   
 </li>
@@ -1738,21 +2993,33 @@
         
           <li class="md-nav__item">
   <a href="#multi-life-relationship" class="md-nav__link">
-    Multi Life Relationship
+    <span class="md-ellipsis">
+      
+        Multi Life Relationship
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#common-shock" class="md-nav__link">
-    Common Shock
+    <span class="md-ellipsis">
+      
+        Common Shock
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#fractional-ages" class="md-nav__link">
-    Fractional Ages
+    <span class="md-ellipsis">
+      
+        Fractional Ages
+      
+    </span>
   </a>
   
 </li>
@@ -1764,7 +3031,11 @@
       
         <li class="md-nav__item">
   <a href="#contingent-events" class="md-nav__link">
-    Contingent Events
+    <span class="md-ellipsis">
+      
+        Contingent Events
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Contingent Events">
@@ -1772,14 +3043,22 @@
         
           <li class="md-nav__item">
   <a href="#probability_2" class="md-nav__link">
-    Probability
+    <span class="md-ellipsis">
+      
+        Probability
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-relationships" class="md-nav__link">
-    Contingent Relationships
+    <span class="md-ellipsis">
+      
+        Contingent Relationships
+      
+    </span>
   </a>
   
 </li>
@@ -1791,7 +3070,11 @@
       
         <li class="md-nav__item">
   <a href="#insurance-applications" class="md-nav__link">
-    Insurance Applications
+    <span class="md-ellipsis">
+      
+        Insurance Applications
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Insurance Applications">
@@ -1799,42 +3082,66 @@
         
           <li class="md-nav__item">
   <a href="#joint-life" class="md-nav__link">
-    Joint Life
+    <span class="md-ellipsis">
+      
+        Joint Life
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#last-survivor" class="md-nav__link">
-    Last Survivor
+    <span class="md-ellipsis">
+      
+        Last Survivor
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#variance" class="md-nav__link">
-    Variance
+    <span class="md-ellipsis">
+      
+        Variance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-assurance" class="md-nav__link">
-    Contingent Assurance
+    <span class="md-ellipsis">
+      
+        Contingent Assurance
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#contingent-annuity" class="md-nav__link">
-    Contingent Annuity
+    <span class="md-ellipsis">
+      
+        Contingent Annuity
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#approximations" class="md-nav__link">
-    Approximations
+    <span class="md-ellipsis">
+      
+        Approximations
+      
+    </span>
   </a>
   
 </li>
@@ -1854,9 +3161,11 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
+
 
 
 <h1 id="multiple-life-model"><strong>Multiple Life Model</strong><a class="headerlink" href="#multiple-life-model" title="Permanent link">&para;</a></h1>
@@ -1882,30 +3191,16 @@
 </div>
 <h2 id="multiple-life-status"><strong>Multiple Life Status</strong><a class="headerlink" href="#multiple-life-status" title="Permanent link">&para;</a></h2>
 <p>In order to track when these benefits should be paid, a <strong>multiple life status</strong> is used. For the purposes of this exam, only the following two are considered:</p>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="center"><strong>Joint Life Status</strong></th>
-<th align="center"><strong>Last Survivor Status</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="center">Active as long as <strong>ALL are alive</strong></td>
-<td align="center">Active as long as <strong>at least one is alive</strong></td>
-</tr>
-<tr>
-<td align="center">Fails when the <strong>first person dies</strong></td>
-<td align="center">Fails when the <strong>last person dies</strong></td>
-</tr>
-<tr>
-<td align="center"><span class="arithmatex">\(x:y\)</span></td>
-<td align="center"><span class="arithmatex">\(\overline{x:y}\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|        **Joint Life Status**         |          **Last Survivor Status**           |
+| :----------------------------------: | :-----------------------------------------: |
+| Active as long as **ALL are alive**  | Active as long as **at least one is alive** |
+| Fails when the **first person dies** |     Fails when the **last person dies**     |
+|                $x:y$                 |              $\overline{x:y}$               |
+
+</center>
+
 <p>The names of the statuses are <strong>intuitive</strong> -- they directly describe the condition which the <strong>statuses are active</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -2073,26 +3368,26 @@
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Notice that the Joint Life and Last Survivor probabilities are <strong>mirror images</strong> of one another:</p>
-<p><center></p>
+<center>
 <table>
 <thead>
 <tr>
-<th align="center"><strong>Joint Life Status</strong></th>
-<th align="center"><strong>Last Survivor Status</strong></th>
+<th style="text-align: center;"><strong>Joint Life Status</strong></th>
+<th style="text-align: center;"><strong>Last Survivor Status</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="center">'AND' Logic (Survival perspective)</td>
-<td align="center">'OR' Logic (Survival Perspective)</td>
+<td style="text-align: center;">'AND' Logic (Survival perspective)</td>
+<td style="text-align: center;">'OR' Logic (Survival Perspective)</td>
 </tr>
 <tr>
-<td align="center">'OR' Logic (Death perspective)</td>
-<td align="center">'AND' Logic (Death Perspective)</td>
+<td style="text-align: center;">'OR' Logic (Death perspective)</td>
+<td style="text-align: center;">'AND' Logic (Death Perspective)</td>
 </tr>
 </tbody>
 </table>
-<p></center></p>
+</center>
 </div>
 <h4 id="force-of-mortality_1"><strong>Force of Mortality</strong><a class="headerlink" href="#force-of-mortality_1" title="Permanent link">&para;</a></h4>
 <p>Similarly, the force of mortality can be derived from <strong>first principles</strong>:</p>
@@ -2171,25 +3466,28 @@
 \end{aligned}
 \]</div>
 <p>The key is understanding that this can only occur when there are <strong>exactly two lives</strong>, <strong>regardless of the actual distribution</strong>:</p>
-<p><center></p>
-<div class="arithmatex">\[
+<center>
+
+$$
 \begin{array}{|c|c|c|}
 \hline
     \text{}
-        &amp; \text{X Dies First}
-        &amp; \text{Y Dies First} \\
+        & \text{X Dies First}
+        & \text{Y Dies First} \\
 \hline
     T_{x:y}
-        &amp; \min(T_{x}, T_{y}) = T_{x}
-        &amp; \min(T_{x}, T_{y}) = T_{y} \\
+        & \min(T_{x}, T_{y}) = T_{x}
+        & \min(T_{x}, T_{y}) = T_{y} \\
 \hline
     T_{\overline{x:y}}
-        &amp; \max(T_{x}, T_{y}) = T_{y}
-        &amp; \max(T_{x}, T_{y}) = T_{x} \\
+        & \max(T_{x}, T_{y}) = T_{y}
+        & \max(T_{x}, T_{y}) = T_{x} \\
 \hline
 \end{array}
-\]</div>
-<p></center></p>
+$$
+
+</center>
+
 <p>Thus, any <strong>linear function</strong> of the random variable will follow the same relationship:</p>
 <div class="arithmatex">\[
 \begin{aligned}
@@ -2332,34 +3630,17 @@
 <h2 id="contingent-events"><strong>Contingent Events</strong><a class="headerlink" href="#contingent-events" title="Permanent link">&para;</a></h2>
 <p>The life statuses introduced do NOT specify the <strong>order of deaths</strong> - they do not care <em>specifically</em> if <span class="arithmatex">\(x\)</span> or <span class="arithmatex">\(y\)</span> dies first.</p>
 <p>When the order of deaths are specified, they are known as <strong>Contingent Events</strong>. This is because the probability is <strong>contingent on the other life</strong> being alive or dead at the time.</p>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="center"><strong>Dies First</strong></th>
-<th align="center"><strong>Dies Last</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="center">Probability that <span class="arithmatex">\(x\)</span> dies <strong>first</strong></td>
-<td align="center">Probability that <span class="arithmatex">\(x\)</span> dies <strong>last</strong></td>
-</tr>
-<tr>
-<td align="center"><span class="arithmatex">\(y\)</span> <strong>must be alive</strong> when <span class="arithmatex">\(x\)</span> dies</td>
-<td align="center"><span class="arithmatex">\(y\)</span> <strong>must be dead</strong> when <span class="arithmatex">\(x\)</span> dies</td>
-</tr>
-<tr>
-<td align="center"><span class="arithmatex">\({}_{t}q^{1}_{x:y}\)</span></td>
-<td align="center"><span class="arithmatex">\({}_{t}q^{2}_{x:y}\)</span></td>
-</tr>
-<tr>
-<td align="center">At least one dies within <span class="arithmatex">\(t\)</span> years</td>
-<td align="center">Both die within <span class="arithmatex">\(t\)</span> years</td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|           **Dies First**            |           **Dies Last**            |
+| :---------------------------------: | :--------------------------------: |
+| Probability that $x$ dies **first** | Probability that $x$ dies **last** |
+| $y$ **must be alive** when $x$ dies | $y$ **must be dead** when $x$ dies |
+|         ${}_{t}q^{1}_{x:y}$         |        ${}_{t}q^{2}_{x:y}$         |
+| At least one dies within $t$ years  |     Both die within $t$ years      |
+
+</center>
+
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The notation used is <em>similar</em> to what was introduced for <strong>term assurances</strong>, where the number on the <strong>accent specifies the order of failure</strong>.</p>
@@ -2734,52 +4015,24 @@
 
 
 
+
+
+
+
+
+
+
                 
               </article>
             </div>
           
           
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
         <footer class="md-footer">
-  
-    
-    <nav class="md-footer__inner md-grid" aria-label="Footer" >
-      
-        
-        <a href="../../1_ASA_FAML/8.%20Model%20Estimation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Model Estimation" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Model Estimation
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../2.%20Multi%20Decrement%20Models/" class="md-footer__link md-footer__link--next" aria-label="Next: Multi Decrement Models" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Multi Decrement Models
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2802,16 +4055,19 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../../config/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-    
     
   </body>
 </html>
