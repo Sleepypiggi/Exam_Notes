@@ -565,7 +565,7 @@ $$
 From first principles, integration is the **limit of the riemman sum** of rectangles under a curve. Since $\theta_{t}$ is adapted, the **left riemman sum** must be used:
 
 $$
-    \int^{T}_{0} \theta_{t} dW_{t} = \lim \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
+    \int^{T}_{0} \theta_{t} dW_{t} = \lim_{n \to \infty} \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
 $$
 
 However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, its distribution is considered instead:
@@ -578,12 +578,21 @@ $$
 
 !!! Tip
 
-    If $\theta_{t}$ is a constant instead, the ito integral becomes deterministic:
+    If $\theta_{t}$ is a constant instead, it can be factorized out of the summation. The resulting summation is a **telescoping sum**, allowing it to be further simplified:
 
     $$
-
+    \begin{aligned}
+        \int^{T}_{0} \theta_{t} dW_{t}
+        &= \lim_{n \to \infty} \Sigma \theta \cdot (W_{t_{i+1}} - W_{t_{i}}) \\
+        &= \lim_{n \to \infty} \theta \Sigma (W_{t_{i+1}} - W_{t_{i}}) \\
+        &= \theta (W_{t} - W_{0}) \\
+        &= \theta \cdot W_{t}
+    \end{aligned}
     $$
-
+    
+    This is the ONLY closed form solution available for an ito integral.
+    
+    A telescoping sum refers to a situation where neighbouring terms cancel each other, allowing the summation to collapse like a foldable telescope, leaving only the first and last terms.
 
 Consider the distribution of the most common ito integral:
 
@@ -596,7 +605,6 @@ $$
 !!! Warning
 
     Although $W_{t}$ is normally distributed, it has no impact on the distribution of the integral.
-
 
 
 
