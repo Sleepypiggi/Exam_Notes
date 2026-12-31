@@ -2211,45 +2211,83 @@
 \]</div>
 <p>From first principles, integration is the <strong>limit of the riemman sum</strong> of rectangles under a curve. Since <span class="arithmatex">\(\theta_{t}\)</span> is adapted, the <strong>left riemman sum</strong> must be used:</p>
 <div class="arithmatex">\[
-    \int^{T}_{0} \theta_{t} dW_{t} = \lim \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
+    \int^{T}_{0} \theta_{t} dW_{t} = \lim_{n \to \infty} \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
 \]</div>
-<p>However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, its distribution is considered instead:</p>
-<p>$$
-\begin{aligned}</p>
-<p>\end{aligned}
-$$</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>If <span class="arithmatex">\(\theta_{t}\)</span> is a constant instead, the ito integral becomes deterministic:</p>
-<p>$$</p>
-<p>$$</p>
-</div>
-<p>Consider the distribution of the most common ito integral:</p>
-<p>$$
-\begin{aligned}</p>
-<p>\end{aligned}
-$$</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Although <span class="arithmatex">\(W_{t}\)</span> is normally distributed, it has no impact on the distribution of the integral.</p>
-</div>
-<h2 id="practical-applications-of-itos-lemma"><strong>Practical Applications of Ito's Lemma</strong><a class="headerlink" href="#practical-applications-of-itos-lemma" title="Permanent link">&para;</a></h2>
-<p>There are two major components for asset <em>returns</em>:</p>
-<ul>
-<li><strong>Systematic</strong> (<span class="arithmatex">\(\mu\)</span>) - Expected to go up or down <strong>over time</strong> (wrt time)</li>
-<li><strong>Random</strong> (<span class="arithmatex">\(\sigma\)</span>) - Shocks due to <strong>random</strong> market events (wrt to randomness)</li>
-</ul>
+<p>However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, we consider its distribution instead. Focusing on the mean and variance:</p>
 <div class="arithmatex">\[
 \begin{aligned}
-    \frac{dS_{t}}{S_{t}} &amp;= \mu dt + \sigma dW_{t} \\
-    dS_{t} &amp;= \mu S_{t} dt + \sigma S_{t} dW_{t}
+    E \left[ \int^{T}_{0} \theta_{t} dW_{t} \right]
+    &amp;= E \left[\lim_{n \to \infty} \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}}) \right] \\
+    &amp;= \lim_{n \to \infty} \Sigma \theta_{t_{i}} E \left [W_{t_{i+1}} - W_{t_{i}} \right] \\
+    &amp;= \lim_{n \to \infty} \Sigma \theta_{t_{i}} (0) \\
+    &amp;= 0 \implies \text{Martingale} \\
+    \\
+    \text{Var} \left[ \int^{T}_{0} \theta_{t} dW_{t} \right]
+    &amp;= E \left[\int^{T}_{0} \theta_{t} dW_{t} \right]^{2} - \left(E \left[\int^{T}_{0} \theta_{t} dW_{t} \right] \right)^{2} \\
+    &amp;= E \left[\int^{T}_{0} \theta_{t} dW_{t} \right]^{2} - 0 \\
+    &amp;= E \left[\int^{T}_{0} \left (\theta_{t} dW_{t} \right)^{2} \right] \implies \text{Ito Isometry} \\
+    &amp;= \int^{T}_{0} E \left (\theta_{t} \right)^{2} dt
 \end{aligned}
 \]</div>
-<p>However, attempting to solve this DE without prior knowledge will result in a roadblock, as it is <strong>not possible to integrate with respect to the BM variable</strong>.</p>
+<p>The result of the variance is known as <strong>Ito's Isometry</strong>. Formally, it refers to a preservation of distance between the variables. In this context, it allows the transformations applied on the entire integral to be "brought inside" the integral. Using this, we can solve for the <strong>covariance</strong> as well</p>
 <div class="arithmatex">\[
-    S_{t} &amp;= S_{t} \left(\int^{T}_{0} \mu dt + int^{T}_{0} \sigma dW_{t} \right)
+\begin{aligned}
+    \text{Cov \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right]}
+    &amp;= E \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right] - E \left(\int^{T}_{0} \theta_{t} dW_{t} \right) E \left(\int^{T}_{0} \phi_{t} dW_{t} \right) \\
+    &amp;= E \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right] - 0 \cdot 0 \\
+    &amp;= E \left[\int^{T}_{0} \theta_{t} \phi_{t} dt \right]
+\end{aligned}
 \]</div>
-<p>This integral is known as an <strong>Ito Integral</strong>, named after the individual who came up with the method to solve it. It is the foundation stochastic calculus.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If <span class="arithmatex">\(\theta_{t_{i}}\)</span> is stochastic as well, then the integral has a very <strong>complex probability distribution</strong> (unknown x normal). However, if it is <strong>deterministic but not constant</strong>, then the integral has a <strong>normal distribution</strong>, since the increments are normally distributed; sum of normal is also normal.</p>
+</div>
+<p>If <span class="arithmatex">\(\theta_{t}\)</span> is a <strong>constant</strong> instead, it can be factorized out of the summation. The resulting summation is a <strong>telescoping sum</strong>, allowing it to be further simplified into a <strong>deterministic expression</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    \int^{T}_{0} \theta_{t} dW_{t}
+    &amp;= \lim_{n \to \infty} \Sigma \theta \cdot (W_{t_{i+1}} - W_{t_{i}}) \\
+    &amp;= \lim_{n \to \infty} \theta \Sigma (W_{t_{i+1}} - W_{t_{i}}) \\
+    &amp;= \theta (W_{t} - W_{0}) \\
+    &amp;= \theta \cdot W_{t}
+\end{aligned}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+</div>
+<p>A telescoping sum refers to a situation where neighbouring terms cancel each other, allowing the summation to collapse like a foldable telescope, leaving only the first and last terms.</p>
+<p>Consider the distribution of the most common ito integral <strong>of the brownian motion itself</strong> - <span class="arithmatex">\(\left (\int^{T}_{0} W_{s} dW_{s} \right)\)</span>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    E \left [\int^{T}_{0} W_{s} dW_{s} \right] &amp;= 0 \\
+    \\
+    \text{Var} \left [\int^{T}_{0} W_{s} dW_{s} \right]
+    &amp;= E \left [\int^{T}_{0} E(W_{s}) ds \right] \\
+    &amp;= E \left [\int^{T}_{0} s ds \right] \\
+    &amp;= [\frac{1}{2} t^{2}]^{T}_{0} \\
+    &amp;= \frac{1}{2} \cdot t^{2}
+\end{aligned}
+\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Brownian motion can be understood to be a scaled standard normal via normalization. Hence, the squared standard normal can be shown to be a <strong>scaled Chi-Squared distribution</strong>:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+    Z &amp;= \frac{W_{t} - E(W_{t})}{\sqrt{\text{Var}(W_{t})}} \\
+    Z &amp;= \frac{W_{t} - 0}{\sqrt{t}} \\
+    W_{t} &amp;= \sqrt{t} \cdot Z \\
+    \\
+    \therefore W^{2}_{t}
+    &amp;= t \cdot Z^{2} \\
+    &amp;= t \cdot \chi^{2} \\
+    \\
+    \therefore W^{2}_{t}
+    &amp;\sim t \cdot \text{Chi}(1, 2t) \\
+    &amp;\sim \text{Chi}(t, 2t^{2}) \\
+\end{aligned}
+\]</div>
+</div>
+<h2 id="practical-applications-of-itos-lemma"><strong>Practical Applications of Ito's Lemma</strong><a class="headerlink" href="#practical-applications-of-itos-lemma" title="Permanent link">&para;</a></h2>
 
 
 

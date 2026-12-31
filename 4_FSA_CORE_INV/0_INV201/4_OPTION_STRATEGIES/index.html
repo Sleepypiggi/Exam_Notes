@@ -1496,8 +1496,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#synthetic-strategies" class="md-nav__link">
-    Synthetic Strategies
+  <a href="#custom-strategies" class="md-nav__link">
+    Custom Strategies
   </a>
   
 </li>
@@ -1791,8 +1791,8 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#synthetic-strategies" class="md-nav__link">
-    Synthetic Strategies
+  <a href="#custom-strategies" class="md-nav__link">
+    Custom Strategies
   </a>
   
 </li>
@@ -2006,6 +2006,12 @@
 \end{aligned}
 \]</div>
 <h2 id="option-option"><strong>Option + Option</strong><a class="headerlink" href="#option-option" title="Permanent link">&para;</a></h2>
+<p>When working with portfolios of multiple options, care must be taken to account for any <strong>combined effects</strong>. This is best done bottom's up from considering a <strong>payoff table</strong> with the different ranges of the payoff function. If the portfolio is well-known, <strong>memorizing the payoff chart</strong> with the respective price bounds will be much faster.</p>
+<p>General tip for determining payoff charts quickly:</p>
+<ul>
+<li><strong>Calls</strong> - Start from RHS; for each strike - Long (+1), Short (-1)</li>
+<li><strong>Puts</strong> - Start from LHS; for each strike - Long (+1), Short (-1)</li>
+</ul>
 <h3 id="spreads"><strong>Spreads</strong><a class="headerlink" href="#spreads" title="Permanent link">&para;</a></h3>
 <p>Spreads are strategies that use two or more options of the <strong>SAME type</strong>.</p>
 <h4 id="bull-spread"><strong>Bull Spread</strong><a class="headerlink" href="#bull-spread" title="Permanent link">&para;</a></h4>
@@ -2474,6 +2480,10 @@
 <!-- Self Made -->
 <p><img alt="STRADDLE_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRADDLE_COMBINATION.png" /></p>
 <p>It is known as a <strong>Straddle</strong> as the payoff diagram looks like a straddle position from above. It is used when the underlying asset is believed to have <strong>high volatility</strong> and <strong>large price movements</strong> in either direction are expected.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Since they are otherwise equal options, put call parity can be used be to quickly determine the costs.</p>
+</div>
 <h4 id="strangle"><strong>Strangle</strong><a class="headerlink" href="#strangle" title="Permanent link">&para;</a></h4>
 <p><strong>Strangles</strong> are made up of:</p>
 <ul>
@@ -2512,8 +2522,13 @@
 </table>
 <!-- Self Made Diagram -->
 <p><img alt="STRANGLE_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRANGLE_COMBINATION.png" /></p>
-<p>It is known as a <strong>Strangle</strong> because the two OTM strike prices appear to choke the current market price of the asset from both sides. It is meant to be a <strong>cheaper straddle</strong>, with the tradeoff of only benefitting when there are very large price movements.</p>
-<p>CHeaper straddle, but need more to benefit</p>
+<p>It is known as a <strong>Strangle</strong> because the two OTM strike prices appear to choke the current market price of the asset from both sides. It is meant to be a <strong>cheaper straddle</strong>:</p>
+<ul>
+<li>Smaller loss when volatility is low</li>
+<li>Smaller gain when volatility is high</li>
+</ul>
+<!-- Obtained from Coaching Actuaries -->
+<p><img alt="STRANGLE_VS_STRADDLE" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRANGLE_VS_STRADDLE.png" /></p>
 <h4 id="straps-strips"><strong>Straps &amp; Strips</strong><a class="headerlink" href="#straps-strips" title="Permanent link">&para;</a></h4>
 <p><strong>Straps &amp; Strips</strong> are variations of of Straddles where two of one type of option is used instead of one:</p>
 <ul>
@@ -2583,12 +2598,25 @@
 <li><strong>Straps</strong> - Gains more on upward movements (Bullish); <em>strapped</em> on for the ride</li>
 <li><strong>Strips</strong> - Gains more on downward movements (Bearish); <em>stripped</em> of value</li>
 </ul>
-<p>They are meant to be a <strong>more expensive straddle</strong> that has a higher payoff when the price moves in a specified direction. The payoff in the specified direction increases twice as much as an ordinary straddle (reflecting that double the number of options were bought).</p>
-<p>They are used when it is believed that price movement in one direction is more likely than the other, while stil wanting to benefit in the even price moves the other way. The preferred direction gains increases in payoff <strong>twice as much</strong> as an ordina</p>
-<p>One direction omre favoured to the other</p>
+<p>They are meant to be a <strong>more expensive straddle</strong> that has a higher payoff when the price moves in a <strong>specified direction</strong>. The payoff in the specified direction increases <strong>twice as much</strong> as an ordinary straddle (reflecting that double the number of options were bought).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Straddles, Strangles, Strips, Straps and butterflies all have to do with volaility. Apart from trading objectives, another perspective to consider is the <strong>availability of the options required</strong>:</p>
+<ul>
+<li>One type of option only - Butterfly</li>
+<li>ATM options only - Straddle, Straps, Strips</li>
+</ul>
+</div>
 <h4 id="range-forward"><strong>Range Forward</strong><a class="headerlink" href="#range-forward" title="Permanent link">&para;</a></h4>
-<h3 id="synthetic-strategies">Synthetic Strategies<a class="headerlink" href="#synthetic-strategies" title="Permanent link">&para;</a></h3>
-<p>Custom strategies, intuition</p>
+<h3 id="custom-strategies"><strong>Custom Strategies</strong><a class="headerlink" href="#custom-strategies" title="Permanent link">&para;</a></h3>
+<p>During the exam, questions may have <strong>complex payoff functions</strong>. There is usually a an <strong>option payoff embedded</strong> within it - the key is transform that portion into the typical option payoff:</p>
+<ul>
+<li><strong>Duality</strong> - <span class="arithmatex">\(-max(a,b) = \min (-a, -b)\)</span>; vice-versa</li>
+<li><strong>Positive Scaling</strong> - <span class="arithmatex">\(\max(ca, cb) = c \cdot \max (a, b)\)</span></li>
+<li><strong>Negative Scaling</strong> - <span class="arithmatex">\(\max(ca, cb) = -c \cdot \min (a, b)\)</span>; implied from Duality</li>
+<li><strong>Translation</strong> - <span class="arithmatex">\(max(a+c, b+c) = c + \max(a, b)\)</span></li>
+</ul>
+<p>The transformation will typically result in the payoff of a stock or bond appearing. Consolidate the entire equivalent portfolio and to confirm the payoff and initial cashflow.</p>
 
 
 
