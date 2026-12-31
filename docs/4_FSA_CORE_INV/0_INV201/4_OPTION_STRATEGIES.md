@@ -152,6 +152,13 @@ $$
 
 ## **Option + Option**
 
+When working with portfolios of multiple options, care must be taken to account for any **combined effects**. This is best done bottom's up from considering a **payoff table** with the different ranges of the payoff function. If the portfolio is well-known, **memorizing the payoff chart** with the respective price bounds will be much faster.
+
+General tip for determining payoff charts quickly:
+
+* **Calls** - Start from RHS; for each strike - Long (+1), Short (-1)
+* **Puts** - Start from LHS; for each strike - Long (+1), Short (-1)
+
 ### **Spreads**
 
 Spreads are strategies that use two or more options of the **SAME type**.
@@ -422,6 +429,10 @@ Combination are strategies that use two or more options of the **DIFFERENT types
 
 It is known as a **Straddle** as the payoff diagram looks like a straddle position from above. It is used when the underlying asset is believed to have **high volatility** and **large price movements** in either direction are expected.
 
+!!! Tip
+
+    Since they are otherwise equal options, put call parity can be used be to quickly determine the costs.
+
 #### **Strangle**
 
 **Strangles** are made up of:
@@ -438,9 +449,13 @@ It is known as a **Straddle** as the payoff diagram looks like a straddle positi
 <!-- Self Made Diagram -->
 ![STRANGLE_COMBINATION](Assets/4_OPTION_STRATEGIES.md/STRANGLE_COMBINATION.png){.center}
 
-It is known as a **Strangle** because the two OTM strike prices appear to choke the current market price of the asset from both sides. It is meant to be a **cheaper straddle**, with the tradeoff of only benefitting when there are very large price movements.
+It is known as a **Strangle** because the two OTM strike prices appear to choke the current market price of the asset from both sides. It is meant to be a **cheaper straddle**:
 
-CHeaper straddle, but need more to benefit
+* Smaller loss when volatility is low
+* Smaller gain when volatility is high
+
+<!-- Obtained from Coaching Actuaries -->
+![STRANGLE_VS_STRADDLE](Assets/4_OPTION_STRATEGIES.md/STRANGLE_VS_STRADDLE.png){.center}
 
 #### **Straps & Strips**
 
@@ -469,7 +484,6 @@ CHeaper straddle, but need more to benefit
 
 </center>
 
-
 <!-- Self Made Diagram -->
 ![STRAPS_STRIPS_COMBINATION](Assets/4_OPTION_STRATEGIES.md/STRAPS_STRIPS_COMBINATION.png){.center}
 
@@ -478,14 +492,24 @@ Strips and Straps are known as such due to trading floor slang:
 * **Straps** - Gains more on upward movements (Bullish); *strapped* on for the ride
 * **Strips** - Gains more on downward movements (Bearish); *stripped* of value
 
-They are meant to be a **more expensive straddle** that has a higher payoff when the price moves in a specified direction. The payoff in the specified direction increases twice as much as an ordinary straddle (reflecting that double the number of options were bought).
+They are meant to be a **more expensive straddle** that has a higher payoff when the price moves in a **specified direction**. The payoff in the specified direction increases **twice as much** as an ordinary straddle (reflecting that double the number of options were bought).
 
-They are used when it is believed that price movement in one direction is more likely than the other, while stil wanting to benefit in the even price moves the other way. The preferred direction gains increases in payoff **twice as much** as an ordina
+!!! Tip
 
-One direction omre favoured to the other
+    Straddles, Strangles, Strips, Straps and butterflies all have to do with volaility. Apart from trading objectives, another perspective to consider is the **availability of the options required**:
+
+    * One type of option only - Butterfly
+    * ATM options only - Straddle, Straps, Strips
 
 #### **Range Forward**
 
-### Synthetic Strategies
+### **Custom Strategies**
 
-Custom strategies, intuition
+During the exam, questions may have **complex payoff functions**. There is usually a an **option payoff embedded** within it - the key is transform that portion into the typical option payoff:
+
+* **Duality** - $-max(a,b) = \min (-a, -b)$; vice-versa
+* **Positive Scaling** - $\max(ca, cb) = c \cdot \max (a, b)$
+* **Negative Scaling** - $\max(ca, cb) = -c \cdot \min (a, b)$; implied from Duality
+* **Translation** - $max(a+c, b+c) = c + \max(a, b)$
+
+The transformation will typically result in the payoff of a stock or bond appearing. Consolidate the entire equivalent portfolio and to confirm the payoff and initial cashflow.

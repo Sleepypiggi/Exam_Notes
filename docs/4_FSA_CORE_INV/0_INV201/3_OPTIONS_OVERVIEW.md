@@ -157,12 +157,14 @@ $$
 
     Put Call Parity only holds for **European Options**.
 
-$K$ in the above price refers to the strike price of the options, **NOT the theoretical forward price**. From this perspective, the Forward Contract in this scenario can be said to be a **mispriced forward**. The 
-
-By the no arbitrage principle, the two must have the **same starting cashflow**. The starting cashflow of the mispriced forward can be replicated using a Cash and Carry strategy, borrowing money to purchase a stock:
+By the no arbitrage principle, the two must have the **same starting cashflow**. The starting cashflow of the forward can be replicated using a Cash and Carry strategy, borrowing money to purchase a stock:
 
 $$
-    c_{0} - p_{0} = S_{0} - Ke^{-rt}
+\begin{aligned}
+    c_{0} - p_{0} &= S_{0} - Ke^{-rt} \\
+    c_{0} - p_{0} &= e^{-rt} \cdot (S_{0} \cdot e^{rt} - K) \\
+    c_{0} - p_{0} &= e^{-rt} \cdot (F_{0} \cdot e^{rt} - K)
+\end{aligned}
 $$
 
 !!! Tip
@@ -171,7 +173,6 @@ $$
 
     * Positive - Long
     * Negative - Short
-
 
 The parity equation is meant to be used with **non-dividend paying assets**. However, if the underlying asset pays dividends, it can be converted to a non-dividend equivalent by adjusting out the **dividends payable during the life of the option**:
 
@@ -185,6 +186,10 @@ $$
 !!! Tip
 
     This also means that **at expiration**, the dividend and non-dividend equivalent **price are the same**, as there are no more dividends payable during the option period and hence nothing to adjust out.
+
+!!! Warning
+
+    Only dividends paid **DURING** the life of the option should be considered. Questions may intentionally provide more information to mislead under time pressure. 
 
 Difference for american options
 Inequality
@@ -285,7 +290,7 @@ $$
 <!-- Self Made -->
 ![EURO_PRICE_BOUND](Assets/3_OPTIONS_OVERVIEW.md/EURO_PRICE_BOUND.png){.center}
 
-Factors affecting the option price (Greeks, brief introduction?)
+If any of the price bounds are violated, an arbitrage opportunity exists and can be exploited by buying low and selling high.
 
 ## **American Options**
 
@@ -341,3 +346,21 @@ If the underlying asset pays dividends, then BOTH american calls and puts have a
 * **Puts** - Early exercise causes **loss of dividends** which could have been reinvested (new downside)
   * Fewer scenarios where optimal to exercise early; but still exist nonetheless
 * Exact scenarios depend on specific cost benefit analysis
+
+!!! Tip
+
+    Questions might come up with other unusual scenarios to justify early exercise - EG. Investor believes that stock price will not drop further; thus they will exercise the put immediately.
+
+American options do not have a put-call parity, but rather an inequality:
+
+$$
+    S_{0} - K \lt C - P \lt S_{0} - Ke^{-rt}
+$$
+
+The upper bound is a result of **put call parity**. For a non-dividend stock, american and european calls are the same. American puts will always cost as much or more than american ones:
+
+$$
+    C - P \lt c - p = S_{0} - Ke^{-rt}
+$$
+
+TBC lower bound.

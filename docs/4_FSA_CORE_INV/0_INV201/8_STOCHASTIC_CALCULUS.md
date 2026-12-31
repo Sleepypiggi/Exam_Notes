@@ -568,66 +568,88 @@ $$
     \int^{T}_{0} \theta_{t} dW_{t} = \lim_{n \to \infty} \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}})
 $$
 
-However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, its distribution is considered instead:
+However, since the components are stochastic, the ito integral is also stochastic and has no closed form. Thus, we consider its distribution instead. Focusing on the mean and variance:
 
 $$
 \begin{aligned}
-    
+    E \left[ \int^{T}_{0} \theta_{t} dW_{t} \right]
+    &= E \left[\lim_{n \to \infty} \Sigma \theta_{t_{i}} \cdot (W_{t_{i+1}} - W_{t_{i}}) \right] \\
+    &= \lim_{n \to \infty} \Sigma \theta_{t_{i}} E \left [W_{t_{i+1}} - W_{t_{i}} \right] \\
+    &= \lim_{n \to \infty} \Sigma \theta_{t_{i}} (0) \\
+    &= 0 \implies \text{Martingale} \\
+    \\
+    \text{Var} \left[ \int^{T}_{0} \theta_{t} dW_{t} \right]
+    &= E \left[\int^{T}_{0} \theta_{t} dW_{t} \right]^{2} - \left(E \left[\int^{T}_{0} \theta_{t} dW_{t} \right] \right)^{2} \\
+    &= E \left[\int^{T}_{0} \theta_{t} dW_{t} \right]^{2} - 0 \\
+    &= E \left[\int^{T}_{0} \left (\theta_{t} dW_{t} \right)^{2} \right] \implies \text{Ito Isometry} \\
+    &= \int^{T}_{0} E \left (\theta_{t} \right)^{2} dt
 \end{aligned}
 $$
 
-!!! Tip
-
-    If $\theta_{t}$ is a constant instead, it can be factorized out of the summation. The resulting summation is a **telescoping sum**, allowing it to be further simplified:
-
-    $$
-    \begin{aligned}
-        \int^{T}_{0} \theta_{t} dW_{t}
-        &= \lim_{n \to \infty} \Sigma \theta \cdot (W_{t_{i+1}} - W_{t_{i}}) \\
-        &= \lim_{n \to \infty} \theta \Sigma (W_{t_{i+1}} - W_{t_{i}}) \\
-        &= \theta (W_{t} - W_{0}) \\
-        &= \theta \cdot W_{t}
-    \end{aligned}
-    $$
-    
-    This is the ONLY closed form solution available for an ito integral.
-    
-    A telescoping sum refers to a situation where neighbouring terms cancel each other, allowing the summation to collapse like a foldable telescope, leaving only the first and last terms.
-
-Consider the distribution of the most common ito integral:
+The result of the variance is known as **Ito's Isometry**. Formally, it refers to a preservation of distance between the variables. In this context, it allows the transformations applied on the entire integral to be "brought inside" the integral. Using this, we can solve for the **covariance** as well
 
 $$
 \begin{aligned}
-    
+    \text{Cov \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right]}
+    &= E \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right] - E \left(\int^{T}_{0} \theta_{t} dW_{t} \right) E \left(\int^{T}_{0} \phi_{t} dW_{t} \right) \\
+    &= E \left[\int^{T}_{0} \theta_{t} dW_{t} \int^{T}_{0} \phi_{t} dW_{t} \right] - 0 \cdot 0 \\
+    &= E \left[\int^{T}_{0} \theta_{t} \phi_{t} dt \right]
 \end{aligned}
 $$
 
 !!! Warning
 
-    Although $W_{t}$ is normally distributed, it has no impact on the distribution of the integral.
+    If $\theta_{t_{i}}$ is stochastic as well, then the integral has a very **complex probability distribution** (unknown x normal). However, if it is **deterministic but not constant**, then the integral has a **normal distribution**, since the increments are normally distributed; sum of normal is also normal.
 
-
-
-
-
-## **Practical Applications of Ito's Lemma**
-
-There are two major components for asset *returns*:
-
-* **Systematic** ($\mu$) - Expected to go up or down **over time** (wrt time)
-* **Random** ($\sigma$) - Shocks due to **random** market events (wrt to randomness)
+If $\theta_{t}$ is a **constant** instead, it can be factorized out of the summation. The resulting summation is a **telescoping sum**, allowing it to be further simplified into a **deterministic expression**:
 
 $$
 \begin{aligned}
-    \frac{dS_{t}}{S_{t}} &= \mu dt + \sigma dW_{t} \\
-    dS_{t} &= \mu S_{t} dt + \sigma S_{t} dW_{t}
+    \int^{T}_{0} \theta_{t} dW_{t}
+    &= \lim_{n \to \infty} \Sigma \theta \cdot (W_{t_{i+1}} - W_{t_{i}}) \\
+    &= \lim_{n \to \infty} \theta \Sigma (W_{t_{i+1}} - W_{t_{i}}) \\
+    &= \theta (W_{t} - W_{0}) \\
+    &= \theta \cdot W_{t}
+\end{aligned}
+$$
+    
+!!! Note
+    
+A telescoping sum refers to a situation where neighbouring terms cancel each other, allowing the summation to collapse like a foldable telescope, leaving only the first and last terms.
+
+Consider the distribution of the most common ito integral **of the brownian motion itself** - $\left (\int^{T}_{0} W_{s} dW_{s} \right)$:
+
+$$
+\begin{aligned}
+    E \left [\int^{T}_{0} W_{s} dW_{s} \right] &= 0 \\
+    \\
+    \text{Var} \left [\int^{T}_{0} W_{s} dW_{s} \right]
+    &= E \left [\int^{T}_{0} E(W_{s}) ds \right] \\
+    &= E \left [\int^{T}_{0} s ds \right] \\
+    &= [\frac{1}{2} t^{2}]^{T}_{0} \\
+    &= \frac{1}{2} \cdot t^{2}
 \end{aligned}
 $$
 
-However, attempting to solve this DE without prior knowledge will result in a roadblock, as it is **not possible to integrate with respect to the BM variable**.
+!!! Tip
 
-$$
-    S_{t} &= S_{t} \left(\int^{T}_{0} \mu dt + int^{T}_{0} \sigma dW_{t} \right)
-$$
+    Brownian motion can be understood to be a scaled standard normal via normalization. Hence, the squared standard normal can be shown to be a **scaled Chi-Squared distribution**:
 
-This integral is known as an **Ito Integral**, named after the individual who came up with the method to solve it. It is the foundation stochastic calculus.
+    $$
+    \begin{aligned}
+        Z &= \frac{W_{t} - E(W_{t})}{\sqrt{\text{Var}(W_{t})}} \\
+        Z &= \frac{W_{t} - 0}{\sqrt{t}} \\
+        W_{t} &= \sqrt{t} \cdot Z \\
+        \\
+        \therefore W^{2}_{t}
+        &= t \cdot Z^{2} \\
+        &= t \cdot \chi^{2} \\
+        \\
+        \therefore W^{2}_{t}
+        &\sim t \cdot \text{Chi}(1, 2t) \\
+        &\sim \text{Chi}(t, 2t^{2}) \\
+    \end{aligned}
+    $$
+
+## **Practical Applications of Ito's Lemma**
+
