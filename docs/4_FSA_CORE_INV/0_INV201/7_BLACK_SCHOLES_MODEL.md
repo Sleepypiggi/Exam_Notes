@@ -357,7 +357,7 @@ There are 10 key assumptions in the B/S model:
 3. Asset pays **NO dividends** throughout life of the option
 4. **Interest rate is known and constant** throughout the life of the option
 5. **Traders** can borrow & lend **any amount** at the specified interest rate
-6. Traders can **short-sell WITHOUT penalty**
+6. Traders do **NOT have any restrictions on short selling**; can fully use all the proceeds and receive returns on them
 7. Trades do **NOT incur any trading costs**
 8. Trades do **NOT have any impact on taxes**
 9. Option can ONLY be **exercised at expiration**; european
@@ -378,16 +378,26 @@ The model assumes **constant** interest rates over the life of the option. Howev
 
 However, this can be controlled for by instead using the yield of **zero-coupon bond** with the **same maturity** as the option.
 
-The model also assumes that traders can borrow and lend any amount at the specified rate. In reality, this is **not true** due to two reasons:
+The model also assumes that traders can borrow and lend any amount at the specified rate. In reality, this is **not true**:
 
-1. **Borrowing rates tend to be higher** than lending rates
-2. There are **margin requirements** for borrowing, which may limit the amount that can be borrowed
+* ***Borrowing rates tend to be higher** than lending rates
+* There are **margin requirements** for borrowing, which may limit the amount that can be borrowed
 
-Borrowing in practice is much more difficult:
+Borrowing in practice is thus much more difficult, which might lead to the following:
 
 * **Demand for calls might increase**, driving up prices - Calls can be seen as a form of **leverage**; substitute for borrowing to buy a stock
 * If rates are better, traders might use **synthetic bonds** based on **put call parity** to borrow over market yields
 
 ### **Trader Assumptions (3)**
+
+The model assumes that there are no restrictions on short selling. In reality, there are many restrictions:
+
+* Uptick Rule - 
+* Collateral or Margin - Receiving little or no interest on the amount
+
+The model can account for this by **including the cost of shorting** in the assumed interest rate, similar to the adjustment for forwards. The above rules also mainly apply to the underlying asset; shorting the option itself often has limited restrictions:
+
+* Shorting calls can be seen as an **alternative to shorting the asset**; demand for short calls might increase, driving down call prices
+* Conversely, strategies that involve lending the stock might be more attractive
 
 ### **Options Assumptions (2)**
