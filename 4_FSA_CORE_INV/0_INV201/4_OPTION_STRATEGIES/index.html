@@ -10,8 +10,18 @@
       
         <link rel="canonical" href="https://example.com/4_FSA_CORE_INV/0_INV201/4_OPTION_STRATEGIES/">
       
+      
+        <link rel="prev" href="../3_OPTIONS_OVERVIEW/">
+      
+      
+        <link rel="next" href="../5_BINOMIAL_MODELS/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-8.5.10">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
     
     
       
@@ -19,19 +29,17 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.975780f9.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.2505c338.min.css">
-        
-          
-          
-          <meta name="theme-color" content="#000000">
-        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
+
     
+    
+      
     
     
       
@@ -45,11 +53,10 @@
     
       <link rel="stylesheet" href="../../../config/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
-    
     
     
   </head>
@@ -60,9 +67,8 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="">
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
   
-    
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -82,16 +88,19 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Exam Notes" class="md-header__button md-logo" aria-label="Exam Notes" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -110,40 +119,50 @@
       </div>
     </div>
     
+      
     
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -168,12 +187,13 @@
                     
 
 
+
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Exam Notes" class="md-nav__button md-logo" aria-label="Exam Notes" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
     Exam Notes
@@ -183,1150 +203,2153 @@
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1" type="checkbox" id="__nav_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1">
-          Introductory
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Introductory" data-md-level="1">
-        <label class="md-nav__title" for="__nav_1">
-          <span class="md-nav__icon md-icon"></span>
-          Introductory
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
           
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introductory
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Introductory
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/0.%20Review%20of%20Mathematics/" class="md-nav__link">
-        Review of Mathematics
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Mathematics
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../Placeholder/" class="md-nav__link">
-        ASA P
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA P
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../Placeholder/" class="md-nav__link">
-        ASA FM
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA P
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4" type="checkbox" id="__nav_1_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4">
-          ASA IFM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA IFM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_1_4">
-          <span class="md-nav__icon md-icon"></span>
-          ASA IFM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA IFM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA IFM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4_1" type="checkbox" id="__nav_1_4_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4_1">
-          Derivatives
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Derivatives" data-md-level="3">
-        <label class="md-nav__title" for="__nav_1_4_1">
-          <span class="md-nav__icon md-icon"></span>
-          Derivatives
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4_1" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4_1" id="__nav_1_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derivatives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Derivatives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/1.%20Introduction/" class="md-nav__link">
-        Introduction
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/3.%20Options/" class="md-nav__link">
-        Options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/5.%20Binomial%20Model/" class="md-nav__link">
-        Binomial Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binomial Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/1.%20Derivatives/6.%20Black%20Scholes%20Model/" class="md-nav__link">
-        Black Scholes Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Black Scholes Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1_4_2" type="checkbox" id="__nav_1_4_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_1_4_2">
-          Corporate Finance
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Corporate Finance" data-md-level="3">
-        <label class="md-nav__title" for="__nav_1_4_2">
-          <span class="md-nav__icon md-icon"></span>
-          Corporate Finance
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4_2" >
+        
           
+          <label class="md-nav__link" for="__nav_1_4_2" id="__nav_1_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corporate Finance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Corporate Finance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../1_INTRODUCTORY/2_ASA_IFM/3.%20Corporate%20Finance/3.%20Risk%20Measures/" class="md-nav__link">
-        Risk Measures
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risk Measures
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
   
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2">
-          Actuarial Mathematics
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Actuarial Mathematics" data-md-level="1">
-        <label class="md-nav__title" for="__nav_2">
-          <span class="md-nav__icon md-icon"></span>
-          Actuarial Mathematics
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actuarial Mathematics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Actuarial Mathematics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_1" type="checkbox" id="__nav_2_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_1">
-          ASA FAMS
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA FAMS" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_1">
-          <span class="md-nav__icon md-icon"></span>
-          ASA FAMS
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
           
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA FAMS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA FAMS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/0.%20Short%20Term%20Insurance/" class="md-nav__link">
-        Short Term Insurance
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Short Term Insurance
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/1.%20Review%20of%20Probability%20Theory/" class="md-nav__link">
-        Review of Probability Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Probability Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/2.%20Frequency%20Models/" class="md-nav__link">
-        Frequency Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequency Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/3.%20Severity%20Models/" class="md-nav__link">
-        Severity Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Severity Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/4.%20Policy%20Modifications/" class="md-nav__link">
-        Policy Modifications
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy Modifications
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/5.%20Aggregate%20Models/" class="md-nav__link">
-        Aggregate Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aggregate Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/6.%20Loss%20Reserving/" class="md-nav__link">
-        Loss Reserving
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss Reserving
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/7.%20Ratemaking/" class="md-nav__link">
-        Ratemaking
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ratemaking
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/8.%20Model%20Estimation/" class="md-nav__link">
-        Model Estimation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Estimation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/0_ASA_FAMS/9.%20Credibility%20Theory/" class="md-nav__link">
-        Credibility Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Credibility Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_2" type="checkbox" id="__nav_2_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_2">
-          ASA FAML
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA FAML" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_2">
-          <span class="md-nav__icon md-icon"></span>
-          ASA FAML
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
           
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA FAML
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA FAML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/0.%20Long%20Term%20Insurance/" class="md-nav__link">
-        Long Term Insurance
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Long Term Insurance
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/1.%20Survival%20Models/" class="md-nav__link">
-        Survival Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Survival Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/2.%20Life%20Tables/" class="md-nav__link">
-        Life Tables
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Tables
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/3.%20Life%20Assurances/" class="md-nav__link">
-        Life Assurances
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Assurances
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/4.%20Life%20Annuities/" class="md-nav__link">
-        Life Annuities
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Life Annuities
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/5.%20Variable%20Benefits/" class="md-nav__link">
-        Variable Benefits
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variable Benefits
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/6.%20Premiums/" class="md-nav__link">
-        Premiums
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Premiums
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/7.%20Reserves/" class="md-nav__link">
-        Reserves
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reserves
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/1_ASA_FAML/8.%20Model%20Estimation/" class="md-nav__link">
-        Model Estimation
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Estimation
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2_3" type="checkbox" id="__nav_2_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2_3">
-          ASA ALTAM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA ALTAM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_2_3">
-          <span class="md-nav__icon md-icon"></span>
-          ASA ALTAM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
           
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA ALTAM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA ALTAM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/1.%20Multi%20Life%20Models/" class="md-nav__link">
-        Multi Life Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Life Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/2.%20Multi%20Decrement%20Models/" class="md-nav__link">
-        Multi Decrement Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Decrement Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/3.%20Multi%20State%20Models/" class="md-nav__link">
-        Multi State Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi State Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/4.%20Multi%20State%20Applications/" class="md-nav__link">
-        Multi State Applications
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi State Applications
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/5.%20Profit%20Testing/" class="md-nav__link">
-        Profit Testing
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profit Testing
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/6.%20Universal%20Life/" class="md-nav__link">
-        Universal Life
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Universal Life
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/7.%20Embedded%20Options/" class="md-nav__link">
-        Embedded Options
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedded Options
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../2_ACTUARIAL_MATHEMATICS/2_ASA_ALTAM/8.%20Pensions/" class="md-nav__link">
-        Pensions
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pensions
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictive Analytics
+  
 
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictive Analytics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
   
   
   
     
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          Predictive Analytics
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="Predictive Analytics" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          Predictive Analytics
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
-              
-  
-  
-  
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_1" type="checkbox" id="__nav_3_1" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_1">
-          ASA SRM
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA SRM" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_1">
-          <span class="md-nav__icon md-icon"></span>
-          ASA SRM
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
           
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA SRM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA SRM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/0.%20Review%20of%20Statistical%20Theory/" class="md-nav__link">
-        Review of Statistical Theory
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review of Statistical Theory
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/1.%20Statistical%20Learning/" class="md-nav__link">
-        Statistical Learning
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical Learning
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/2.%20Simple%20Linear%20Regression/" class="md-nav__link">
-        Simple Linear Regression
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Linear Regression
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/3.%20Multiple%20Linear%20Regression/" class="md-nav__link">
-        Multiple Linear Regression
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple Linear Regression
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/4.%20Linear%20Regression%20Assumptions/" class="md-nav__link">
-        Linear Regression Assumptions
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear Regression Assumptions
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/5.%20Model%20Selection/" class="md-nav__link">
-        Model Selection
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Selection
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/6.%20Generalized%20Linear%20Models/" class="md-nav__link">
-        Generalized Linear Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generalized Linear Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/7.%20Tree%20Models/" class="md-nav__link">
-        Tree Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tree Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/8.%20Principal%20Components/" class="md-nav__link">
-        Principal Components
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principal Components
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/9.%20Clustering/" class="md-nav__link">
-        Clustering
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/0_ASA_SRM/10.%20Time%20Series/" class="md-nav__link">
-        Time Series
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Series
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3_2" type="checkbox" id="__nav_3_2" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3_2">
-          ASA PA
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="ASA PA" data-md-level="2">
-        <label class="md-nav__title" for="__nav_3_2">
-          <span class="md-nav__icon md-icon"></span>
-          ASA PA
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
           
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ASA PA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ASA PA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../../3_PREDICTIVE_ANALYTICS/1_ASA_PA/0_OVERVIEW/" class="md-nav__link">
-        Overview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FSA INV Track
+  
 
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    FSA INV Track
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4">
-          FSA INV Track
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="FSA INV Track" data-md-level="1">
-        <label class="md-nav__title" for="__nav_4">
-          <span class="md-nav__icon md-icon"></span>
-          FSA INV Track
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
           
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
             
-              
   
   
+  <span class="md-ellipsis">
     
   
+    INV201
   
+
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4_1" type="checkbox" id="__nav_4_1" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4_1">
-          INV201
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="INV201" data-md-level="2">
-        <label class="md-nav__title" for="__nav_4_1">
-          <span class="md-nav__icon md-icon"></span>
-          INV201
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    INV201
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../0_DERIVATIVE_OVERVIEW/" class="md-nav__link">
-        Introduction
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../1_FORWARDS_FUTURES_SWAPS.md" class="md-nav__link">
-        FFS
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FFS
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../3_OPTIONS_OVERVIEW/" class="md-nav__link">
-        Options Overview
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options Overview
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          Option Strategies
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Option Strategies
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        Option Strategies
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Option Strategies
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
@@ -1346,7 +2369,11 @@
       
         <li class="md-nav__item">
   <a href="#option-bond" class="md-nav__link">
-    Option + Bond
+    <span class="md-ellipsis">
+      
+        Option + Bond
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Bond">
@@ -1354,7 +2381,11 @@
         
           <li class="md-nav__item">
   <a href="#principal-protected-note" class="md-nav__link">
-    Principal Protected Note
+    <span class="md-ellipsis">
+      
+        Principal Protected Note
+      
+    </span>
   </a>
   
 </li>
@@ -1366,7 +2397,11 @@
       
         <li class="md-nav__item">
   <a href="#option-asset" class="md-nav__link">
-    Option + Asset
+    <span class="md-ellipsis">
+      
+        Option + Asset
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Asset">
@@ -1374,21 +2409,33 @@
         
           <li class="md-nav__item">
   <a href="#covered-call" class="md-nav__link">
-    Covered Call
+    <span class="md-ellipsis">
+      
+        Covered Call
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#protective-put" class="md-nav__link">
-    Protective Put
+    <span class="md-ellipsis">
+      
+        Protective Put
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#parellel-shifted" class="md-nav__link">
-    Parellel Shifted
+    <span class="md-ellipsis">
+      
+        Parellel Shifted
+      
+    </span>
   </a>
   
 </li>
@@ -1400,7 +2447,11 @@
       
         <li class="md-nav__item">
   <a href="#option-option" class="md-nav__link">
-    Option + Option
+    <span class="md-ellipsis">
+      
+        Option + Option
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Option">
@@ -1408,7 +2459,11 @@
         
           <li class="md-nav__item">
   <a href="#spreads" class="md-nav__link">
-    Spreads
+    <span class="md-ellipsis">
+      
+        Spreads
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Spreads">
@@ -1416,35 +2471,55 @@
         
           <li class="md-nav__item">
   <a href="#bull-spread" class="md-nav__link">
-    Bull Spread
+    <span class="md-ellipsis">
+      
+        Bull Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#bear-spread" class="md-nav__link">
-    Bear Spread
+    <span class="md-ellipsis">
+      
+        Bear Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#box-spread" class="md-nav__link">
-    Box Spread
+    <span class="md-ellipsis">
+      
+        Box Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#butterfly-spread" class="md-nav__link">
-    Butterfly Spread
+    <span class="md-ellipsis">
+      
+        Butterfly Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#calendar-spread" class="md-nav__link">
-    Calendar Spread
+    <span class="md-ellipsis">
+      
+        Calendar Spread
+      
+    </span>
   </a>
   
 </li>
@@ -1456,7 +2531,11 @@
         
           <li class="md-nav__item">
   <a href="#combinations" class="md-nav__link">
-    Combinations
+    <span class="md-ellipsis">
+      
+        Combinations
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Combinations">
@@ -1464,28 +2543,44 @@
         
           <li class="md-nav__item">
   <a href="#straddle" class="md-nav__link">
-    Straddle
+    <span class="md-ellipsis">
+      
+        Straddle
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#strangle" class="md-nav__link">
-    Strangle
+    <span class="md-ellipsis">
+      
+        Strangle
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#straps-strips" class="md-nav__link">
-    Straps &amp; Strips
+    <span class="md-ellipsis">
+      
+        Straps &amp; Strips
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#range-forward" class="md-nav__link">
-    Range Forward
+    <span class="md-ellipsis">
+      
+        Range Forward
+      
+    </span>
   </a>
   
 </li>
@@ -1497,7 +2592,11 @@
         
           <li class="md-nav__item">
   <a href="#custom-strategies" class="md-nav__link">
-    Custom Strategies
+    <span class="md-ellipsis">
+      
+        Custom Strategies
+      
+    </span>
   </a>
   
 </li>
@@ -1514,101 +2613,187 @@
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../5_BINOMIAL_MODELS/" class="md-nav__link">
-        Binomial Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Binomial Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../6_MULTINOMIAL_MODELS/" class="md-nav__link">
-        Multinomial Models
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multinomial Models
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../7_BLACK_SCHOLES_MODEL/" class="md-nav__link">
-        B/S Model
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B/S Model
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../99_CALCULUS_PRIMER/" class="md-nav__link">
-        Ordinary Calculus Primer
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordinary Calculus Primer
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../8_STOCHASTIC_CALCULUS/" class="md-nav__link">
-        Stochastic Calculus
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stochastic Calculus
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../11_GREEKS_HEDGING/" class="md-nav__link">
-        Greeks
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Greeks
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1641,7 +2826,11 @@
       
         <li class="md-nav__item">
   <a href="#option-bond" class="md-nav__link">
-    Option + Bond
+    <span class="md-ellipsis">
+      
+        Option + Bond
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Bond">
@@ -1649,7 +2838,11 @@
         
           <li class="md-nav__item">
   <a href="#principal-protected-note" class="md-nav__link">
-    Principal Protected Note
+    <span class="md-ellipsis">
+      
+        Principal Protected Note
+      
+    </span>
   </a>
   
 </li>
@@ -1661,7 +2854,11 @@
       
         <li class="md-nav__item">
   <a href="#option-asset" class="md-nav__link">
-    Option + Asset
+    <span class="md-ellipsis">
+      
+        Option + Asset
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Asset">
@@ -1669,21 +2866,33 @@
         
           <li class="md-nav__item">
   <a href="#covered-call" class="md-nav__link">
-    Covered Call
+    <span class="md-ellipsis">
+      
+        Covered Call
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#protective-put" class="md-nav__link">
-    Protective Put
+    <span class="md-ellipsis">
+      
+        Protective Put
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#parellel-shifted" class="md-nav__link">
-    Parellel Shifted
+    <span class="md-ellipsis">
+      
+        Parellel Shifted
+      
+    </span>
   </a>
   
 </li>
@@ -1695,7 +2904,11 @@
       
         <li class="md-nav__item">
   <a href="#option-option" class="md-nav__link">
-    Option + Option
+    <span class="md-ellipsis">
+      
+        Option + Option
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Option + Option">
@@ -1703,7 +2916,11 @@
         
           <li class="md-nav__item">
   <a href="#spreads" class="md-nav__link">
-    Spreads
+    <span class="md-ellipsis">
+      
+        Spreads
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Spreads">
@@ -1711,35 +2928,55 @@
         
           <li class="md-nav__item">
   <a href="#bull-spread" class="md-nav__link">
-    Bull Spread
+    <span class="md-ellipsis">
+      
+        Bull Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#bear-spread" class="md-nav__link">
-    Bear Spread
+    <span class="md-ellipsis">
+      
+        Bear Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#box-spread" class="md-nav__link">
-    Box Spread
+    <span class="md-ellipsis">
+      
+        Box Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#butterfly-spread" class="md-nav__link">
-    Butterfly Spread
+    <span class="md-ellipsis">
+      
+        Butterfly Spread
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#calendar-spread" class="md-nav__link">
-    Calendar Spread
+    <span class="md-ellipsis">
+      
+        Calendar Spread
+      
+    </span>
   </a>
   
 </li>
@@ -1751,7 +2988,11 @@
         
           <li class="md-nav__item">
   <a href="#combinations" class="md-nav__link">
-    Combinations
+    <span class="md-ellipsis">
+      
+        Combinations
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="Combinations">
@@ -1759,28 +3000,44 @@
         
           <li class="md-nav__item">
   <a href="#straddle" class="md-nav__link">
-    Straddle
+    <span class="md-ellipsis">
+      
+        Straddle
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#strangle" class="md-nav__link">
-    Strangle
+    <span class="md-ellipsis">
+      
+        Strangle
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#straps-strips" class="md-nav__link">
-    Straps &amp; Strips
+    <span class="md-ellipsis">
+      
+        Straps &amp; Strips
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#range-forward" class="md-nav__link">
-    Range Forward
+    <span class="md-ellipsis">
+      
+        Range Forward
+      
+    </span>
   </a>
   
 </li>
@@ -1792,7 +3049,11 @@
         
           <li class="md-nav__item">
   <a href="#custom-strategies" class="md-nav__link">
-    Custom Strategies
+    <span class="md-ellipsis">
+      
+        Custom Strategies
+      
+    </span>
   </a>
   
 </li>
@@ -1812,9 +3073,11 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
+
 
 
 <h1 id="option-strategies"><strong>Option Strategies</strong><a class="headerlink" href="#option-strategies" title="Permanent link">&para;</a></h1>
@@ -1825,34 +3088,16 @@
 <li>Long Call (Strike = Current asset price; ATM)</li>
 <li>Long Bond (Face = Current asset price)</li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong>Time 0</strong></th>
-<th align="center"><strong>Time T</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center"><span class="arithmatex">\(-c_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(max(S_{T} - S_{0},0)\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Bond</strong></td>
-<td align="center"><span class="arithmatex">\(-S_{0} \cdot e^{-rt}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{0}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(-c_{0} - S_{0} \cdot e^{-rt}\)</span></td>
-<td align="center"><span class="arithmatex">\(max(S_{T},S_{0})\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   |           **Time 0**           |       **Time T**       |
+| :---------------- | :----------------------------: | :--------------------: |
+| **Long Call**     |            $-c_{0}$            | $max(S_{T} - S_{0},0)$ |
+| **Long Bond**     |     $-S_{0} \cdot e^{-rt}$     |        $S_{0}$         |
+| **Net Portfolio** | $-c_{0} - S_{0} \cdot e^{-rt}$ |   $max(S_{T},S_{0})$   |
+
+</center>
+
 <p>It provides <strong>upside potential with no downside risk</strong>, great for conservative investors:</p>
 <ul>
 <li><strong>Asset Increases</strong> - Exercise call, use bond proceeds to fund purchase; <strong>earning price increase</strong></li>
@@ -1900,34 +3145,16 @@
 <li>Short Call</li>
 <li>Long Asset</li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong>Time 0</strong></th>
-<th align="center"><strong>Time T</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Short Call</strong></td>
-<td align="center"><span class="arithmatex">\(c_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(-max(S_{T} - K,0)\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Asset</strong></td>
-<td align="center"><span class="arithmatex">\(-S_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(c_{0} - S_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(max(K,S_{T})\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   |   **Time 0**    |     **Time T**      |
+| :---------------- | :-------------: | :-----------------: |
+| **Short Call**    |     $c_{0}$     | $-max(S_{T} - K,0)$ |
+| **Long Asset**    |    $-S_{0}$     |       $S_{T}$       |
+| **Net Portfolio** | $c_{0} - S_{0}$ |   $max(K,S_{T})$    |
+
+</center>
+
 <p>The terminology comes from the exposure to risk:</p>
 <ul>
 <li><strong>Naked</strong> - Does NOT own underlying asset; if assigned, <strong>must buy</strong> shares from open market; <strong>fully exposed</strong> to market risk</li>
@@ -1946,34 +3173,16 @@
 <li>Long Put</li>
 <li>Long Asset</li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong>Time 0</strong></th>
-<th align="center"><strong>Time T</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(-p_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(max(K - S_{T},0)\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Asset</strong></td>
-<td align="center"><span class="arithmatex">\(-S_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(-p_{0} - S_{0}\)</span></td>
-<td align="center"><span class="arithmatex">\(max(K,S_{T})\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   |    **Time 0**    |     **Time T**     |
+| :---------------- | :--------------: | :----------------: |
+| **Long Put**      |     $-p_{0}$     | $max(K - S_{T},0)$ |
+| **Long Asset**    |     $-S_{0}$     |      $S_{T}$       |
+| **Net Portfolio** | $-p_{0} - S_{0}$ |   $max(K,S_{T})$   |
+
+</center>
+
 <p>The intention is for the put to <strong>protect the selling price</strong> of the asset:</p>
 <ul>
 <li><strong>Asset price increases</strong> - Dont exericse the put; sell at market price</li>
@@ -2024,38 +3233,16 @@
 <p class="admonition-title">Tip</p>
 <p>This can easily be remembered by "Buy Low Sell High".</p>
 </div>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
-<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Short Call</strong></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   | **$S_{T} \lt K_{1}$** | **K_{1} \lt $S_{T} \lt K_{2}$** | **$K_{2} \lt S_{T}$** |
+| :---------------- | :-------------------: | :-----------------------------: | :-------------------: |
+| **Long Call**     |           0           |         $S_{T} - K_{1}$         |    $S_{T} - K_{1}$    |
+| **Short Call**    |           0           |                0                |    $K_{2} - S_{T}$    |
+| **Net Portfolio** |           0           |         $S_{T} - K_{1}$         |    $K_{2} - K_{1}$    |
+
+</center>
+
 <!-- Self Made -->
 <p><img alt="BULL_CALL_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BULL_CALL_SPREAD.png" /></p>
 <p>Given that call prices increases with the strike price, the strategy always involves a <strong>net cost</strong>:</p>
@@ -2068,38 +3255,16 @@
 <li>Long Put at lower strike <span class="arithmatex">\(K_{1}\)</span></li>
 <li>Short Put at higher strike <span class="arithmatex">\(K_{2}\)</span></li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
-<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center">0</td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Short Put</strong></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(-(K_{2} - K_{1})\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
-<td align="center">0</td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   | **$S_{T} \lt K_{1}$** | **K_{1} \lt $S_{T} \lt K_{2}$** | **$K_{2} \lt S_{T}$** |
+| :---------------- | :-------------------: | :-----------------------------: | :-------------------: |
+| **Long Put**      |    $K_{1} - S_{T}$    |                0                |           0           |
+| **Short Put**     |    $S_{T} - K_{2}$    |         $S_{T} - K_{2}$         |           0           |
+| **Net Portfolio** |  $-(K_{2} - K_{1})$   |         $S_{T} - K_{2}$         |           0           |
+
+</center>
+
 <!-- Self Made -->
 <p><img alt="BULL_PUT_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BULL_PUT_SPREAD.png" /></p>
 <div class="admonition tip">
@@ -2134,75 +3299,31 @@
 <li><strong>Short</strong> Put at <strong>lower strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
 <li><strong>Long</strong> Put at <strong>higher strike</strong> <span class="arithmatex">\(K_{2}\)</span></li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
-<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Short Put</strong></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center">0</td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   | **$S_{T} \lt K_{1}$** | **K_{1} \lt $S_{T} \lt K_{2}$** | **$K_{2} \lt S_{T}$** |
+| :---------------- | :-------------------: | :-----------------------------: | :-------------------: |
+| **Short Put**     |    $S_{T} - K_{1}$    |                0                |           0           |
+| **Long Put**      |    $K_{2} - S_{T}$    |         $K_{2} - S_{T}$         |           0           |
+| **Net Portfolio** |    $K_{2} - K_{1}$    |         $K_{2} - S_{T}$         |           0           |
+
+</center>
+
 <p>Similarly, they can also be constructed using Calls:</p>
 <ul>
 <li><strong>Short</strong> Call at <strong>lower strike</strong> <span class="arithmatex">\(K_{1}\)</span></li>
 <li><strong>Long</strong> Call at <strong>higher strike</strong> <span class="arithmatex">\(K_{2}\)</span></li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
-<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Short Call</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(-(K_{2} - K_{1})\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   | **$S_{T} \lt K_{1}$** | **K_{1} \lt $S_{T} \lt K_{2}$** | **$K_{2} \lt S_{T}$** |
+| :---------------- | :-------------------: | :-----------------------------: | :-------------------: |
+| **Short Call**    |           0           |         $K_{1} - S_{T}$         |    $K_{1} - S_{T}$    |
+| **Long Call**     |           0           |                0                |    $S_{T} - K_{2}$    |
+| **Net Portfolio** |           0           |         $K_{1} - S_{T}$         |  $-(K_{2} - K_{1})$   |
+
+</center>
+
 <!-- Self Made -->
 <p><img alt="BEAR_PUT_CALL_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BEAR_PUT_CALL_SPREAD.png" /></p>
 <p>The qualities of the bear spread <strong>mirror</strong> the bull spread:</p>
@@ -2214,21 +3335,21 @@
 <table>
 <thead>
 <tr>
-<th align="left"></th>
-<th align="center"><strong>Call Approach</strong></th>
-<th align="center"><strong>Put Approach</strong></th>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><strong>Call Approach</strong></th>
+<th style="text-align: center;"><strong>Put Approach</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Bull Spread</td>
-<td align="center">Initial Cost, Subsequent Payoff</td>
-<td align="center">Initial Payoff, Subsequent Cost</td>
+<td style="text-align: left;">Bull Spread</td>
+<td style="text-align: center;">Initial Cost, Subsequent Payoff</td>
+<td style="text-align: center;">Initial Payoff, Subsequent Cost</td>
 </tr>
 <tr>
-<td align="left">Bear Spread</td>
-<td align="center">Initial Payoff, Subsequent Cost</td>
-<td align="center">Initial Cost, Subsequent Payoff</td>
+<td style="text-align: left;">Bear Spread</td>
+<td style="text-align: center;">Initial Payoff, Subsequent Cost</td>
+<td style="text-align: center;">Initial Cost, Subsequent Payoff</td>
 </tr>
 </tbody>
 </table>
@@ -2242,38 +3363,16 @@
 <p class="admonition-title">Note</p>
 <p>It is not technically a spread by definition because it uses a combination of calls and options.</p>
 </div>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></strong></th>
-<th align="center"><strong>K_{1} \lt <span class="arithmatex">\(S_{T} \lt K_{2}\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Bull</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Bear</strong></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(0\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{2} - K_{1}\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+|                   | **$S_{T} \lt K_{1}$** | **K_{1} \lt $S_{T} \lt K_{2}$** | **$K_{2} \lt S_{T}$** |
+| :---------------- | :-------------------: | :-----------------------------: | :-------------------: |
+| **Long Bull**     |           0           |         $S_{T} - K_{1}$         |    $K_{2} - K_{1}$    |
+| **Long Bear**     |    $K_{2} - K_{1}$    |         $K_{2} - S_{T}$         |          $0$          |
+| **Net Portfolio** |    $K_{2} - K_{1}$    |         $K_{2} - K_{1}$         |    $K_{2} - K_{1}$    |
+
+</center>
+
 <!-- Self Made -->
 <p><img alt="BOX_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BOX_SPREAD.png" /></p>
 <p>The strategy has an <strong>initial cost</strong> and always results in a <strong>fixed positive payoff</strong> (riskless). It is essentially a <strong>Zero Coupon Bond</strong>; the two <strong>must be equivalent</strong> in the absence of arbitrage opportunities.</p>
@@ -2298,93 +3397,29 @@
 <li><span class="arithmatex">\(K_{2}\)</span> is the <strong>middle</strong> of <span class="arithmatex">\(K_{1}\)</span> and <span class="arithmatex">\(K_{3}\)</span></li>
 <li><span class="arithmatex">\(K_{2}\)</span> is approximately equal to the <strong>current stock price</strong></li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left">Call Approach</th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T} \lt K_{3}\)</span></th>
-<th align="center"><span class="arithmatex">\(S_{T} \gt K_{3}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Call K1</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>TWO Short Call K2</strong></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center">-2 (S_{T] - K_{2})</td>
-<td align="center">-2 (S_{T] - K_{2})</td>
-</tr>
-<tr>
-<td align="left"><strong>Long Call K3</strong></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{3}\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+| Call Approach         | $S_{T} \lt K_{1}$ | $K_{1} \lt S_{T} \lt K_{2}$ | $K_{2} \lt S_{T} \lt K_{3}$ | $S_{T} \gt K_{3}$  |
+| :-------------------- | :---------------: | :-------------------------: | :-------------------------: | :----------------: |
+| **Long Call K1**      |         0         |       $S_{T} - K_{1}$       |       $S_{T} - K_{1}$       |  $S_{T} - K_{1}$   |
+| **TWO Short Call K2** |         0         |              0              |     -2 (S_{T] - K_{2})      | -2 (S_{T] - K_{2}) |
+| **Long Call K3**      |         0         |              0              |              0              |  $S_{T} - K_{3}$   |
+| **Net Portfolio**     |         0         |       $S_{T} - K_{1}$       |       $K_{3} - S_{T}$       |         0          |
+
+</center>
+
 <p>The spread can be constructed using otherwise equivalent <strong>Puts</strong> as well with the exact same payoff:</p>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left">Put Approach</th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T} \lt K_{3}\)</span></th>
-<th align="center"><span class="arithmatex">\(S_{T} \gt K_{3}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Put K1</strong></td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>TWO Short Put K2</strong></td>
-<td align="center">-2(K_{2} - S_{T})</td>
-<td align="center">-2(K_{2} - S_{T})</td>
-<td align="center">0</td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Long Put K3</strong></td>
-<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{1}\)</span></td>
-<td align="center"><span class="arithmatex">\(K_{3} - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+| Put Approach         | $S_{T} \lt K_{1}$ | $K_{1} \lt S_{T} \lt K_{2}$ | $K_{2} \lt S_{T} \lt K_{3}$ | $S_{T} \gt K_{3}$ |
+| :------------------- | :---------------: | :-------------------------: | :-------------------------: | :---------------: |
+| **Long Put K1**      |  $K_{1} - S_{T}$  |              0              |              0              |         0         |
+| **TWO Short Put K2** | -2(K_{2} - S_{T}) |      -2(K_{2} - S_{T})      |              0              |         0         |
+| **Long Put K3**      |  $K_{3} - S_{T}$  |       $K_{3} - S_{T}$       |       $K_{3} - S_{T}$       |         0         |
+| **Net Portfolio**    |         0         |       $S_{T} - K_{1}$       |       $K_{3} - S_{T}$       |         0         |
+
+</center>
+
 <!-- Self Made Diagram -->
 <p><img alt="BUTTERFLY_SPREAD" class="center" src="../Assets/4_OPTION_STRATEGIES.md/BUTTERFLY_SPREAD.png" /></p>
 <p>It is known as a Butterfly spread as the payoff diagram looks like it has "wings" on both sides. It is used when it is believed that the underlying asset has <strong>low volatility</strong>; staying around the <strong>same starting price</strong> <span class="arithmatex">\(K_{2}\)</span> while still having downside protection in the event large price movements.</p>
@@ -2398,30 +3433,30 @@
 <table>
 <thead>
 <tr>
-<th align="left">Calendar Spread</th>
-<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very low below <span class="arithmatex">\(K\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very close to <span class="arithmatex">\(K\)</span></strong></th>
-<th align="center"><strong><span class="arithmatex">\(S_{T}\)</span> is very high above <span class="arithmatex">\(K\)</span></strong></th>
+<th style="text-align: left;">Calendar Spread</th>
+<th style="text-align: center;"><strong><span class="arithmatex">\(S_{T}\)</span> is very low below <span class="arithmatex">\(K\)</span></strong></th>
+<th style="text-align: center;"><strong><span class="arithmatex">\(S_{T}\)</span> is very close to <span class="arithmatex">\(K\)</span></strong></th>
+<th style="text-align: center;"><strong><span class="arithmatex">\(S_{T}\)</span> is very high above <span class="arithmatex">\(K\)</span></strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Short Call</strong></td>
-<td align="center">Deep OTM; no assignment</td>
-<td align="center">Assigned for small amount (if any at all)</td>
-<td align="center">Assigned for intrinsic value</td>
+<td style="text-align: left;"><strong>Short Call</strong></td>
+<td style="text-align: center;">Deep OTM; no assignment</td>
+<td style="text-align: center;">Assigned for small amount (if any at all)</td>
+<td style="text-align: center;">Assigned for intrinsic value</td>
 </tr>
 <tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center">Deep OTM; worthless</td>
-<td align="center">High market value (Theta)</td>
-<td align="center">Deep ITM; market price close to intrinsic value</td>
+<td style="text-align: left;"><strong>Long Call</strong></td>
+<td style="text-align: center;">Deep OTM; worthless</td>
+<td style="text-align: center;">High market value (Theta)</td>
+<td style="text-align: center;">Deep ITM; market price close to intrinsic value</td>
 </tr>
 <tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center">~0</td>
-<td align="center">Long Call Market Price</td>
-<td align="center">~0</td>
+<td style="text-align: left;"><strong>Net Portfolio</strong></td>
+<td style="text-align: center;">~0</td>
+<td style="text-align: center;">Long Call Market Price</td>
+<td style="text-align: center;">~0</td>
 </tr>
 </tbody>
 </table>
@@ -2449,34 +3484,16 @@
 <li>Long Call (ATM)</li>
 <li>Long Put (ATM)</li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left">Portfolio</th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
-<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+| Portfolio         | $S_{T} \lt K$ | $K \lt S_{T}$ |
+| :---------------- | :-----------: | :-----------: |
+| **Long Call**     |       0       |  $S_{T} - K$  |
+| **Long Put**      |  $K - S_{T}$  |       0       |
+| **Net Portfolio** |  $K - S_{T}$  |  $S_{T} - K$  |
+
+</center>
+
 <!-- Self Made -->
 <p><img alt="STRADDLE_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRADDLE_COMBINATION.png" /></p>
 <p>It is known as a <strong>Straddle</strong> as the payoff diagram looks like a straddle position from above. It is used when the underlying asset is believed to have <strong>high volatility</strong> and <strong>large price movements</strong> in either direction are expected.</p>
@@ -2493,30 +3510,30 @@
 <table>
 <thead>
 <tr>
-<th align="left">Portfolio</th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
-<th align="center"><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></th>
+<th style="text-align: left;">Portfolio</th>
+<th style="text-align: center;"><span class="arithmatex">\(S_{T} \lt K_{1}\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(K_{1} \lt S_{T} \lt K_{2}\)</span></th>
+<th style="text-align: center;"><span class="arithmatex">\(K_{2} \lt S_{T}\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Long Call <span class="arithmatex">\(K_{1}\)</span></strong></td>
-<td align="center">0</td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+<td style="text-align: left;"><strong>Long Call <span class="arithmatex">\(K_{1}\)</span></strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
 </tr>
 <tr>
-<td align="left"><strong>Long Put <span class="arithmatex">\(K_{2}\)</span></strong></td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center">0</td>
-<td align="center">0</td>
+<td style="text-align: left;"><strong>Long Put <span class="arithmatex">\(K_{2}\)</span></strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
 </tr>
 <tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
+<td style="text-align: left;"><strong>Net Portfolio</strong></td>
+<td style="text-align: center;"><span class="arithmatex">\(K_{1} - S_{T}\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="arithmatex">\(S_{T} - K_{2}\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -2535,62 +3552,26 @@
 <li><strong>Straps</strong> - Two Long Calls &amp; One Long Puts</li>
 <li><strong>Strips</strong> - One Long Call &amp; Two Long Puts</li>
 </ul>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"><strong>Straps</strong></th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
-<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Two Long Call</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(2(S_{T} - K)\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(K - S_{T}\)</span></td>
-<td align="center"><span class="arithmatex">\(2(S_{T} - K)\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"><strong>Strips</strong></th>
-<th align="center"><span class="arithmatex">\(S_{T} \lt K\)</span></th>
-<th align="center"><span class="arithmatex">\(K \lt S_{T}\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Long Call</strong></td>
-<td align="center">0</td>
-<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
-</tr>
-<tr>
-<td align="left"><strong>Long Put</strong></td>
-<td align="center"><span class="arithmatex">\(2(K - S_{T})\)</span></td>
-<td align="center">0</td>
-</tr>
-<tr>
-<td align="left"><strong>Net Portfolio</strong></td>
-<td align="center"><span class="arithmatex">\(2(K - S_{T})\)</span></td>
-<td align="center"><span class="arithmatex">\(S_{T} - K\)</span></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<center>
+
+| **Straps**        | $S_{T} \lt K$ | $K \lt S_{T}$  |
+| :---------------- | :-----------: | :------------: |
+| **Two Long Call** |       0       | $2(S_{T} - K)$ |
+| **Long Put**      |  $K - S_{T}$  |       0        |
+| **Net Portfolio** |  $K - S_{T}$  | $2(S_{T} - K)$ |
+
+</center>
+
+<center>
+
+| **Strips**        | $S_{T} \lt K$  | $K \lt S_{T}$ |
+| :---------------- | :------------: | :-----------: |
+| **Long Call**     |       0        |  $S_{T} - K$  |
+| **Long Put**      | $2(K - S_{T})$ |       0       |
+| **Net Portfolio** | $2(K - S_{T})$ |  $S_{T} - K$  |
+
+</center>
+
 <!-- Self Made Diagram -->
 <p><img alt="STRAPS_STRIPS_COMBINATION" class="center" src="../Assets/4_OPTION_STRATEGIES.md/STRAPS_STRIPS_COMBINATION.png" /></p>
 <p>Strips and Straps are known as such due to trading floor slang:</p>
@@ -2622,52 +3603,24 @@
 
 
 
+
+
+
+
+
+
+
                 
               </article>
             </div>
           
           
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
         <footer class="md-footer">
-  
-    
-    <nav class="md-footer__inner md-grid" aria-label="Footer" >
-      
-        
-        <a href="../3_OPTIONS_OVERVIEW/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Options Overview" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              Options Overview
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../5_BINOMIAL_MODELS/" class="md-footer__link md-footer__link--next" aria-label="Next: Binomial Models" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              Binomial Models
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2690,16 +3643,19 @@
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
         <script src="../../../config/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-    
     
   </body>
 </html>
