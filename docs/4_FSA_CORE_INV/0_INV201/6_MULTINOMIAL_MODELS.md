@@ -71,4 +71,15 @@ $$
         \end{bmatrix}
     $$
 
-Unfortunately, the above is formally known as the **Payoff Matrix** (NOT THE PAYOFF OF THE OPTION!). It is also commonly referred to as the **Dividend Matrix**, thus it is commonly denoted as $\vec{D}$.
+!!! Warning
+
+    Unfortunately, the above it is commonly referred to as the **Dividend Matrix**, thus it is commonly denoted as $\vec{D}$, which is rather unintuitive.
+
+For each asset, we define the **number of units** of that asset we hold and the **corresponding position** using $\psi$ - positive for long, negative for short:
+
+$$
+    \vec{\psi} = [\psi_{1} & ]
+$$
+
+
+## **Arrow Debreu Securities**
