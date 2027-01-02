@@ -348,4 +348,46 @@ $$
     \end{aligned}
     $$
 
-## **Limitations of Black Scholes**
+## **Key Assumptions & Limitations**
+
+There are 10 key assumptions in the B/S model:
+
+1. Asset **volatility is known and constant** throughout life of the option
+2. Asset price **changes smoothly**; no large jumps in price
+3. Asset pays **NO dividends** throughout life of the option
+4. **Interest rate is known and constant** throughout the life of the option
+5. **Traders** can borrow & lend **any amount** at the specified interest rate
+6. Traders can **short-sell WITHOUT penalty**
+7. Trades do **NOT incur any trading costs**
+8. Trades do **NOT have any impact on taxes**
+9. Option can ONLY be **exercised at expiration**; european
+10. Option can NOT be prematurely terminated
+
+Most of them are admittedly **unrealistic**, thus it is important to know the **implications on the model** if they are violated and how to account for them.
+
+### **Asset Assumptions (3)**
+
+### **Interest Assumptions (2)**
+
+The model assumes **constant** interest rates over the life of the option. However, bond yields are typically **different across various maturities**, indicating **varying interest rates**:
+
+* **Actual interest is higher** - Calls underpriced, puts overpriced
+* **Actual interest is lower** - Calls overpriced, puts underpriced
+* Intuition comes from the greek $\rho$
+* Traders should **trade directly in fixed income securities** if they have a strong opinion on the interest rates
+
+However, this can be controlled for by instead using the yield of **zero-coupon bond** with the **same maturity** as the option.
+
+The model also assumes that traders can borrow and lend any amount at the specified rate. In reality, this is **not true** due to two reasons:
+
+1. **Borrowing rates tend to be higher** than lending rates
+2. There are **margin requirements** for borrowing, which may limit the amount that can be borrowed
+
+Borrowing in practice is much more difficult:
+
+* **Demand for calls might increase**, driving up prices - Calls can be seen as a form of **leverage**; substitute for borrowing to buy a stock
+* If rates are better, traders might use **synthetic bonds** based on **put call parity** to borrow over market yields
+
+### **Trader Assumptions (3)**
+
+### **Options Assumptions (2)**
