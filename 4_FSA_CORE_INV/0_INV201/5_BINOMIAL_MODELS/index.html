@@ -1812,7 +1812,7 @@
 <p>Consider a more complicated two period model instead, where the <strong>up and down factors remain the same</strong>:</p>
 <!-- Self Made -->
 <p><img alt="TWO_PERIOD_BINOMIAL" class="center" src="../Assets/5_BINOMIAL_MODELS.md/TWO_PERIOD_BINOMIAL.png" /></p>
-<p>The key result here is that instead of 4 terminal nodes, there are only <strong>three unique terminal nodes</strong>, because the the middle nodes result in the <strong>same value</strong>. Generally speaking, the number of unique terminal nodes is <span class="arithmatex">\(N+1\)</span>, where <span class="arithmatex">\(N\)</span> is the number of future periods being considered.</p>
+<p>The key result here is that instead of 4 terminal nodes, there are only <strong>three unique terminal nodes</strong>, because the the middle nodes result in the <strong>same value</strong>. Generally speaking, the number of unique terminal nodes is <span class="arithmatex">\(N+1\)</span>, where <span class="arithmatex">\(N\)</span> is the number of <strong>future periods</strong> being considered.</p>
 <h3 id="replicating-portfolio-method_1"><strong>Replicating Portfolio Method</strong><a class="headerlink" href="#replicating-portfolio-method_1" title="Permanent link">&para;</a></h3>
 <p>The same approach from the one-period model can be used. However, it must now be done <strong>recursively</strong>:</p>
 <ul>
@@ -1829,13 +1829,17 @@
 <li>At time 1, the replicating portfolio <strong>must be rebalanced</strong> to match the required replicating portfolio at that time to ensure that the payoffs at time 2 are met</li>
 <li>The rebalancing process is <strong>costless</strong>, because the replicating portfolio was set to ensure that it will meet the required value based on the assume price movements</li>
 </ul>
-<p>The above approach can be repeated for any number of periods and nodes, as long as the portfolio is dynamically rebalanced after each price movement to maintain the match. However, this process can quickly become very tedious, thus the RN valuation method is generally preferred once again.</p>
+<p>The above approach can be repeated for any number of periods and nodes, as long as the portfolio is <strong>dynamically rebalanced</strong> after each price movement to maintain the match. However, this process can quickly become very tedious, thus the RN valuation method is generally preferred once again.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the goal is to only find the replicating portfolio, the RN method can be used to find the <strong>option value at all future times</strong> then only directly use the replicating portfolio method <strong>only at the time required</strong> to find the replicating portfolio.</p>
+</div>
 <h3 id="risk-neutral-method_1"><strong>Risk Neutral Method</strong><a class="headerlink" href="#risk-neutral-method_1" title="Permanent link">&para;</a></h3>
 <p>Unlike the replicating portfolio method, the RN method remains the same; the option price can be calculated as the EPV of the payoff:</p>
 <div class="arithmatex">\[
     f_{0} = e^{-rT} \cdot \text{E(Payoff)}
 \]</div>
-<p>Given that the up and down factors remain the same, the resulting RN probabilities are the same as well, allowing for the following practical tips:</p>
+<p>Given that the up and down factors remain the same, the resulting <strong>RN probabilities are the same</strong> as well, allowing for the following practical tips:</p>
 <ul>
 <li>Probabilities can be quickly determined by treating the model as a <strong>probability tree</strong></li>
 <li>Since prices decreaes from top to bottom, once one of the payoffs is 0, <strong>all subsequent payoffs above or below must be 0 as well</strong> given that prices are strictly decreasing from top to bottom<ul>
@@ -1849,14 +1853,26 @@
 <li>Probabilities can be easily found using the <strong>Binomial Distribution</strong> with <span class="arithmatex">\(p = p^{*}\)</span></li>
 <li>Only need to calculate the payoff until a zero node is found and <strong>drop all subsequent nodes</strong> (as they are guaranteed 0), greatly simplifying the problem</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The RN probability formula uses the <strong>timespan of one period</strong>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Remember that the middle nodes have an <strong>additional term</strong> <span class="arithmatex">\(\binom{n}{x}\)</span>!</p>
+</div>
 <h2 id="american-options"><strong>American Options</strong><a class="headerlink" href="#american-options" title="Permanent link">&para;</a></h2>
 <p>Since american options have the ability to be exercised early, there is no fixed time of payoff. Thus, it is <strong>NOT possible</strong> to use the RN valuation method.</p>
 <p>It is necessary to recursively check each prior node on whether to <strong>exercise the option or continue to hold it</strong>, depending on which is more valuable:</p>
 <ul>
-<li>Current Market Price &gt; Intrinsic Value - Hold option to next period</li>
-<li>Intrinsic Value &gt; Current Market Price - Exercise immediately</li>
+<li>Market Price &gt; Intrinsic Value - <strong>Hold</strong> option to next period</li>
+<li>Intrinsic Value &gt; Market Price - <strong>Exercise</strong> immediately</li>
+<li>The value of the option at intermediate nodes is <strong>dependent</strong> on the above choice</li>
 </ul>
-<p>Using the above chosen values at each node, the <strong>replicating portfolio</strong> method can be used to price the option.</p>
+<div class="arithmatex">\[
+    \text{Intermediate Node} = \max(\text{Hold Value}, \text{Exercise Value})
+\]</div>
+<p>Using the above <strong>CHOSEN</strong> values at each node, the <strong>replicating portfolio</strong> method can be used to price the option.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>It is necessary to check the time 0 node as well.</p>
@@ -1874,29 +1890,10 @@
 <p>Although the average asset price is used, the replacement target is BOTH the asset price or the strike price.</p>
 </div>
 <p>There are <strong>four possible variants</strong> of each type of Asian Option and their respective payoffs:</p>
-<p><center></p>
-<table>
-<thead>
-<tr>
-<th align="left"></th>
-<th align="center"><strong>Replace Asset Price</strong></th>
-<th align="center"><strong>Replace Strike Price</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Arithmetic Average</strong></td>
-<td align="center"></td>
-<td align="center"></td>
-</tr>
-<tr>
-<td align="left"><strong>Geometric Average</strong></td>
-<td align="center"></td>
-<td align="center"></td>
-</tr>
-</tbody>
-</table>
-<p></center></p>
+<ul>
+<li><strong>Arithmetic Average</strong> - Replace Asset Price | Replace Strike Price</li>
+<li><strong>Geometric Average</strong> - Replace Asset Price | Replace Strike Price</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For avoidance of doubt, the following average formulas are assumed:</p>
@@ -1906,10 +1903,23 @@
     \text{GM} = (\Pi S_{t})^{\frac{1}{n}}
 \end{aligned}
 \]</div>
+<p>The average should <strong>NOT include</strong> the starting stock price.</p>
 </div>
-<p>Once the payoffs have been determined, the usual RN valuation method can be used to determine the price.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the question provides raw data, it is advised to use the <strong>table function</strong> to ensure all information is keyed in and correctly.</p>
+</div>
+<p>For multi-period models (EG. Two Period), each <strong>non-extreme terminal node</strong> has multiple <strong>different paths</strong> that result in the same terminal value:</p>
+<ul>
+<li>The total <strong>number of paths</strong> is equal to the binomial coefficient <span class="arithmatex">\(\binom{n}{x}\)</span></li>
+<li>Each path has a <strong>different average and hence has a different payoff</strong></li>
+<li>The probability of each path should drop the binomial coefficient</li>
+<li>Usual RN valuation method can be used to determine the price</li>
+</ul>
+<!-- Self Made -->
+<p><img alt="BINOMIAL_TREE_PATH_DEPENDENT" class="center" src="../Assets/5_BINOMIAL_MODELS.md/BINOMIAL_TREE_PATH_DEPENDENT.png" /></p>
 <h3 id="barrier-options"><strong>Barrier Options</strong><a class="headerlink" href="#barrier-options" title="Permanent link">&para;</a></h3>
-<p>Barrier Options’ status (Inforce or not) depend on the underlying asset price <strong>crossing a specified barrier</strong>. The barrier only needs to be crossed ONCE for the status to change. Subsequent price reversal will not restore the barrier (permanently broken).</p>
+<p>Barrier Options’ status (Inforce or not) depend on the underlying asset price <strong>crossing (<span class="arithmatex">\(\ge\)</span>) a specified barrier</strong>. The barrier only needs to be crossed ONCE for the status to change. Subsequent price reversal will not restore the barrier (permanently broken).</p>
 <p><center></p>
 <table>
 <thead>
@@ -1940,9 +1950,15 @@
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Given the same barrier threshold, a portfolio of a Knock In and Knock Out option will result in the payoff of a regular option.</p>
+<p>Given the <strong>same barrier threshold</strong>, a portfolio of a Knock In and Knock Out option will result in the <strong>same payoff</strong> of a regular option.</p>
 </div>
-<p>Once the payoffs have been determined, the usual RN valuation method can be used to determine the price.</p>
+<p>Similar to asian options, non-extreme terminal nodes need to be <strong>split into their underlying paths</strong> before going with the usual RN valuation method. Note that each split path has to be evaluated seperately on whether the barrier was crossed.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the binomial tree is drawn to scale (relative price positions are correct), a line can be drawn to signify where the barrier sits to avoid confusion:</p>
+<p><!-- Obtained from Coaching Actuaries -->
+<img alt="BINOMIAL_BARRIER" class="center" src="../Assets/5_BINOMIAL_MODELS.md/BINOMIAL_BARRIER.png" /></p>
+</div>
 <h3 id="lookback-options"><strong>Lookback Options</strong><a class="headerlink" href="#lookback-options" title="Permanent link">&para;</a></h3>
 <p>Lookback Options uses the <strong>most favourable</strong> underlying asset price over the life of the option to replace <strong>either the Strike Price or Asset Price</strong>. Option is said to “lookback in time” to choose the best possible price for the payoff.</p>
 <div class="admonition warning">
@@ -1997,7 +2013,7 @@ Note that there is <strong>no guarantee</strong> that most favorable asset price
 <li>Floating (Strike) Lookback - Asset fixed, Strike floating</li>
 </ul>
 </div>
-<p>Once the payoffs have been determined, the usual RN valuation method can be used to determine the price. Given how beneficial it can be, it naturally <strong>costs more than a regular option</strong>.</p>
+<p>Similar to asian options, non-extreme terminal nodes need to be <strong>split into their underlying paths</strong> before going with the usual RN valuation method. Note that each split path has to be evaluated seperately on the minimum or maximum values.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>When using Put Call Parity, the Call and the Put must be using OPPOSITE lookback types:</p>
